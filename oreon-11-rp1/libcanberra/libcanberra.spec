@@ -6,12 +6,14 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?rhel} > 9
-%bcond_with gtk2
+%if %{with bootstrap}
+%bcond gtk2 0
 %else
 %bcond_without gtk2
 %endif
-%bcond gstreamer 1
+%bcond gstreamer %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%bcond pulse %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%bcond gtk3 %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 Name: libcanberra
 Version: 0.30
@@ -28,12 +30,18 @@ BuildRequires: gcc
 %if %{with gtk2}
 BuildRequires: gtk2-devel
 %endif
+%if %{with gtk3}
 BuildRequires: gtk3-devel
+%endif
 BuildRequires: alsa-lib-devel
 BuildRequires: libvorbis-devel
 BuildRequires: libtool-ltdl-devel
+%if %{with gtk3}
 BuildRequires: gtk-doc
+%endif
+%if %{with pulse}
 BuildRequires: pulseaudio-libs-devel >= 0.9.15
+%endif
 %if %{with gstreamer}
 BuildRequires: gstreamer1-devel
 %endif
@@ -47,7 +55,9 @@ Recommends: libcanberra-backend-alsa
 %if %{with gstreamer}
 Recommends: libcanberra-backend-gstreamer
 %endif
+%if %{with pulse}
 Recommends: libcanberra-backend-pulse
+%endif
 
 %description
 A small and lightweight implementation of the XDG Sound Theme Specification
@@ -69,6 +79,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 The GStreamer backend module for libcanberra
 %endif
 
+%if %{with pulse}
 %package backend-pulse
 Summary: PulseAudio backend for libcanberra
 Requires: %{name}%{?_isa} = %{version}-%{release}
@@ -76,23 +87,28 @@ Requires: pulseaudio-libs >= 0.9.15
 
 %description backend-pulse
 The PulseAudio backend module for libcanberra
+%endif
 
 %if %{with gtk2}
 %package gtk2
 Summary: Gtk+ 2.x Bindings for libcanberra
 Requires: %{name}%{?_isa} = %{version}-%{release}
+%if %{with gtk3}
 Requires: %{name}-gtk3%{?_isa} = %{version}-%{release}
+%endif
 
 %description gtk2
 Gtk+ 2.x bindings for libcanberra
 %endif
 
+%if %{with gtk3}
 %package gtk3
 Summary: Gtk+ 3.x Bindings for libcanberra
 Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description gtk3
 Gtk+ 3.x bindings for libcanberra
+%endif
 
 %package devel
 Summary: Development Files for libcanberra Client Development
@@ -119,12 +135,13 @@ Development Files for libcanberra Client Development
 %build
 %configure \
     --disable-static \
-    --enable-pulse \
+    %{?with_pulse:--enable-pulse} %{!?with_pulse:--disable-pulse} \
     --enable-alsa \
     %{?with_gstreamer:--enable-gstreamer} %{!?with_gstreamer:--disable-gstreamer} \
 %if %{without gtk2}
     --disable-gtk \
 %endif
+    %{!?with_gtk3:--disable-gtk3} \
     --enable-null \
     --disable-oss \
     --with-builtin=dso \
@@ -156,8 +173,10 @@ rm $RPM_BUILD_ROOT%{_docdir}/libcanberra/README
 %{_libdir}/libcanberra-%{version}/libcanberra-gstreamer.so
 %endif
 
+%if %{with pulse}
 %files backend-pulse
 %{_libdir}/libcanberra-%{version}/libcanberra-pulse.so
+%endif
 
 %if %{with gtk2}
 %files gtk2
@@ -165,6 +184,7 @@ rm $RPM_BUILD_ROOT%{_docdir}/libcanberra/README
 %{_libdir}/gtk-2.0/modules/libcanberra-gtk-module.so
 %endif
 
+%if %{with gtk3}
 %files gtk3
 %{_libdir}/libcanberra-gtk3.so.*
 %{_libdir}/gtk-3.0/modules/libcanberra-gtk3-module.so
@@ -181,6 +201,8 @@ rm $RPM_BUILD_ROOT%{_docdir}/libcanberra/README
 %dir %{_libdir}/gnome-settings-daemon-3.0/
 %dir %{_libdir}/gnome-settings-daemon-3.0/gtk-modules/
 %{_libdir}/gnome-settings-daemon-3.0/gtk-modules/canberra-gtk-module.desktop
+
+%endif
 
 %files devel
 %doc %{_datadir}/gtk-doc
