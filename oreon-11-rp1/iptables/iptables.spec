@@ -68,9 +68,6 @@ Conflicts: setup < 2.10.4-1
 Conflicts: alternatives < 1.32-1
 Requires(post): /usr/sbin/update-alternatives
 Requires(postun): /usr/sbin/update-alternatives
-%if 0%{?rhel} < 9
-Provides:	iptables
-%endif
 Provides:  %{name}-compat = %{version}-%{release}
 Obsoletes: %{name}-compat < 1.8.9-7
 
