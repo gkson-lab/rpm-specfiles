@@ -21,52 +21,28 @@
 
 %{!?_make_verbose:%define _make_verbose V=1 VERBOSE=1}
 
-%if 0%{?fedora} || (0%{?oreon} >= 11)
 %bcond dc 1
-%else
-%bcond dc 0
-%endif
 
 %bcond libsmbclient 1
 
 %bcond libwbclient 1
 
-%if 0%{?rhel}
-
-%ifarch x86_64
 %bcond winexe 1
-%else
-%bcond winexe 0
-%endif
 
-%else
-%bcond winexe 1
-%endif
-
-%if 0%{?fedora} || (0%{?oreon} >= 11)
 %ifarch aarch64 ppc64le s390x x86_64 riscv64 loongarch64
-%bcond vfs_cephfs 1
-%bcond vfs_ceph_rgw 1
-%bcond ceph_mutex 1
+%bcond vfs_cephfs %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%bcond vfs_ceph_rgw %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%bcond ceph_mutex %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %else
 %bcond vfs_cephfs 0
 %bcond vfs_ceph_rgw 0
 %bcond ceph_mutex 0
 %endif
 
-%else
-%bcond vfs_cephfs 0
-%bcond vfs_ceph_rgw 0
-%bcond ceph_mutex 0
-%endif
-
-%if 0%{?fedora} || (0%{?oreon} >= 11)
 %ifarch aarch64 ppc64le s390x x86_64 riscv64 loongarch64
-%bcond vfs_glusterfs 1
+%bcond vfs_glusterfs %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %else
 %bcond vfs_glusterfs 0
-%endif
-
 %endif
 
 %ifarch aarch64 ppc64le s390x x86_64 riscv64 loongarch64
@@ -75,25 +51,13 @@
 %bcond vfs_io_uring 0
 %endif
 
-%if 0%{?fedora} || (0%{?oreon} >= 11)
 %ifnarch i686
-%bcond pcp_pmda 1
-%endif
-%else
-%bcond pcp_pmda 0
+%bcond pcp_pmda %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %endif
 
-%if 0%{?fedora} || (0%{?oreon} >= 11)
 %bcond etcd_mutex 0
-%else
-%bcond etcd_mutex 0
-%endif
 
-%if 0%{?fedora} || (0%{?oreon} >= 11)
 %bcond prometheus 1
-%else
-%bcond prometheus 0
-%endif
 
 %ifarch aarch64 ppc64le s390x x86_64 riscv64 loongarch64
 %bcond lmdb 1
@@ -101,11 +65,7 @@
 %bcond lmdb 0
 %endif
 
-%if 0%{?fedora} >= 43 || (0%{?oreon} >= 11)
-%bcond varlink 1
-%else
-%bcond varlink 0
-%endif
+%bcond varlink %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
 %global samba_version 4.25.1
 
@@ -155,11 +115,7 @@ Name:           samba
 Version:        %{samba_version}
 Release:        %{samba_release}
 
-%if 0%{?fedora} || (0%{?oreon} >= 11)
 Epoch:          2
-%else
-Epoch:          0
-%endif
 
 %global samba_depver %{epoch}:%{version}-%{release}
 
@@ -281,21 +237,15 @@ BuildRequires: xz
 BuildRequires: zlib-devel >= 1.2.3
 
 BuildRequires: pkgconfig(libsystemd)
-%if 0%{?fedora} >= 43 || (0%{?oreon} >= 11)
 BuildRequires: pkgconfig(libngtcp2)
 BuildRequires: pkgconfig(libngtcp2_crypto_gnutls)
-%else
-Provides:      bundled(ngtcp2)
-%endif
 
 %if %{with varlink}
 BuildRequires: pkgconfig(libvarlink) >= 24
 %endif
 
 %ifnarch i686
-%if 0%{?fedora} >= 37 || (0%{?oreon} >= 11)
 BuildRequires: mold
-%endif
 %endif
 
 %if %{with vfs_glusterfs}
@@ -348,11 +298,7 @@ BuildRequires: python3-tdb >= %{tdb_version}
 %if %{with dc}
 BuildRequires: bind
 BuildRequires: krb5-server >= %{required_mit_krb5}
-%if 0%{?fedora} || 0%{?rhel} >= 9 || (0%{?oreon} >= 11)
 BuildRequires: python3-dateutil
-%else
-BuildRequires: python3-iso8601
-%endif
 BuildRequires: python3-gpg
 BuildRequires: python3-markdown
 BuildRequires: python3-pyasn1 >= 0.4.8
@@ -488,9 +434,7 @@ Summary: Files used by both Samba servers and clients
 BuildArch: noarch
 
 Requires(post): (systemd-standalone-tmpfiles or systemd)
-%if 0%{?fedora} || (0%{?oreon} >= 11)
 Recommends:     logrotate
-%endif
 
 Provides: samba4-common = %{samba_depver}
 Obsoletes: samba4-common < %{samba_depver}
@@ -1220,11 +1164,7 @@ Python bindings for the LDB library
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 test -z "%{source2_key_fpr}" || { f="%{SOURCE2}"; test -f "$f" || { echo "oreon: missing Source2 key $f" >&2; exit 1; }; fpr=$(GNUPGHOME=$(mktemp -d); export GNUPGHOME; trap 'rm -rf "$GNUPGHOME"' EXIT; gpg --batch --with-colons --import-options show-only --import "$f" 2>/dev/null | awk -F: '/^fpr:/ {print toupper($10); exit}'); test "$fpr" = "%{source2_key_fpr}" || { echo "oreon: Source2 key fingerprint mismatch" >&2; exit 1; }; }
-%if 0%{?fedora} || 0%{?rhel} >= 9 || (0%{?oreon} >= 11)
 gzip -dc %{SOURCE0} | %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data=-
-%else
-gzip -dc %{SOURCE0} | gpgv2 --quiet --keyring %{SOURCE2} %{SOURCE1} -
-%endif
 %autosetup -n samba-%{version}%{pre_release} -p1
 
 rm -rfv third_party/heimdal
@@ -1278,10 +1218,8 @@ export python_LDFLAGS="$(echo %{__global_ldflags} | sed -e 's/-Wl,-z,defs//g')"
 export python_LDFLAGS="$(echo %{__global_ldflags} | sed -e 's/-Wl,-z,defs//g')"
 
 %ifnarch i686 riscv64
-%if 0%{?fedora} >= 37 || (0%{?oreon} >= 11)
 export LDFLAGS="%{__global_ldflags} -fuse-ld=mold"
 export python_LDFLAGS="$(echo ${LDFLAGS} | sed -e 's/-Wl,-z,defs//g')"
-%endif
 %endif
 
 %if %{with ccache}
@@ -1954,10 +1892,6 @@ fi
 %{_libdir}/samba/libndr-samba-private-samba.so
 %{_libdir}/samba/libndr-samba4-private-samba.so
 %{_libdir}/samba/libnetif-private-samba.so
-%if 0%{?rhel}
-%{_libdir}/samba/libngtcp2-crypto-gnutls-private-samba.so
-%{_libdir}/samba/libngtcp2-private-samba.so
-%endif
 %{_libdir}/samba/libnpa-tstream-private-samba.so
 %{_libdir}/samba/libquic-private-samba.so
 %{_libdir}/samba/libregistry-private-samba.so
