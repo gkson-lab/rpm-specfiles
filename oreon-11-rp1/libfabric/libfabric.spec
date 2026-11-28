@@ -8,12 +8,6 @@
 
 %global __remake_config 0
 
-%if 0%{?fedora} >= 40 || 0%{?rhel} >= 10
-%ifarch %{ix86}
-%global build_type_safety_c 2
-%endif
-%endif
-
 Name:           libfabric
 Version:        2.7.0
 Release:        %{autorelease}
@@ -38,9 +32,7 @@ BuildRequires:  libibverbs-devel
 BuildRequires:  librdmacm-devel
 %endif
 %ifarch x86_64
-%if 0%{?fedora} || 0%{?oreon} || (0%{?rhel} >= 7 && 0%{?rhel} < 10)
 BuildRequires:  libpsm2-devel
-%endif
 BuildRequires:  numactl-devel
 %endif
 
