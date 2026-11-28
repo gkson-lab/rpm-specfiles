@@ -16,16 +16,8 @@ License:        BSD-3-Clause
 URL:            https://palletsprojects.com/p/jinja/
 Source0:        %{pypi_source %srcname}
 
-%if 0%{?rhel} || 0%{?flatpak} || 0%{?oreon}
 %bcond_with docs
-%else
-%bcond_without docs
-%endif
-%if 0%{?oreon}
 %bcond asyncio_tests 0
-%else
-%bcond asyncio_tests %{undefined rhel}
-%endif
 
 BuildArch:      noarch
 
