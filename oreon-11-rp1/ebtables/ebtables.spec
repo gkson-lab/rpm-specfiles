@@ -43,10 +43,7 @@ Requires(post):   /usr/sbin/update-alternatives
 Requires(post):   %{_bindir}/readlink
 Requires(postun): /usr/sbin/update-alternatives
 Conflicts:        setup < 2.10.4-1
-%if 0%{?rhel} >= 9
-%else
 Provides:         ebtables
-%endif
 
 %sbin_merge_compat %{_prefix}/sbin/ebtables
 
