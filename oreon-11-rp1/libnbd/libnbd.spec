@@ -10,19 +10,6 @@
 %oreon_bootstrap
 
 %ifnarch %{ix86}
-%if !0%{?oreon}
-%global have_ocaml 1
-%endif
-%endif
-
-%if !0%{?rhel} && !0%{?oreon}
-%global have_ublk 1
-%endif
-
-%if !0%{?rhel} && !0%{?oreon}
-%ifnarch %{ix86}
-%global have_nbd_ko 1
-%endif
 %endif
 
 %global verify_tarball_signature 1
@@ -79,9 +66,7 @@ BuildRequires:  ocaml-ocamldoc
 BuildRequires:  glib2-devel
 
 BuildRequires:  bash-completion
-%if 0%{?fedora} || 0%{?rhel} >= 11 || 0%{?oreon}
 BuildRequires:  bash-completion-devel
-%endif
 
 BuildRequires:  coreutils
 BuildRequires:  glibc-utils
@@ -94,17 +79,6 @@ BuildRequires:  nbd
 BuildRequires:  util-linux
 
 %ifnarch %{ix86}
-%if !0%{?oreon}
-BuildRequires:  qemu-img
-BuildRequires:  nbdkit
-BuildRequires:  nbdkit-data-plugin
-BuildRequires:  nbdkit-eval-plugin
-BuildRequires:  nbdkit-memory-plugin
-BuildRequires:  nbdkit-null-plugin
-BuildRequires:  nbdkit-pattern-plugin
-BuildRequires:  nbdkit-sh-plugin
-BuildRequires:  nbdkit-sparse-random-plugin
-%endif
 %endif
 
 %description
@@ -249,10 +223,6 @@ function skip_test ()
     done
 }
 
-%if 0%{?rhel}
-skip_test interop/interop-qemu-storage-daemon.sh
-%endif
-
 skip_test fuse/test-*.sh
 
 make -C tests connect-tcp6 ||:
@@ -336,19 +306,6 @@ make %{?_smp_mflags} check || {
 %endif
 
 %files bash-completion
-%if 0%{?fedora} || 0%{?rhel} >= 11
-%dir %{bash_completions_dir}
-%{bash_completions_dir}/nbdcopy
-%{bash_completions_dir}/nbddiscard
-%{bash_completions_dir}/nbddump
-%{bash_completions_dir}/nbdfuse
-%{bash_completions_dir}/nbdinfo
-%{bash_completions_dir}/nbdsh
-%if 0%{?have_ublk}
-%{bash_completions_dir}/nbdublk
-%endif
-%{bash_completions_dir}/nbdzero
-%else
 %dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/nbdcopy
 %{_datadir}/bash-completion/completions/nbddiscard
@@ -360,7 +317,6 @@ make %{?_smp_mflags} check || {
 %{_datadir}/bash-completion/completions/nbdublk
 %endif
 %{_datadir}/bash-completion/completions/nbdzero
-%endif
 
 %changelog
 %autochangelog
