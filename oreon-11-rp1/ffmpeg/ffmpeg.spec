@@ -12,11 +12,6 @@
 
 %bcond all_codecs 0
 
-%if 0%{?oreon}
-%bcond bootstrap 0
-%else
-%bcond bootstrap 0
-%endif
 
 %global pkg_suffix -free
 
@@ -35,21 +30,11 @@
 %bcond lto 1
 %endif
 
-%if 0%{?oreon}
 %bcond vpl 0
 %ifarch x86_64
 %bcond vmaf 1
 %else
 %bcond vmaf 0
-%endif
-%else
-%ifarch x86_64
-%bcond vpl 1
-%bcond vmaf 1
-%else
-%bcond vpl 0
-%bcond vmaf 0
-%endif
 %endif
 
 %ifarch s390 s390x riscv64
@@ -60,21 +45,11 @@
 %bcond ffnvcodec 1
 %endif
 
-%if 0%{?rhel}
-%bcond chromaprint 0
-%bcond flite 0
-%else
 %bcond chromaprint %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %bcond flite 1
-%endif
 
-%if 0%{?rhel} && 0%{?rhel} <= 9
-%bcond lcms2 0
-%bcond placebo 0
-%else
 %bcond lcms2 1
 %bcond placebo 1
-%endif
 
 %bcond evc_main 0
 
@@ -108,7 +83,7 @@ Name:           ffmpeg
 %global pkg_name %{name}%{?pkg_suffix}
 
 Version:        9.0.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A complete solution to record, convert and stream audio and video
 License:        GPL-3.0-or-later
 URL:            https://ffmpeg.org/
@@ -170,11 +145,7 @@ BuildRequires:  pkgconfig(codec2)
 BuildRequires:  pkgconfig(dav1d)
 BuildRequires:  pkgconfig(dvdnav)
 BuildRequires:  pkgconfig(dvdread)
-%if 0%{?fedora} > 44
-BuildRequires:  nv-codec-headers13.0
-%else
 BuildRequires:  pkgconfig(ffnvcodec)
-%endif
 BuildRequires:  pkgconfig(flac)
 BuildRequires:  pkgconfig(fontconfig)
 BuildRequires:  pkgconfig(freetype2)
@@ -184,7 +155,9 @@ BuildRequires:  pkgconfig(gl)
 BuildRequires:  pkgconfig(gnutls)
 BuildRequires:  pkgconfig(harfbuzz)
 BuildRequires:  pkgconfig(libilbc)
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(jack)
+%endif
 BuildRequires:  pkgconfig(lc3) >= 1.1.0
 %if %{with lcms2}
 BuildRequires:  pkgconfig(lcms2) >= 2.13
@@ -206,7 +179,9 @@ BuildRequires:  pkgconfig(libopenmpt)
 %if %{with placebo}
 BuildRequires:  pkgconfig(libplacebo) >= 4.192.0
 %endif
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(libpulse)
+%endif
 BuildRequires:  pkgconfig(libqrencode)
 BuildRequires:  pkgconfig(librabbitmq)
 BuildRequires:  pkgconfig(librist)
@@ -219,8 +194,12 @@ BuildRequires:  pkgconfig(libva-x11)
 BuildRequires:  pkgconfig(libwebp)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  pkgconfig(libzmq)
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(lilv-0)
+%endif
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(lv2)
+%endif
 BuildRequires:  pkgconfig(oapv)
 BuildRequires:  pkgconfig(ogg)
 BuildRequires:  pkgconfig(openal)
@@ -230,8 +209,12 @@ BuildRequires:  pkgconfig(openh264)
 BuildRequires:  pkgconfig(opus)
 BuildRequires:  pkgconfig(rav1e)
 BuildRequires:  pkgconfig(rubberband)
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(sdl2)
+%endif
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(smbclient)
+%endif
 BuildRequires:  pkgconfig(snappy)
 BuildRequires:  pkgconfig(soxr)
 BuildRequires:  pkgconfig(speex)
@@ -771,7 +754,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
     --enable-libiec61883 \
 %endif
     --enable-libilbc \
+%if !%{with bootstrap}
     --enable-libjack \
+%else
+    --disable-libjack \
+%endif
     --enable-libjxl \
     --enable-libklvanc \
     --disable-liblensfun \
@@ -792,7 +779,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
 %if %{with placebo}
     --enable-libplacebo \
 %endif
+%if !%{with bootstrap}
     --enable-libpulse \
+%else
+    --disable-libpulse \
+%endif
     --enable-libqrencode \
     --disable-libquirc \
     --enable-librabbitmq \
@@ -804,7 +795,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
 %endif
     --enable-librubberband \
     --disable-libshine \
+%if !%{with bootstrap}
     --enable-libsmbclient \
+%else
+    --disable-libsmbclient \
+%endif
     --enable-libsnappy \
     --enable-libsvtav1 \
     --enable-libsoxr \
@@ -856,7 +851,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
 %if %{with lto}
     --enable-lto \
 %endif
+%if !%{with bootstrap}
     --enable-lv2 \
+%else
+    --disable-lv2 \
+%endif
     --enable-lzma \
     --enable-manpages \
 %if %{with ffnvcodec}
@@ -866,7 +865,11 @@ cp -a doc/examples/{*.c,Makefile,README} _doc/examples/
     --enable-openal \
     --disable-openssl \
     --enable-pthreads \
+%if !%{with bootstrap}
     --enable-sdl2 \
+%else
+    --disable-sdl2 \
+%endif
     --enable-shared \
     --enable-swresample \
     --enable-swscale \
