@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond tests 0
-%else
-%bcond tests %{undefined rhel}
-%endif
 
 Name:           python-fasteners
 Version:        0.20
