@@ -7,7 +7,7 @@
 %oreon_bootstrap
 
 %bcond ctest 1
-%bcond mingw %{defined fedora}
+%bcond mingw 0
 
 %global lib_version 2608.0.0
 
