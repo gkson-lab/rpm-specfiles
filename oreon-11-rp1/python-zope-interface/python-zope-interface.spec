@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond docs 0
-%else
-%bcond docs %{undefined rhel}
-%endif
 %bcond tests 1
 
 %global _docdir_fmt %{name}
