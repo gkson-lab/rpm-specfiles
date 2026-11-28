@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?rhel} || 0%{?oreon}
 %bcond_with perl_TimeDate_enables_optional_test
-%else
-%bcond_without perl_TimeDate_enables_optional_test
-%endif
 
 Name:           perl-TimeDate
 Version:        2.35
