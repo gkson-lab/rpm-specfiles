@@ -63,7 +63,7 @@ find $RPM_BUILD_ROOT -type f -name "*.la" -exec rm -f {} ';'
 
 %files devel
 %{_libdir}/*.so
-%{_libdir}/pkgconfig/*.pc
+%{_libdir}/pkgconfig/libnfnetlink.pc
 %dir %{_includedir}/libnfnetlink
 %{_includedir}/libnfnetlink/*.h
 
