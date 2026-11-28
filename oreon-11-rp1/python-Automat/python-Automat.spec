@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond doc 0
-%else
-%bcond doc %{undefined rhel}
-%endif
 
 %global srcname Automat
 %global libname automat
