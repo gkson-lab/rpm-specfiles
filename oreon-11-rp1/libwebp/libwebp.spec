@@ -8,15 +8,11 @@
 
 %global _hardened_build 1
 
-%if 0%{?rhel} || 0%{?oreon}
 %bcond_with mingw
-%else
-%bcond_without mingw
-%endif
 
 Name:          libwebp
 Version:       1.6.0
-Release:       1%{?dist}
+Release:        2%{?dist}
 URL:           http://webmproject.org/
 Summary:       Library and tools for the WebP graphics format
 License:       Apache-2.0 AND BSD-3-Clause WITH Google-Patent-WebM AND BSD-3-Clause AND FSFULLRWD
