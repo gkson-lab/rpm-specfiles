@@ -8,15 +8,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond_with java
-%else
-%ifarch %{java_arches}
-%bcond_without java
-%else
-%bcond_with java
-%endif
-%endif
 
 Name: hdf5
 Version: 2.1.1
@@ -67,19 +59,7 @@ Provides: %{name} = %{_hdf5_compat_version}
 Provides: %{name}%{?_isa} = %{_hdf5_compat_version}
 
 %global with_mpich %{undefined flatpak}
-%if 0%{?oreon}
 %global with_openmpi 1
-%else
-%if 0%{?fedora} >= 40
-%ifarch %{ix86}
-%global with_openmpi 0
-%else
-%global with_openmpi %{undefined flatpak}
-%endif
-%else
-%global with_openmpi %{undefined flatpak}
-%endif
-%endif
 
 %if %{with_mpich}
 %global mpi_list mpich
