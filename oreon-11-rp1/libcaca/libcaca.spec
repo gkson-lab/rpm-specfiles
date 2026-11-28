@@ -15,11 +15,7 @@
 %bcond_without gl
 %endif
 
-%if 0%{?fedora} >= 40 || 0%{?rhel} > 9
-%bcond_with    ruby
-%else
 %bcond_without ruby
-%endif
 
 %define beta beta20
 
