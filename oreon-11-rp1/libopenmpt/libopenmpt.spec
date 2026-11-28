@@ -33,10 +33,6 @@ BuildRequires: pkgconfig(zlib)
 
 BuildRequires: pulseaudio-libs-devel
 
-%if 0%{?rhel} && 0%{?rhel} < 11
-Requires: libmpg123%{?_isa} >= 1.32.0
-%endif
-
 %description
 libopenmpt is a cross-platform C++ and C library to decode tracked music
 files (modules) into a raw PCM audio stream.
