@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?fedora}
-%bcond_without mingw
-%else
 %bcond_with mingw
-%endif
 
 %global common_description %{expand:
 WavPack is a completely open audio compression format providing lossless,
