@@ -20,13 +20,6 @@ Patch2:	libsndfile-1.2.2-stdbool.patch
 
 Patch3: libsndfile-1.2.2-tests-opus.patch
 
-%if %{undefined rhel} && !0%{?oreon}
-BuildRequires: oreon-rpm-macros
-BuildRequires: clang
-BuildRequires: gcc
-BuildRequires: gcc-c++
-BuildRequires:  autogen
-%endif
 BuildRequires:	alsa-lib-devel
 BuildRequires:	flac-devel
 BuildRequires:	libogg-devel
@@ -38,8 +31,12 @@ BuildRequires:	libtool
 BuildRequires:	make
 BuildRequires:	python3
 BuildRequires:  opus-devel
+%if !%{with bootstrap}
 BuildRequires:  lame-devel
+%endif
+%if !%{with bootstrap}
 BuildRequires:  mpg123-devel
+%endif
 
 %description
 libsndfile is a C library for reading and writing sound files such as
@@ -82,7 +79,11 @@ autoreconf -I M4 -fiv # for system-gsm patch
 	--enable-sqlite \
 	--enable-alsa \
 	--enable-largefile \
+%if !%{with bootstrap}
 	--enable-mpeg \
+%else
+	--disable-mpeg \
+%endif
 	--disable-static
 
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
@@ -105,9 +106,6 @@ cat > %{buildroot}%{_includedir}/sndfile.h <<EOF
 
 EOF
 
-%if 0%{?rhel} != 0
-rm -f %{buildroot}%{_bindir}/sndfile-jackplay
-%endif
 
 %check
 LD_LIBRARY_PATH=$PWD/src/.libs make check
