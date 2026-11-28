@@ -14,10 +14,8 @@
 
 %global examples 1
 
-%if 0%{?fedora} || 0%{?oreon}
 %global system_assimp 1
 %global system_openxr 1
-%endif
 
 Summary: Qt6 - Quick3D Libraries and utilities
 Name:    qt6-%{qt_module}
@@ -88,11 +86,6 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %autosetup -n %{qt_module}-everywhere-src-%{qt_version}%{?unstable:-%{prerelease}} -p1
 
 %build
-%if 0%{?rhel} >= 10
-%ifarch x86_64
-CXXFLAGS="$CXXFLAGS -mno-avx"
-%endif
-%endif
 
 %define _lto_cflags %{nil}
 
