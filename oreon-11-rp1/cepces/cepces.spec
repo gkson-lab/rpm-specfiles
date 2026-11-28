@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond_with selinux
-%else
-%bcond_without selinux
-%endif
 %global selinux_variants targeted
 %global selinuxtype targeted
 %global selinux_package_dir %{_datadir}/selinux/packages
