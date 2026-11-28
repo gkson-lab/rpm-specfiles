@@ -610,44 +610,12 @@ mksquashfs memdisk memdisk.squashfs -comp lzo			\
 %endif
 
 %ifarch ppc64le
-%if 0%{?oreon}
 %define ieee1275_mkimage()					\
 mkdir -p memdisk/fonts						\
 cp %{5}/unicode.pf2 memdisk/fonts				\
 mksquashfs memdisk memdisk.squashfs -comp lzo			\
 ./grub-mkimage -O %{1} -o %{2} -p '/grub2' -d grub-core ${GRUB_MODULES} \
 %{nil}
-%else
-%define ieee1275_mkimage()					\
-mkdir -p memdisk/fonts						\
-cp %{5}/unicode.pf2 memdisk/fonts				\
-mksquashfs memdisk memdisk.squashfs -comp lzo			\
-APPENDED_SIG_SIZE=0						\
-if [ -x /usr/bin/rpm-sign ]; then				\
-	touch empty.unsigned					\
-	rpm-sign --key %{4}					\\\
-		 --lkmsign empty.unsigned			\\\
-		 --output empty.signed				\
-	APPENDED_SIG_SIZE="$(stat -c '%s' empty.signed)"	\
-	rm empty.{un,}signed					\
-fi								\
-./grub-mkimage -O %{1} -o %{2}.orig				\\\
-	-d grub-core						\\\
-	-m memdisk.squashfs					\\\
-	-p '/grub2'						\\\
-	-x %{3}							\\\
-	--appended-signature-size ${APPENDED_SIG_SIZE}		\\\
-	${GRUB_MODULES}						\
-if [ -x /usr/bin/rpm-sign ]; then				\
-	truncate -s -${APPENDED_SIG_SIZE} %{2}.orig		\
-	rpm-sign --key %{4}					\\\
-		 --lkmsign %{2}.orig				\\\
-		 --output %{2}					\
-else								\
-	mv %{2}.orig %{2}					\
-fi								\
-%{nil}
-%endif
 %endif
 
 %define do_efi_build_images()					\
