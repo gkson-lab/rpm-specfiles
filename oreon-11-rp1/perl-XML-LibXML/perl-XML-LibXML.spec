@@ -60,9 +60,6 @@ BuildRequires:  perl(POSIX)
 BuildRequires:  perl(Test::More)
 BuildRequires:  perl(XML::SAX)
 BuildRequires:  perl(XML::SAX::ParserFactory)
-%if ! ( 0%{?rhel} || 0%{?oreon} )
-BuildRequires:  perl(Test::LeakTrace)
-%endif
 %if %{with thread_test}
 BuildRequires:  perl(threads)
 BuildRequires:  perl(threads::shared)
@@ -81,9 +78,6 @@ Obsoletes:      perl-XML-LibXML-Common <= 0.13
 %global __requires_exclude %{__requires_exclude}|^perl\\(Counter)\s*$
 %global __requires_exclude %{__requires_exclude}|^perl\\(Stacker)\s*$
 %global __requires_exclude %{__requires_exclude}|^perl\\(TestHelpers)\s*$
-%if 0%{?rhel}
-%global __requires_exclude %{__requires_exclude}|^perl\\(Test::LeakTrace)\s*$
-%endif
 
 %description
 This module implements a Perl interface to the GNOME libxml2 library
