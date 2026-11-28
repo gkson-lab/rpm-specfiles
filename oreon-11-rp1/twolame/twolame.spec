@@ -69,10 +69,6 @@ rm %{buildroot}%{_libdir}/*.la
 
 rm -rf %{buildroot}%{_docdir}
 
-%if 0%{?rhel} == 7
-%ldconfig_scriptlets libs
-%endif
-
 %files
 %doc AUTHORS ChangeLog NEWS README
 %{_bindir}/%{name}
