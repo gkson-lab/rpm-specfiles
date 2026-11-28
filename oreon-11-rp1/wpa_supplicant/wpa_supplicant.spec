@@ -7,11 +7,7 @@
 %oreon_bootstrap
 
 %global _hardened_build 1
-%if 0%{?fedora} || 0%{?oreon}
 %bcond_without gui
-%else
-%bcond_with gui
-%endif
 
 Summary: WPA/WPA2/IEEE 802.1X Supplicant
 Name: wpa_supplicant
@@ -49,16 +45,11 @@ BuildRequires: libnl3-devel
 BuildRequires: systemd-units
 BuildRequires: docbook-utils
 BuildRequires: clang
-%if 0%{?fedora} >= 41 && 0%{?fedora} < 45
-BuildRequires: openssl-devel-engine
-%endif
 Requires(post): systemd-sysv
 Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
-%if 0%{?rhel} >= 10 || 0%{?fedora} >= 45 || 0%{?oreon} >= 11
 Requires: pkcs11-provider >= 1.0
-%endif
 
 Obsoletes: libeap < %{epoch}:%{version}-%{release}
 Obsoletes: libeap-devel < %{epoch}:%{version}-%{release}
@@ -86,9 +77,7 @@ Graphical User Interface for wpa_supplicant written using QT
 pushd wpa_supplicant
   cp defconfig .config
   export CFLAGS="${CFLAGS:-%optflags} -fPIE -DPIE"
-%if 0%{?rhel} >= 10 || 0%{?fedora} >= 45 || 0%{?oreon} >= 11
   export CFLAGS="$CFLAGS -DOPENSSL_NO_ENGINE"
-%endif
   export CXXFLAGS="${CXXFLAGS:-%optflags} -fPIE -DPIE"
   export LDFLAGS="${LDFLAGS:-%optflags} -pie -Wl,-z,now"
   export BINDIR="%{_sbindir}"
