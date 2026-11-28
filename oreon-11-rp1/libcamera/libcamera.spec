@@ -11,6 +11,9 @@
 
 %ifarch %{arm64}
 %bcond pisp %{undefined rhel}
+%if %{with bootstrap}
+%bcond pisp 0
+%endif
 %endif
 
 Name:    libcamera
@@ -39,8 +42,12 @@ BuildRequires: openssl
 BuildRequires: ninja-build
 BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: gnutls-devel
+%if !%{with bootstrap}
 BuildRequires: pkgconfig(gstreamer-video-1.0)
+%endif
+%if !%{with bootstrap}
 BuildRequires: pkgconfig(gstreamer-allocators-1.0)
+%endif
 BuildRequires: libatomic
 BuildRequires: pkgconfig(libdw)
 BuildRequires: libevent-devel
@@ -59,7 +66,9 @@ BuildRequires: python3-devel
 BuildRequires: python3-jinja2
 BuildRequires: python3-ply
 BuildRequires: python3-pyyaml
+%if !%{with bootstrap}
 BuildRequires: SDL2-devel
+%endif
 BuildRequires: systemd-devel
 %if %{with pisp}
 BuildRequires: libpisp-devel
@@ -100,6 +109,7 @@ Requires:    %{name}%{?_isa} = %{version}-%{release}
 %description tools
 Command line tools for %{name}
 
+%if !%{with bootstrap}
 %package     qcam
 Summary:     Graphical QCam application for %{name}
 License:     GPL-2.0-or-later AND MIT
@@ -114,6 +124,8 @@ Requires:    %{name}%{?_isa} = %{version}-%{release}
 
 %description gstreamer
 GSTreamer plugins for %{name}
+
+%endif
 
 %package     v4l2
 Summary:     V4L2 compatibility layer for %{name}
@@ -142,6 +154,10 @@ export CXXFLAGS="%{optflags} -Wno-deprecated-declarations"
 
 %meson \
     -Dv4l2=enabled \
+%if %{with bootstrap}
+    -Dcam=disabled \
+    -Dgstreamer=disabled \
+%endif
     -Dlc-compliance=disabled \
     -Dlibunwind=disabled \
     -Dtest=true \
@@ -187,6 +203,7 @@ install -D -m 644 %SOURCE3 %{buildroot}/%{_udevrulesdir}/
 %{_libexecdir}/libcamera/
 %exclude %{_libexecdir}/libcamera/v4l2-compat.so
 
+%if !%{with bootstrap}
 %files gstreamer
 %{_libdir}/gstreamer-1.0/libgstlibcamera.so
 
@@ -194,6 +211,8 @@ install -D -m 644 %SOURCE3 %{buildroot}/%{_udevrulesdir}/
 %{_bindir}/qcam
 %{_datadir}/applications/qcam.desktop
 %{_metainfodir}/qcam.metainfo.xml
+
+%endif
 
 %files tools
 %license LICENSES/GPL-2.0-only.txt
