@@ -23,26 +23,6 @@ BuildRequires:	rubygem(minitest) >= 5
 BuildRequires:	rubygem(rexml)
 BuildRequires:	rubygem(rouge) >= 3.26.0
 BuildRequires:	rubygem(test-unit)
-%if ! 0%{?rhel} && ! 0%{?oreon}
-BuildRequires:	rubygem(stringex)
-BuildRequires:	tidy
-BuildRequires:	tex
-BuildRequires:	tex(acronym.sty)
-BuildRequires:	tex(amssymb.sty)
-BuildRequires:	tex(amsmath.sty)
-BuildRequires:	tex(amsthm.sty)
-BuildRequires:	tex(amsfonts.sty)
-BuildRequires:	tex(listings.sty)
-BuildRequires:	tex(xpatch.sty)
-BuildRequires:	tex(utf8x.def)
-%if 0%{?fedora} >= 44
-BuildRequires:	texlive-koma-script
-BuildRequires:	texlive-ec
-%else
-BuildRequires:	tex(scrartcl.cls)
-BuildRequires:	tex-ec
-%endif
-%endif
 Requires:	ruby(release)
 Requires:	ruby(rubygems)
 BuildArch: noarch
@@ -94,13 +74,11 @@ LANG=C.UTF-8
 
 pushd .%{gem_instdir}
 
-%if 0%{?rhel} || 0%{?oreon}
 sed -i test/testcases/block/04_header/with_auto_ids.options \
        -e '\@transliterated_header_ids@s|true|false|'
 sed -i \
        test/testcases/block/04_header/with_auto_ids.* \
        -e '\@[Tr]ransliterated@d'
-%endif
 
 sed -i.skip test/test_files.rb \
 	-e "\@EXCLUDE_LATEX_FILES =@s|^\(.*\)$|\1 'test/testcases/block/04_header/with_auto_ids.text', #texlive 2022|"
