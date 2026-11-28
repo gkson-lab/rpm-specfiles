@@ -64,12 +64,7 @@ BuildRequires:  pkgconfig(xt)
 BuildRequires:  pkgconfig(lcms2)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  pkgconfig(librsvg-2.0)
-%if 0%{?rhel} && 0%{?rhel} < 9
-BuildRequires:  pkgconfig(IlmBase)
-BuildRequires:  pkgconfig(OpenEXR) < 2.5.6
-%else
 BuildRequires:  pkgconfig(OpenEXR)
-%endif
 BuildRequires:  pkgconfig(fftw3)
 BuildRequires:  pkgconfig(libwebp)
 BuildRequires:  jbigkit-devel
@@ -77,13 +72,9 @@ BuildRequires:  pkgconfig(libjxl)
 BuildRequires:  pkgconfig(libopenjp2) >= 2.1.0
 BuildRequires:  pkgconfig(libcgraph) >= 2.9.0
 BuildRequires:  pkgconfig(raqm)
-%if 0%{?fedora} || 0%{?rhel} > 8 || 0%{?oreon}
 BuildRequires:  pkgconfig(lqr-1)
-%endif
 BuildRequires:  pkgconfig(libraw) >= 0.14.8
-%if 0%{?fedora} >= 43 || 0%{?oreon}
 BuildRequires:  pkgconfig(libuhdr) >= 1.3.0
-%endif
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(libzip) >= 1.0.0
 BuildRequires:  pkgconfig(pango) >= 1.28.1
@@ -268,12 +259,8 @@ export CFLAGS="%{optflags} -DIMPNG_SETJMP_IS_THREAD_SAFE"
         --with-jxl \
         --with-openjp2 \
         --with-raw \
-%if 0%{?fedora} || 0%{?rhel} > 8 || 0%{?oreon}
         --with-lqr \
-%if 0%{?fedora} >= 43 || 0%{?oreon}
         --with-uhdr \
-%endif
-%endif
         --with-gvc \
         --with-raqm \
 %if %{with libheif}
