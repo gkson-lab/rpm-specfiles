@@ -42,11 +42,7 @@ BuildRequires: systemd-devel
 BuildRequires: glib2-devel
 BuildRequires: openssl-devel
 BuildRequires: libxcrypt-devel
-%if %{defined rhel} || (0%{?oreon} >= 11)
 Provides: bundled(linux-atm) = 2.4.1
-%else
-BuildRequires: linux-atm-libs-devel
-%endif
 
 Requires: glibc >= 2.0.6
 Requires: /etc/pam.d/system-auth
