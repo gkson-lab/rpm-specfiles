@@ -14,20 +14,6 @@
 %global multilib_archs x86_64 %{ix86} %{?mips} ppc64 ppc s390x s390 sparc64 sparcv9
 %global multilib_basearchs x86_64 %{?mips64} ppc64 s390x sparc64
 
-%if 0%{?fedora} < 29 && 0%{?rhel} < 9
-%ifarch %{ix86}
-%global no_sse2  -no-sse2
-%endif
-%endif
-
-%if 0%{?fedora} < 30  || 0%{?rhel} > 6
-%global no_feature_statx -no-feature-statx
-%global no_feature_renameat2 -no-feature-renameat2
-%endif
-%if 0%{?rhel} && 0%{?rhel} > 6
-%global no_feature_getentropy -no-feature-getentropy
-%endif
-
 %if 0%{?flatpak}
 %global qtchooser 0
 %else
@@ -51,10 +37,6 @@
 %global qt_module qtbase
 
 %global rpm_macros_dir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_sysconfdir}/rpm; echo $d)
-
-%if 0%{?fedora}
-%global qt_settings 1
-%endif
 
 %global examples 1
 
@@ -185,29 +167,18 @@ BuildRequires: pkgconfig(xkbcommon-x11) >= 0.4.1
 BuildRequires: pkgconfig(xkeyboard-config)
 %global vulkan 1
 BuildRequires: pkgconfig(vulkan)
-%if 0%{?fedora} || 0%{?rhel} > 6 || 0%{?oreon}
 %global egl 1
 BuildRequires: pkgconfig(egl)
 BuildRequires: pkgconfig(gbm)
 BuildRequires: pkgconfig(glesv2)
 %global sqlite -system-sqlite
 BuildRequires: pkgconfig(sqlite3) >= 3.7
-%if 0%{?fedora} > 22 || 0%{?oreon}
 %global harfbuzz -system-harfbuzz
 BuildRequires: pkgconfig(harfbuzz) >= 0.9.42
-%endif
 BuildRequires: pkgconfig(icu-i18n)
-%if 0%{?fedora} > 37 || 0%{?rhel} > 7 || 0%{?oreon}
 BuildRequires: pkgconfig(libpcre2-16) >= 10.20
-%else
-BuildRequires: pkgconfig(libpcre) >= 8.0
-%endif
 %global pcre -system-pcre
 BuildRequires: pkgconfig(xcb-xkb)
-%else
-BuildRequires: libicu-devel
-%global pcre -qt-pcre
-%endif
 BuildRequires: pkgconfig(xcb)
 BuildRequires: pkgconfig(xcb-glx)
 BuildRequires: pkgconfig(xcb-icccm)
@@ -230,9 +201,6 @@ BuildRequires: xorg-x11-server-Xvfb
 Requires:      qt5-filesystem
 
 %if 0%{?qtchooser}
-%if 0%{?fedora}
-Conflicts: qt < 1:4.8.6-10
-%endif
 Requires(post): %{_sbindir}/update-alternatives
 Requires(postun): %{_sbindir}/update-alternatives
 %endif
@@ -241,10 +209,8 @@ Requires: qt-settings
 %endif
 Requires: %{name}-common = %{version}-%{release}
 
-%if 0%{?rhel} || 0%{?oreon}
 %global ibase -no-sql-ibase
 %global tds -no-sql-tds
-%endif
 
 %global use_gold_linker -no-use-gold-linker
 
@@ -325,11 +291,7 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %package mysql
 Summary: MySQL driver for Qt5's SQL classes
-%if 0%{?rhel} && 0%{?rhel} < 9
-BuildRequires: mysql-devel
-%else
 BuildRequires: mariadb-connector-c-devel
-%endif
 Requires: %{name}%{?_isa} = %{version}-%{release}
 %description mysql
 %{summary}.
@@ -360,11 +322,6 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %package gui
 Summary: Qt5 GUI-related libraries
 Requires: %{name}%{?_isa} = %{version}-%{release}
-%if 0%{?fedora} || 0%{?rhel} >= 8
-Recommends: mesa-dri-drivers%{?_isa}
-Recommends: qt5-qtwayland%{?_isa}
-Recommends: qt5-qttranslations
-%endif
 Obsoletes: qt5-qtbase-x11 < 5.2.0
 Provides:  qt5-qtbase-x11 = %{version}-%{release}
 Obsoletes: adwaita-qt5 <= 1.4.2
@@ -393,14 +350,7 @@ echo '%{source6_hash}  %{SOURCE6}' | sha256sum -c -
 %patch -P55 -p1 -b .no_relocatable
 %patch -P56 -p1 -b .libglvnd
 %patch -P57 -p1 -b .qt5-qtbase-cxxflag
-%if 0%{?fedora} < 35
-%patch -P58 -p1 -b .firebird
-%else
 %patch -P59 -p1 -b .firebird
-%endif
-%if 0%{?fedora} > 27
-%patch -P60 -p1 -b .mysql
-%endif
 %patch -P61 -p1
 
 %patch -P90 -p1 -b .gcc11
@@ -410,38 +360,8 @@ echo '%{source6_hash}  %{SOURCE6}' | sha256sum -c -
 %patch -P102 -p1
 %patch -P103 -p1
 %patch -P104 -p1
-%if 0%{?fedora} >= 45 || 0%{?rhel} >= 11
-%patch -P105 -p1
-%endif
-
-%if 0%{?fedora} > 30 || 0%{?rhel} > 8
-%patch -P150 -p1 -b .use-wayland-on-gnome.patch
-%endif
-%if 0%{?fedora} > 38 || 0%{?rhel} > 9
-%patch -P151 -p1
-%patch -P152 -p1
-%patch -P153 -p1
-%patch -P155 -p1
-%patch -P157 -p1
-%patch -P158 -p1
-%patch -P159 -p1
-%patch -P160 -p1
-%patch -P161 -p1
-%patch -P162 -p1
-%patch -P163 -p1
-%patch -P164 -p1
-%patch -P165 -p1
-%patch -P166 -p1
-%patch -P167 -p1
-%patch -P168 -p1
-%patch -P169 -p1
-%endif
 
 %patch -P180 -p1
-
-%if 0%{?fedora} < 39
-%patch -P200 -p1
-%endif
 
 pushd src/3rdparty
 mkdir UNUSED
@@ -639,14 +559,6 @@ done
 popd
 
 install -p -m755 -D %{SOURCE6} %{buildroot}%{_sysconfdir}/X11/xinit/xinitrc.d/10-qt5-check-opengl2.sh
-
-%if 0%{?fedora} < 29 && 0%{?rhel} < 9
-privat_header_file=%{buildroot}%{_qt5_headerdir}/QtCore/%{version}/QtCore/private/qconfig_p.h
-grep -v QT_FEATURE_sse2 $privat_header_file > ${privat_header_file}.me
-mv ${privat_header_file}.me ${privat_header_file}
-cat >>${privat_header_file}<<EOF
-EOF
-%endif
 
 mkdir -p %{buildroot}%{_qt5_headerdir}/QtXcb
 install -m 644 src/plugins/platforms/xcb/*.h %{buildroot}%{_qt5_headerdir}/QtXcb/
