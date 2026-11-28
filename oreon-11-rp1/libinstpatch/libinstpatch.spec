@@ -8,11 +8,7 @@
 
 %bcond introspection 0
 
-%if 0%{?oreon}
 %bcond ctest 0
-%else
-%bcond ctest %{undefined rhel}
-%endif
 %ifarch %{ix86} x86_64 ppc ppc64 ppc64le ppc64p7 s390 s390x %{arm} aarch64 riscv64
 %global arch_has_asan 1
 %endif
