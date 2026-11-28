@@ -25,55 +25,26 @@
 
 %bcond_without alsa
 %bcond_without vulkan
-%bcond gstreamer 1
+%bcond gstreamer %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
-%if 0%{?rhel} && 0%{?rhel} < 9
-%bcond_with pulse
-%bcond_with jack
-%else
-%bcond_without pulse
-%bcond_without jack
-%endif
+%bcond pulse %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%bcond jack %{?with_bootstrap:0}%{!?with_bootstrap:1}
 
-%if 0%{?rhel}
-%bcond_with jackserver_plugin
-%bcond_with libmysofa
-%bcond_with lv2
+%bcond jackserver_plugin %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%bcond libmysofa %{?with_bootstrap:0}%{!?with_bootstrap:1}
+%bcond lv2 %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %bcond_with roc
 %bcond_with ffado
 %bcond_with onnx
-%else
-%bcond_without jackserver_plugin
-%if 0%{?oreon}
-%bcond_without libmysofa
-%bcond_without lv2
-%bcond_with roc
-%bcond_with ffado
-%bcond_with onnx
-%else
-%bcond_without libmysofa
-%bcond_without lv2
-%bcond_without roc
-%ifarch s390x
-%bcond_with ffado
-%bcond_with onnx
-%elifarch %{ix86}
-%bcond_without ffado
-%bcond_with onnx
-%else
-%bcond_without ffado
-%bcond_without onnx
-%endif
-%endif
-%endif
 
-%if (0%{?rhel} && 0%{?rhel} < 11) || (0%{?fedora} && 0%{?fedora} < 36) || ("%{_arch}" == "s390x") || ("%{_arch}" == "ppc64le")
+%if ("%{_arch}" == "s390x") || ("%{_arch}" == "ppc64le")
 %bcond_with libcamera_plugin
 %else
-%bcond_without libcamera_plugin
+%bcond libcamera_plugin %{?with_bootstrap:0}%{!?with_bootstrap:1}
 %endif
 
 %bcond_without v4l2
+
 
 Name:           pipewire
 Summary:        Media Sharing Server
@@ -121,21 +92,25 @@ BuildRequires:  libv4l-devel
 BuildRequires:  doxygen
 BuildRequires:  python3-docutils
 BuildRequires:  graphviz
+%if !%{with bootstrap}
 BuildRequires:  sbc-devel
-BuildRequires:  liblc3-devel
-BuildRequires:  libsndfile-devel
-BuildRequires:  ncurses-devel
-BuildRequires:  pulseaudio-libs-devel
-BuildRequires:  avahi-devel
-%if (0%{?fedora} && 0%{?fedora} < 44) || (0%{?rhel} && 0%{?rhel} < 11)
-BuildRequires:  pkgconfig(webrtc-audio-processing-1)
-%else
-BuildRequires:  pkgconfig(webrtc-audio-processing-2)
 %endif
+BuildRequires:  liblc3-devel
+%if !%{with bootstrap}
+BuildRequires:  libsndfile-devel
+%endif
+BuildRequires:  ncurses-devel
+%if !%{with bootstrap}
+BuildRequires:  pulseaudio-libs-devel
+%endif
+BuildRequires:  avahi-devel
+BuildRequires:  pkgconfig(webrtc-audio-processing-2)
 BuildRequires:  libusb1-devel
 BuildRequires:  readline-devel
 BuildRequires:  openssl-devel
+%if !%{with bootstrap}
 BuildRequires:  libcanberra-devel
+%endif
 BuildRequires:  libuv-devel
 BuildRequires:  speexdsp-devel
 BuildRequires:  systemd-rpm-macros
@@ -206,11 +181,9 @@ Summary:        PipeWire media server ALSA support
 License:        MIT
 Recommends:     %{name}%{?_isa} = %{version}-%{release}
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
-%if ! (0%{?fedora} && 0%{?fedora} < 34)
 Supplements:    %{name} = %{version}-%{release}
 Obsoletes:      alsa-plugins-jack < 1.2.2-5
 Obsoletes:      alsa-plugins-pulseaudio < 1.2.2-5
-%endif
 
 %description alsa
 This package contains an ALSA plugin for the PipeWire media server.
@@ -237,11 +210,9 @@ Summary:        PipeWire JACK implementation
 License:        MIT
 Recommends:     %{name}%{?_isa} = %{version}-%{release}
 Requires:       %{name}-jack-audio-connection-kit-libs%{?_isa} = %{version}-%{release}
-%if ! (0%{?fedora} && 0%{?fedora} < 34)
 Supplements:    %{name} = %{version}-%{release}
 Obsoletes:      jack-audio-connection-kit < 1.9.16-2
 Obsoletes:      jack-audio-connection-kit-example-clients < 1.9.22
-%endif
 
 %description jack-audio-connection-kit
 This package provides a JACK implementation based on PipeWire
@@ -308,7 +279,6 @@ Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 Conflicts:      pulseaudio
 Conflicts:      %{name}-libpulse < 0.3.13-6
 Conflicts:      %{name}-pulseaudio < 0.3.13-6
-%if ! (0%{?fedora} && 0%{?fedora} < 34)
 Supplements:    %{name} = %{version}-%{release}
 Obsoletes:      pulseaudio < 14.2-3
 Obsoletes:      pulseaudio-esound-compat < 14.2-3
@@ -320,7 +290,6 @@ Obsoletes:      pulseaudio-module-lirc < 14.2-3
 Obsoletes:      pulseaudio-module-x11 < 14.2-3
 Obsoletes:      pulseaudio-module-zeroconf < 14.2-3
 Obsoletes:      pulseaudio-qpaeq < 14.2-3
-%endif
 
 Provides:       pulseaudio-daemon
 Conflicts:      pulseaudio-daemon
@@ -395,7 +364,9 @@ This package contains the mysofa support for PipeWire filter-chain.
 %package module-filter-chain-lv2
 Summary:        PipeWire media server lv2 filter-chain support
 License:        MIT
+%if %{with lv2}
 BuildRequires:  lilv-devel
+%endif
 Recommends:     %{name}%{?_isa} = %{version}-%{release}
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
@@ -479,6 +450,7 @@ cp %{SOURCE1} subprojects/packagefiles/
     %{!?with_onnx:-D onnxruntime=disabled}					\
     %{!?with_roc:-D roc=disabled}						\
     %{!?with_ffado:-D libffado=disabled}					\
+    %{?with_bootstrap:-D sndfile=disabled}					\
     %{nil}
 %meson_build
 
