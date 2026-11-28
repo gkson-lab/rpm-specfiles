@@ -23,9 +23,7 @@ BuildRequires: oreon-rpm-macros
 BuildRequires:  python%{python3_pkgversion}-devel
 %if %{with tests}
 BuildRequires:  git-core
-%if %{undefined rhel}
 BuildRequires:  mercurial
-%endif
 %endif
 
 %description
@@ -40,7 +38,7 @@ Summary:        %{summary}
 Setuptools_scm handles managing your Python package versions in SCM metadata.
 It also handles file finders for the supported SCMs.
 
-%pyproject_extras_subpkg -n python%{python3_pkgversion}-setuptools_scm simple,toml%{!?rhel:,rich}
+%pyproject_extras_subpkg -n python%{python3_pkgversion}-setuptools_scm simple,toml,rich
 
 %prep
 %oreon_sha256
@@ -51,15 +49,9 @@ It also handles file finders for the supported SCMs.
 %pyproject_patch_dependency mypy:ignore
 %pyproject_patch_dependency ruff:ignore
 %pyproject_patch_dependency flake8:ignore
-%if %{defined rhel}
-%pyproject_patch_dependency rich:ignore:br_only
-%pyproject_patch_dependency pytest-timeout:ignore
-%pyproject_patch_dependency pytest-xdist:ignore
-sed -Ei '/^\[tool.pytest.ini_options\]/,/^\[/ { /^timeout/d }' pyproject.toml
-%endif
 
 %generate_buildrequires
-%pyproject_buildrequires %{?with_tests:-g test %{!?rhel:-x rich}} -x simple,toml
+%pyproject_buildrequires %{?with_tests:-g test -x rich} -x simple,toml
 
 %build
 %pyproject_wheel
@@ -75,7 +67,7 @@ ln -s ./setuptools-scm-%{python3_version} %{buildroot}%{_bindir}/setuptools-scm
 
 %if %{with tests}
 %check
-%pytest -v %{!?rhel:-n auto} -k 'not test_pip_download and not test_xmlsec_download_regression and not test_get_version_blank_tag_regex and not test_setuptools_version_keyword_ensures_regex'
+%pytest -v -n auto -k 'not test_pip_download and not test_xmlsec_download_regression and not test_get_version_blank_tag_regex and not test_setuptools_version_keyword_ensures_regex'
 %endif
 
 %files -n python%{python3_pkgversion}-setuptools_scm -f %{pyproject_files}
