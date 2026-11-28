@@ -152,7 +152,8 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 
 %files devel
 %{_libdir}/lib*.so
-%{_libdir}/pkgconfig/*.pc
+%{_libdir}/pkgconfig/polkit-gobject-1.pc
+%{_libdir}/pkgconfig/polkit-agent-1.pc
 %{_datadir}/gir-1.0/*.gir
 %{_includedir}/*
 %{_datadir}/gettext/its/polkit.its
