@@ -14,7 +14,7 @@
 
 %global examples 1
 
-%bcond flite 0%{?fedora}
+%bcond flite 0
 
 Summary: Qt6 - Speech component
 Name:    qt6-%{qt_module}
