@@ -8,11 +8,7 @@
 
 %bcond autoreconf 1
 
-%if 0%{?oreon}
 %bcond mingw 0
-%else
-%bcond mingw %{undefined el10}
-%endif
 
 Name:           freexl
 Version:        2.0.0
