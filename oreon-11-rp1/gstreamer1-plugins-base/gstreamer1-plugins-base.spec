@@ -6,8 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond cdparanoia %{undefined rhel}
-%bcond libvisual %{undefined rhel}
+%bcond cdparanoia 1
+%bcond libvisual 1
 
 %global         majorminor      1.0
 
@@ -477,7 +477,23 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gst-play-1.0
 %{_datadir}/gir-1.0/GstGLWayland-%{majorminor}.gir
 %{_datadir}/gir-1.0/GstGLX11-%{majorminor}.gir
 
-%{_libdir}/pkgconfig/*.pc
+%{_libdir}/pkgconfig/gstreamer-plugins-base-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-allocators-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-app-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-audio-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-fft-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-gl-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-gl-egl-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-gl-prototypes-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-gl-wayland-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-gl-x11-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-pbutils-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-riff-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-rtp-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-rtsp-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-sdp-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-tag-%{majorminor}.pc
+%{_libdir}/pkgconfig/gstreamer-video-%{majorminor}.pc
 
 %if 0
 %files devel-docs
