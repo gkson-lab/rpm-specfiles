@@ -10,10 +10,6 @@
 
 %global with_mingw 0
 
-%if 0%{?fedora}
-%global with_mingw 1
-%endif
-
 Name:    libsoup3
 Version: 3.8.1
 Release: 1%{?dist}
