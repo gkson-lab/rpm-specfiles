@@ -9,13 +9,8 @@
 %bcond pyjwt 1
 %bcond reauth 0
 
-%if 0%{?rhel}
 %bcond grpcio 0
 %bcond tests 0
-%else
-%bcond grpcio 0
-%bcond tests 0
-%endif
 
 %bcond pytest_localserver %[ %{undefined el10} && %{undefined el9} ]
 
