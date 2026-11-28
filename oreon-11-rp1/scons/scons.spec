@@ -88,10 +88,6 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -n scons-%{version} -N -T -b 0
 %endif
 
-%if 0%{?fedora} < 43 || 0%{?rhel} > 9
-%patch -P 0 -p1 -b .backup
-%endif
-
 rm -rf *.egg-info
 
 %generate_buildrequires
@@ -112,9 +108,6 @@ install -pm 644 *.1 %{buildroot}%{_mandir}/man1/
 rm -f %{buildroot}%{_prefix}/*.1
 
 %files -n python3-%{name} -f %{pyproject_files}
-%if 0%{?fedora} < 43 || 0%{?rhel} > 9
-%license LICENSE SCons/Tool/docbook/docbook-xsl-1.76.1/COPYING
-%endif
 %{_bindir}/%{name}
 %{_bindir}/%{name}ign
 %{_bindir}/%{name}-configure-cache
