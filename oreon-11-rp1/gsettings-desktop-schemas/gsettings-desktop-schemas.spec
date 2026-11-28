@@ -29,13 +29,8 @@ BuildRequires:  meson
 
 Requires: glib2 >= 2.31.0
 
-%if 0%{?rhel} && 0%{?rhel} >= 10
-Recommends: font(redhattextvf)
-Recommends: font(redhatmonovf)
-%else
 Recommends: font(adwaitasans)
 Recommends: font(adwaitamono)
-%endif
 
 %description
 gsettings-desktop-schemas contains a collection of GSettings schemas for
@@ -80,7 +75,7 @@ glib-compile-schemas --dry-run --strict %{buildroot}%{_datadir}/glib-2.0/schemas
 %files devel
 %doc HACKING
 %{_includedir}/*
-%{_datadir}/pkgconfig/*
+%{_datadir}/pkgconfig/gsettings-desktop-schemas.pc
 %{_datadir}/gir-1.0/GDesktopEnums-3.0.gir
 
 %changelog
