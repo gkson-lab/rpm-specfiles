@@ -6,15 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if ! (0%{?rhel})
-%if 0%{?oreon}
 %bcond_with perl_Tie_IxHash_enables_optional_test
-%else
-%bcond_without perl_Tie_IxHash_enables_optional_test
-%endif
-%else
-%bcond_with perl_Tie_IxHash_enables_optional_test
-%endif
 
 Name:           perl-Tie-IxHash
 Version:        1.23
