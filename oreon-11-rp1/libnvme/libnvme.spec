@@ -26,9 +26,6 @@ BuildRequires: json-c-devel >= 0.13
 BuildRequires: openssl-devel
 BuildRequires: dbus-devel
 BuildRequires: keyutils-libs-devel
-%if 0%{?fedora} || 0%{?rhel} > 9
-BuildRequires: kernel-headers >= 5.15
-%endif
 
 %description
 Provides type definitions for NVMe specification structures,
