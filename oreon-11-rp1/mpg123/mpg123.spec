@@ -31,11 +31,12 @@ BuildRequires: pkgconfig(alsa)
 
 Requires: %{name}-libs%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 
-%if 0%{?fedora}
-%global enable_jack 1
-%global enable_portaudio 1
-%endif
 %global enable_pulse 1
+%if %{with bootstrap}
+%global enable_jack 0
+%global enable_portaudio 0
+%global enable_pulse 0
+%endif
 
 %global _summary %{summary}
 
