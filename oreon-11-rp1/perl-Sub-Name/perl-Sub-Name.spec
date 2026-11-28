@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond_with perl_Sub_Name_enables_optional_test
-%else
-%bcond_without perl_Sub_Name_enables_optional_test
-%endif
 
 Name:		perl-Sub-Name
 Version:	0.28
