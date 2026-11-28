@@ -10,13 +10,6 @@
 %define min_fedora 41
 
 %define arches_qemu_kvm         %{ix86} x86_64 %{power64} aarch64 s390x riscv64
-%if 0%{?rhel}
-    %if 0%{?rhel} >= 10
-        %define arches_qemu_kvm     x86_64 aarch64 s390x riscv64
-    %else
-        %define arches_qemu_kvm     x86_64 aarch64 s390x
-    %endif
-%endif
 
 %define arches_64bit            x86_64 %{power64} aarch64 s390x riscv64
 %define arches_x86              %{ix86} x86_64
@@ -24,9 +17,6 @@
 %define arches_systemtap_64bit  %{arches_64bit}
 %define arches_dmidecode        %{arches_x86} aarch64 riscv64
 %define arches_xen              %{arches_x86} aarch64
-%if 0%{?fedora}
-    %define arches_xen          x86_64 aarch64
-%endif
 %define arches_vbox             %{arches_x86}
 %define arches_ceph             %{arches_64bit}
 %define arches_zfs              %{arches_x86} %{power64} %{arm}
@@ -44,11 +34,7 @@
 %ifarch %{arches_64bit}
     %define with_qemu      0%{!?_without_qemu:1}
 %else
-    %if 0%{?fedora} > 43
-        %define with_qemu  0
-    %else
         %define with_qemu  0%{!?_without_qemu:1}
-    %endif
 %endif
 
 %ifarch %{arches_qemu_kvm}
@@ -57,17 +43,9 @@
     %define with_qemu_kvm      0
 %endif
 
-%if 0%{?fedora} >= 42
-    %define with_account_add 0
-%else
     %define with_account_add 1
-%endif
 
 %define with_qemu_tcg      %{with_qemu}
-
-%if 0%{?rhel}
-    %define with_qemu_tcg 0
-%endif
 
 %if ! %{with_qemu_tcg} && ! %{with_qemu_kvm}
     %define with_qemu 0
@@ -81,20 +59,10 @@
 %define with_storage_rbd      0%{!?_without_storage_rbd:1}
 
 %define with_storage_gluster 0%{!?_without_storage_gluster:1}
-%if 0%{?rhel}
-    %define with_storage_gluster 0
-%endif
 
-%if 0%{?fedora}
-    %define with_storage_zfs      0%{!?_without_storage_zfs:1}
-%else
     %define with_storage_zfs      0
-%endif
 
 %define with_storage_iscsi_direct 0%{!?_without_storage_iscsi_direct:1}
-%if 0%{?rhel}
-    %define with_storage_iscsi_direct 0
-%endif
 
 %define with_numactl          0%{!?_without_numactl:1}
 
@@ -129,32 +97,10 @@
     %define with_ch 0
 %endif
 
-%if 0%{?rhel}
-    %define with_openvz 0
-    %define with_vbox 0
-    %define with_vmware 0
-    %define with_libxl 0
-    %define with_lxc 0
-    %define with_ch 0
-%endif
-
 %define with_firewalld_zone 0%{!?_without_firewalld_zone:1}
 
 %if %{with_lxc}
     %define with_fuse      0%{!?_without_fuse:1}
-%endif
-
-%if 0%{?fedora}
-    %define with_sanlock 0%{!?_without_sanlock:1}
-%endif
-%if 0%{?rhel}
-    %ifarch %{arches_qemu_kvm}
-        %define with_sanlock 0%{!?_without_sanlock:1}
-    %endif
-%endif
-
-%if 0%{?fedora}
-    %define with_libssh2 0%{!?_without_libssh2:1}
 %endif
 
 %define with_wireshark 0%{!?_without_wireshark:1}
@@ -169,13 +115,6 @@
 %endif
 
 %if %{with_qemu}
-    %if 0%{?fedora} || 0%{?rhel}
-        %define with_nbdkit 0%{!?_without_nbdkit:1}
-
-        %if 0%{?fedora}
-            %define with_nbdkit_config_default 0%{!?_without_nbdkit_config_default:1}
-        %endif
-    %endif
 %endif
 
 %ifarch %{arches_dmidecode}
@@ -183,17 +122,9 @@
 %endif
 
 %define with_modular_daemons 0
-%if 0%{?fedora} || 0%{?rhel}
-    %define with_modular_daemons 1
-%endif
 
-%if 0%{?rhel} >= 10 || 0%{?fedora}
-    %define prefer_nftables 1
-    %define firewall_backend_priority nftables,iptables
-%else
     %define prefer_nftables 0
     %define firewall_backend_priority iptables,nftables
-%endif
 
 %define qemu_user  qemu
 %define qemu_group  qemu
@@ -206,21 +137,10 @@
 %define with_mingw32 0
 %define with_mingw64 0
 
-%if 0%{?fedora}
-    %if 0%{!?_without_mingw:1}
-        %define with_mingw32 0%{!?_without_mingw32:1}
-        %define with_mingw64 0%{!?_without_mingw64:1}
-    %endif
-
-    %define mingw_build_win32 %{with_mingw32}
-    %define mingw_build_win64 %{with_mingw64}
-%endif
-
 %if !%{with_native}
     %global debug_package %{nil}
 %endif
 
-%if 0%{?oreon}
 %define with_openvz 0
 %define with_vbox 0
 %define with_vmware 0
@@ -240,13 +160,8 @@
 %define with_numad 0
 %define with_mingw32 0
 %define with_mingw64 0
-%endif
 
-%if 0%{?rhel} && !0%{?eln}
-    %define enable_werror -Dwerror=true
-%else
     %define enable_werror -Dwerror=false -Dgit_werror=disabled
-%endif
 
 %define tls_priority "@LIBVIRT,SYSTEM"
 
@@ -473,11 +388,7 @@ Requires: dbus
     %if %{with_account_add}
 Requires(pre): shadow-utils
     %endif
-    %if 0%{?fedora}
-Requires: gettext-runtime
-    %else
 Requires: gettext
-    %endif
 
 Obsoletes: libvirt-admin < 7.3.0
 Provides: libvirt-admin = %{version}-%{release}
@@ -688,10 +599,7 @@ multipath storage using device mapper.
 Summary: Storage driver plugin for gluster
 Requires: libvirt-daemon-driver-storage-core = %{version}-%{release}
 Requires: libvirt-libs = %{version}-%{release}
-        %if 0%{?fedora}
-Requires: glusterfs-client >= 2.0.1
-        %endif
-        %if 0%{?fedora} || 0%{?with_storage_gluster}
+        %if 0%{?with_storage_gluster}
 Requires: /usr/sbin/gluster
         %endif
 
@@ -716,10 +624,6 @@ volumes using the ceph protocol.
 Summary: Storage driver plugin for ZFS
 Requires: libvirt-daemon-driver-storage-core = %{version}-%{release}
 Requires: libvirt-libs = %{version}-%{release}
-        %if 0%{?fedora} && 0%{?fedora} < 43
-Requires: /sbin/zfs
-Requires: /sbin/zpool
-        %endif
 
 %description daemon-driver-storage-zfs
 The storage driver backend adding implementation of the storage APIs for
@@ -743,9 +647,6 @@ Requires: libvirt-daemon-driver-storage-gluster = %{version}-%{release}
     %if %{with_storage_rbd}
 Requires: libvirt-daemon-driver-storage-rbd = %{version}-%{release}
     %endif
-    %if %{with_storage_zfs} && 0%{?fedora} && 0%{?fedora} < 43
-Requires: libvirt-daemon-driver-storage-zfs = %{version}-%{release}
-    %endif
 
 %description daemon-driver-storage
 The storage driver plugin for the libvirtd daemon, providing
@@ -768,10 +669,6 @@ Requires: systemd-container
 Requires: swtpm-tools
         %if %{with_numad}
 Requires: numad
-        %endif
-        %if 0%{?fedora} || 0%{?rhel}
-Recommends: passt
-Recommends: passt-selinux
         %endif
         %if %{with_nbdkit}
 Recommends: nbdkit
@@ -1092,11 +989,7 @@ MinGW Windows libvirt virtualization library.
 %autosetup -S git_am
 
 %build
-%if 0%{?fedora} >= %{min_fedora} || 0%{?rhel} >= %{min_rhel} || 0%{?oreon}
     %define supported_platform 1
-%else
-    %define supported_platform 0
-%endif
 
 %if ! %{supported_platform}
 echo "This RPM requires either Fedora >= %{min_fedora} or RHEL >= %{min_rhel}"
