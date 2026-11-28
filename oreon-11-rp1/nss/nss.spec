@@ -12,7 +12,7 @@
 # NOTE: To avoid NVR clashes of nspr* packages:
 # - reset %%{nspr_release} to 1, when updating %%{nspr_version}
 # - increment %%{nspr_version}, when updating the NSS part only
-%global baserelease 1
+%global baserelease 2
 %global nss_release %baserelease
 # use "%%global nspr_release %%[%%baserelease+n]" to handle offsets when
 # release number between nss and nspr are different.
@@ -719,11 +719,7 @@ mkdir -p $RPM_BUILD_ROOT/%{_libdir}/pkgconfig
 mkdir -p $RPM_BUILD_ROOT/%{saved_files_dir}
 mkdir -p $RPM_BUILD_ROOT/%{dracut_modules_dir}
 mkdir -p $RPM_BUILD_ROOT/%{dracut_conf_dir}
-%if %{defined rhel}
-%else
-# because of the pp.1 conflict with perl-PAR-Packer
 mkdir -p $RPM_BUILD_ROOT%{_datadir}/doc/nss-tools
-%endif
 
 install -m 755 %{SOURCE6} $RPM_BUILD_ROOT/%{dracut_modules_dir}/module-setup.sh
 install -m 644 %{SOURCE7} $RPM_BUILD_ROOT/%{dracut_conf_dir}/50-nss-softokn.conf
@@ -813,11 +809,7 @@ done
 for f in certutil cmsutil crlutil derdump modutil pk12util signtool signver ssltap vfychain vfyserv; do
   install -c -m 644 ./dist/docs/nroff/${f}.1 $RPM_BUILD_ROOT%{_mandir}/man1/${f}.1
 done
-%if %{defined rhel}
-install -c -m 644 ./dist/docs/nroff/pp.1 $RPM_BUILD_ROOT%{_mandir}/man1/pp.1
-%else
 install -c -m 644 ./dist/docs/nroff/pp.1 $RPM_BUILD_ROOT%{_datadir}/doc/nss-tools/pp.1
-%endif
 
 # Copy the man pages for the nss databases
 for f in %{dbfiles}; do
@@ -908,12 +900,8 @@ fi
 # unsupported tools
 %doc %{_mandir}/man1/derdump.1*
 %doc %{_mandir}/man1/signtool.1*
-%if %{defined rhel}
-%doc %{_mandir}/man1/pp.1*
-%else
 %dir %{_datadir}/doc/nss-tools
 %doc %{_datadir}/doc/nss-tools/pp.1
-%endif
 %doc %{_mandir}/man1/ssltap.1*
 %doc %{_mandir}/man1/vfychain.1*
 %doc %{_mandir}/man1/vfyserv.1*
