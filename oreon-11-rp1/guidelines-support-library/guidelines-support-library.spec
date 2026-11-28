@@ -18,10 +18,6 @@ Summary: Guidelines Support Library
 Source0: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Patch:   guidelines-support-library-4.2.0-test-c++17.patch
 
-%if 0%{?fedora} && 0%{?fedora} >= 42
-ExcludeArch: %{ix86}
-%endif
-
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
