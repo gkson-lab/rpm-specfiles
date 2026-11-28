@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if ! (0%{?rhel} || 0%{?oreon})
-%bcond_without perl_Test_Warnings_enables_optional_test
-%else
 %bcond_with perl_Test_Warnings_enables_optional_test
-%endif
 
 Name:		perl-Test-Warnings
 Version:	0.038
