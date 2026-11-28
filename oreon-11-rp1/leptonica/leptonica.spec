@@ -6,17 +6,9 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?rhel} >= 9 || 0%{?oreon}
 %bcond_with gnuplot
-%else
-%bcond_without gnuplot
-%endif
 
-%if 0%{?rhel} || 0%{?oreon}
 %bcond_with mingw
-%else
-%bcond_without mingw
-%endif
 
 Name:          leptonica
 Version:       1.87.0
