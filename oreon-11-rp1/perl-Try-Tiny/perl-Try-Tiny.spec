@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if ! (0%{?rhel})
 %{bcond_without perl_Try_Tiny_enables_optional_test}
-%else
-%{bcond_with perl_Try_Tiny_enables_optional_test}
-%endif
 
 Name:		perl-Try-Tiny
 Summary:	Minimal try/catch with proper localization of $@
