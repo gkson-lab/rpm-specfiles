@@ -19,35 +19,13 @@
 
 %bcond_without rdma
 
-%if 0%{?oreon}
 %bcond_with java
-%else
-%ifarch %{java_arches}
-%bcond_without java
-%else
-%bcond_with java
-%endif
-%endif
 
-%if 0%{?rhel}
-%bcond_with orangefs
-%bcond_with sphinx
-%else
-%if 0%{?oreon}
 %bcond_without orangefs
 %bcond_with sphinx
-%else
-%bcond_without orangefs
-%bcond_without sphinx
-%endif
-%endif
 
 %ifarch x86_64
-%if 0%{?rhel} >= 10
-%bcond_with psm2
-%else
 %bcond_without psm2
-%endif
 %else
 %bcond_with psm2
 %endif
