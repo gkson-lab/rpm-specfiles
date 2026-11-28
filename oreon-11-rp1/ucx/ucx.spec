@@ -21,11 +21,7 @@
 %bcond_with    efa
 
 %ifarch x86_64
-%if 0%{?fedora} <= 42
-%bcond_with rocm
-%else
 %bcond_without rocm
-%endif
 %else
 %bcond_with rocm
 %endif
