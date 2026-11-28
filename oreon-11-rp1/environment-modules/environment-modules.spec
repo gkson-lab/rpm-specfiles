@@ -46,10 +46,6 @@ Requires(postun): %{_bindir}/update-alternatives
 Provides:       environment(modules)
 Obsoletes:      environment-modules-compat <= 4.8.99
 
-%if 0%{?fedora}
-Recommends:     nagelfar
-%endif
-
 %description
 The Environment Modules package provides for the dynamic modification of
 a user's environment via modulefiles.
