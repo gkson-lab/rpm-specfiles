@@ -21,22 +21,6 @@
 %else
 %bcond_with rbd_rwl_cache
 %endif
-%if 0%{?fedora} || 0%{?rhel}
-%ifarch s390x %{arm64} riscv64
-%bcond_with system_pmdk
-%else
-%bcond_without system_pmdk
-%endif
-%bcond_without selinux
-%bcond_without amqp_endpoint
-%bcond_without kafka_endpoint
-%bcond_without lttng
-%bcond_without libradosstriper
-%bcond_without ocf
-%global luarocks_package_name luarocks
-%bcond_without lua_packages
-%global _remote_tarball_prefix https://download.ceph.com/tarballs/
-%endif
 %if 0%{?suse_version}
 %ifarch s390x
 %bcond_with system_pmdk
@@ -74,30 +58,15 @@
 %else
 %bcond_without jaeger
 %endif
-%if 0%{?fedora} || 0%{?suse_version} >= 1500 || 0%{?rhel}
 %bcond_without cephfs_shell
-%else
-%bcond_with cephfs_shell
-%endif
-%if 0%{?fedora} || 0%{?rhel}
-%bcond_without system_arrow
-%bcond_without system_utf8proc
-%else
 %bcond_with system_arrow
 %bcond_with system_utf8proc
-%endif
 %ifarch x86_64
-%if 0%{?fedora} || 0%{?rhel}
-%bcond_without system_qat
+%bcond_with system_qat
 %else
 %bcond_with system_qat
 %endif
-%else
-%bcond_with system_qat
-%endif
-%if 0%{?fedora} || 0%{?suse_version} || 0%{?rhel} || 0%{?oreon}
 %global weak_deps 1
-%endif
 %if %{with selinux}
 %if 0%{?centos}
 %global _selinux_policy_version 0.0.0
@@ -113,11 +82,7 @@
 %global _find_debuginfo_dwz_opts %{nil}
 %endif
 %bcond_with sccache
-%if 0%{?rhel} && 0%{?rhel} >= 10
-%bcond_without pypkg
-%else
 %bcond_with pypkg
-%endif
 
 %{!?_udevrulesdir: %global _udevrulesdir /lib/udev/rules.d}
 %{!?tmpfiles_create: %global tmpfiles_create systemd-tmpfiles --create}
@@ -155,9 +120,7 @@ fi
 Name:		ceph
 Version:	21.2.0
 Release:	1%{?dist}
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 Epoch:		2
-%endif
 
 %global _epoch_prefix %{?epoch:%{epoch}:}
 
@@ -227,17 +190,13 @@ BuildRequires:	cmake > 3.5
 BuildRequires:	pkgconfig(fuse3)
 BuildRequires:	grpc-devel
 BuildRequires:	libzstd-devel
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 BuildRequires:	libatomic
-%endif
 %bcond_without ld_mold
 %if 0%{with ld_mold}
 BuildRequires:	mold
 %endif
 %if 0%{with tcmalloc}
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 BuildRequires:	gperftools-devel >= 2.7.90
-%endif
 %if 0%{?suse_version}
 BuildRequires:	gperftools-devel >= 2.4
 %endif
@@ -316,9 +275,7 @@ BuildRequires:	re2-devel
 %if 0%{with jaeger}
 BuildRequires:	bison
 BuildRequires:	flex
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 BuildRequires:	json-devel
-%endif
 %if 0%{?suse_version}
 BuildRequires:	nlohmann_json-devel
 %endif
@@ -383,7 +340,6 @@ BuildRequires:	liblz4-devel >= 1.7
 BuildRequires:	golang-github-prometheus-prometheus
 BuildRequires:	jsonnet
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 Requires:	systemd
 %if 0%{with system_boost}
 BuildRequires:	boost-random
@@ -402,10 +358,8 @@ BuildRequires:	python%{python3_pkgversion}-prettytable
 BuildRequires:	python%{python3_pkgversion}-pyyaml
 BuildRequires:	python%{python3_pkgversion}-sphinx
 BuildRequires:	lz4-devel >= 1.7
-%endif
 %if 0%{with make_check}
 BuildRequires:	golang
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 BuildRequires:	/usr/bin/promtool
 BuildRequires:	libtool-ltdl-devel
 BuildRequires:	xmlsec1
@@ -418,7 +372,6 @@ BuildRequires:	xmlsec1-openssl-devel
 BuildRequires:	python%{python3_pkgversion}-cherrypy
 BuildRequires:	python%{python3_pkgversion}-routes
 BuildRequires:	python%{python3_pkgversion}-scipy
-%endif
 %if 0%{?suse_version}
 BuildRequires:	libxmlsec1-1
 BuildRequires:	libxmlsec1-nss1
@@ -429,10 +382,8 @@ BuildRequires:	python%{python3_pkgversion}-numpy-devel
 %endif
 %endif
 %if %{with lttng}
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 BuildRequires:	lttng-ust-devel
 BuildRequires:	libbabeltrace-devel
-%endif
 %if 0%{?suse_version}
 BuildRequires:	babeltrace-devel
 %endif
@@ -440,16 +391,10 @@ BuildRequires:	babeltrace-devel
 %if 0%{?suse_version}
 BuildRequires:	libexpat-devel
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 BuildRequires:	expat-devel
-%endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 BuildRequires:	oreon-rpm-config
-%endif
 %if 0%{with crimson}
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 BuildRequires:	cryptopp-devel
-%endif
 %if 0%{?suse_version}
 BuildRequires:	libcryptopp-devel
 BuildRequires:	libnuma-devel
@@ -482,11 +427,6 @@ Requires:	logrotate
 Requires:	psmisc
 Requires:	util-linux
 Requires:	which
-%if 0%{?rhel} && 0%{?rhel} < 8
-%if 0%{with tcmalloc}
-Requires:	gperftools-libs >= 2.6.1
-%endif
-%endif
 %if 0%{?weak_deps}
 Recommends:	chrony
 Recommends:	nvme-cli
@@ -548,9 +488,7 @@ Requires:	python%{python3_pkgversion}-cephfs = %{_epoch_prefix}%{version}-%{rele
 Requires:	python%{python3_pkgversion}-rgw = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_pkgversion}-ceph-argparse = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_pkgversion}-ceph-common = %{_epoch_prefix}%{version}-%{release}
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 Requires:	python%{python3_pkgversion}-prettytable
-%endif
 %if 0%{?suse_version}
 Requires:	python%{python3_pkgversion}-PrettyTable
 %endif
@@ -652,22 +590,14 @@ Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-mgr-smb = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-grafana-dashboards = %{_epoch_prefix}%{version}-%{release}
 Requires:	ceph-prometheus-alerts = %{_epoch_prefix}%{version}-%{release}
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 Requires:	python%{python3_pkgversion}-grpcio
 Requires:	python%{python3_pkgversion}-grpcio-tools
 Requires:	python%{python3_pkgversion}-jmespath
 Requires:	python%{python3_pkgversion}-xmltodict
-%endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 Requires:	python%{python3_pkgversion}-cherrypy
 Requires:	python%{python3_pkgversion}-routes
 %if 0%{?weak_deps}
 Recommends:	python%{python3_pkgversion}-saml
-%if 0%{?fedora}
-Recommends:	python%{python3_pkgversion}-grpcio
-Recommends:	python%{python3_pkgversion}-grpcio-tools
-%endif
-%endif
 %endif
 %if 0%{?suse_version}
 Requires:	python%{python3_pkgversion}-CherryPy
@@ -688,9 +618,7 @@ Group:		System/Filesystems
 %endif
 Requires:	ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Requires:	python%{python3_pkgversion}-numpy
-%if 0%{?fedora} || 0%{?suse_version} || 0%{?rhel} >= 10 || 0%{?oreon}
 Requires:	python%{python3_pkgversion}-scikit-learn
-%endif
 Requires:	python3-scipy
 %description mgr-diskprediction-local
 ceph-mgr-diskprediction-local is a ceph-mgr module that tries to predict
@@ -705,9 +633,7 @@ Group:		System/Filesystems
 Requires:	python%{python3_pkgversion}-prettytable
 Requires:	python%{python3_pkgversion}-requests
 Requires:	python%{python3_pkgversion}-dateutil
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 Requires:	python%{python3_pkgversion}-pyyaml
-%endif
 %if 0%{?suse_version}
 Requires:	python%{python3_pkgversion}-PyYAML
 %endif
@@ -791,11 +717,9 @@ Requires:	openssh
 Requires:	python%{python3_pkgversion}-CherryPy
 Requires:	python%{python3_pkgversion}-Jinja2
 %endif
-%if 0%{?rhel} || 0%{?fedora} || 0%{?oreon}
 Requires:	openssh-clients
 Requires:	python%{python3_pkgversion}-cherrypy
 Requires:	python%{python3_pkgversion}-jinja2
-%endif
 %description mgr-cephadm
 ceph-mgr-cephadm is a ceph-mgr module for orchestration functions using
 the integrated cephadm deployment tool management operations.
@@ -955,9 +879,7 @@ Group:          System/Filesystems
 %endif
 Requires:       ceph-mgr = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:      ceph-mgr-modules-core < %{_epoch_prefix}%{version}-%{release}
-%if 0%{?fedora} || 0%{?rhel} >= 8 || 0%{?oreon} || 0%{?openEuler}
 Requires:       python%{python3_pkgversion}-cherrypy
-%endif
 %if 0%{?suse_version}
 Requires:       python%{python3_pkgversion}-CherryPy
 %endif
@@ -1132,9 +1054,7 @@ Requires:	ceph-selinux = %{_epoch_prefix}%{version}-%{release}
 %endif
 Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 Requires:	librgw2 = %{_epoch_prefix}%{version}-%{release}
-%if 0%{?rhel} || 0%{?fedora} || 0%{?oreon}
 Requires:	mailcap
-%endif
 %if 0%{?weak_deps}
 Recommends:	gawk
 %endif
@@ -1198,9 +1118,6 @@ Requires:	ceph-osd = %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	ceph-osd < %{_epoch_prefix}%{version}-%{release}
 Requires(posttrans):	%{_sbindir}/update-alternatives
 Requires(preun):	%{_sbindir}/update-alternatives
-%if 0%{?rhel} >= 10
-Requires:	c-ares%{?_isa} >= 1.28.0
-%endif
 %description osd-classic
 classic-osd is the object storage daemon for the Ceph distributed file
 system.  It is responsible for storing objects on a local file system
@@ -1249,9 +1166,7 @@ Summary:	RADOS distributed object store client library
 %if 0%{?suse_version}
 Group:		System/Libraries
 %endif
-%if 0%{?rhel} || 0%{?fedora} || 0%{?oreon}
 Obsoletes:	ceph-libs < %{_epoch_prefix}%{version}-%{release}
-%endif
 %description -n librados2
 RADOS is a reliable, autonomic distributed object storage cluster
 developed as part of the Ceph distributed storage system. This is a
@@ -1396,9 +1311,7 @@ Requires:	librados2 = %{_epoch_prefix}%{version}-%{release}
 %if 0%{?suse_version}
 Requires(post): coreutils
 %endif
-%if 0%{?rhel} || 0%{?fedora} || 0%{?oreon}
 Obsoletes:	ceph-libs < %{_epoch_prefix}%{version}-%{release}
-%endif
 %description -n librbd1
 RBD is a block device striped across multiple distributed objects in
 RADOS, a reliable, autonomic distributed object storage cluster
@@ -1440,10 +1353,8 @@ Summary:	Ceph distributed file system client library
 Group:		System/Libraries
 %endif
 Obsoletes:	libcephfs1 < %{_epoch_prefix}%{version}-%{release}
-%if 0%{?rhel} || 0%{?fedora} || 0%{?oreon}
 Obsoletes:	ceph-libs < %{_epoch_prefix}%{version}-%{release}
 Obsoletes:	ceph-libcephfs < %{_epoch_prefix}%{version}-%{release}
-%endif
 Recommends:	libcephfs-proxy2 = %{_epoch_prefix}%{version}-%{release}
 %description -n libcephfs2
 Ceph is a distributed network file system designed to provide excellent
@@ -1515,11 +1426,9 @@ descriptions, and submitting the command to the appropriate daemon.
 
 %package -n python%{python3_pkgversion}-ceph-common
 Summary:	Python 3 utility libraries for Ceph
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 Requires:	python%{python3_pkgversion}-pyyaml
 %if %{with pypkg}
 Recommends:	python%{python3_pkgversion}-ceph-smb-ctl
-%endif
 %endif
 %if 0%{?suse_version}
 Requires:	python%{python3_pkgversion}-PyYAML
@@ -1758,9 +1667,7 @@ env | sort
     -DWITH_OCF:BOOL=ON \
 %endif
     -DWITH_SYSTEM_ZSTD:BOOL=ON \
-%if 0%{?fedora} || 0%{?rhel} >= 10 || 0%{?oreon}
     -DWITH_SYSTEM_ROCKSDB:BOOL=OFF \
-%endif
     -DWITH_SYSTEM_LIBURING:BOOL=ON \
 %if 0%{with system_boost}
     -DWITH_SYSTEM_BOOST:BOOL=ON \
@@ -1808,9 +1715,7 @@ env | sort
 %else
     -DBOOST_J:STRING=%{_smp_build_ncpus} \
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
     -DWITH_FMT_HEADER_ONLY:BOOL=ON \
-%endif
 %if 0%{with system_arrow}
     -DWITH_SYSTEM_ARROW:BOOL=ON \
 %else
@@ -1880,9 +1785,7 @@ mv %{buildroot}%{_bindir}/crimson-osd %{buildroot}%{_bindir}/ceph-osd-crimson
 mv %{buildroot}%{_bindir}/ceph-osd %{buildroot}%{_bindir}/ceph-osd-classic
 
 install -m 0644 -D src/etc-rbdmap %{buildroot}%{_sysconfdir}/ceph/rbdmap
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 install -m 0644 -D etc/sysconfig/ceph %{buildroot}%{_sysconfdir}/sysconfig/ceph
-%endif
 %if 0%{?suse_version}
 install -m 0644 -D etc/sysconfig/ceph %{buildroot}%{_fillupdir}/sysconfig.%{name}
 %endif
@@ -1982,9 +1885,7 @@ mv %{buildroot}%{_exec_prefix}/sbin/ceph-create-keys %{buildroot}%{_bindir}/
 %{_libdir}/libmgr_op_tp.so*
 %endif
 %config(noreplace) %{_sysconfdir}/logrotate.d/ceph
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %config(noreplace) %{_sysconfdir}/sysconfig/ceph
-%endif
 %if 0%{?suse_version}
 %{_fillupdir}/sysconfig.*
 %endif
@@ -2014,9 +1915,7 @@ if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl preset ceph.target ceph-crash.service >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_post ceph.target ceph-crash.service
-%endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start ceph.target ceph-crash.service >/dev/null 2>&1 || :
 fi
@@ -2037,9 +1936,7 @@ fi
 %if 0%{?suse_version}
 %service_del_preun ceph.target ceph-crash.service
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_preun ceph.target ceph-crash.service
-%endif
 
 %files common
 %dir %{_docdir}/ceph
@@ -2117,10 +2014,8 @@ fi
 %pre common
 CEPH_GROUP_ID=167
 CEPH_USER_ID=167
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 /usr/sbin/groupadd ceph -g $CEPH_GROUP_ID -o -r 2>/dev/null || :
 /usr/sbin/useradd ceph -u $CEPH_USER_ID -o -r -g ceph -s /sbin/nologin -c "Ceph daemons" -d %{_localstatedir}/lib/ceph 2>/dev/null || :
-%endif
 %if 0%{?suse_version}
 if ! getent group ceph >/dev/null ; then
     CEPH_GROUP_ID_OPTION=""
@@ -2156,9 +2051,7 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset ceph-mds@.service ceph-mds.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_post ceph-mds@.service ceph-mds.target
-%endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start ceph-mds.target >/dev/null 2>&1 || :
 fi
@@ -2167,9 +2060,7 @@ fi
 %if 0%{?suse_version}
 %service_del_preun ceph-mds@.service ceph-mds.target
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_preun ceph-mds@.service ceph-mds.target
-%endif
 
 %postun mds
 %systemd_postun ceph-mds@.service ceph-mds.target
@@ -2200,9 +2091,7 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset ceph-mgr@.service ceph-mgr.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_post ceph-mgr@.service ceph-mgr.target
-%endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start ceph-mgr.target >/dev/null 2>&1 || :
 fi
@@ -2211,9 +2100,7 @@ fi
 %if 0%{?suse_version}
 %service_del_preun ceph-mgr@.service ceph-mgr.target
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_preun ceph-mgr@.service ceph-mgr.target
-%endif
 
 %postun mgr
 %systemd_postun ceph-mgr@.service ceph-mgr.target
@@ -2381,9 +2268,7 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset ceph-mon@.service ceph-mon.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_post ceph-mon@.service ceph-mon.target
-%endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start ceph-mon.target >/dev/null 2>&1 || :
 fi
@@ -2392,9 +2277,7 @@ fi
 %if 0%{?suse_version}
 %service_del_preun ceph-mon@.service ceph-mon.target
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_preun ceph-mon@.service ceph-mon.target
-%endif
 
 %postun mon
 %systemd_postun ceph-mon@.service ceph-mon.target
@@ -2431,9 +2314,7 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset cephfs-mirror@.service cephfs-mirror.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_post cephfs-mirror@.service cephfs-mirror.target
-%endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start cephfs-mirror.target >/dev/null 2>&1 || :
 fi
@@ -2442,9 +2323,7 @@ fi
 %if 0%{?suse_version}
 %service_del_preun cephfs-mirror@.service cephfs-mirror.target
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_preun cephfs-mirror@.service cephfs-mirror.target
-%endif
 
 %postun -n cephfs-mirror
 %systemd_postun cephfs-mirror@.service cephfs-mirror.target
@@ -2478,9 +2357,7 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset ceph-rbd-mirror@.service ceph-rbd-mirror.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_post ceph-rbd-mirror@.service ceph-rbd-mirror.target
-%endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start ceph-rbd-mirror.target >/dev/null 2>&1 || :
 fi
@@ -2489,9 +2366,7 @@ fi
 %if 0%{?suse_version}
 %service_del_preun ceph-rbd-mirror@.service ceph-rbd-mirror.target
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_preun ceph-rbd-mirror@.service ceph-rbd-mirror.target
-%endif
 
 %postun -n rbd-mirror
 %systemd_postun ceph-rbd-mirror@.service ceph-rbd-mirror.target
@@ -2517,9 +2392,7 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset ceph-immutable-object-cache@.service ceph-immutable-object-cache.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_post ceph-immutable-object-cache@.service ceph-immutable-object-cache.target
-%endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start ceph-immutable-object-cache.target >/dev/null 2>&1 || :
 fi
@@ -2528,9 +2401,7 @@ fi
 %if 0%{?suse_version}
 %service_del_preun ceph-immutable-object-cache@.service ceph-immutable-object-cache.target
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_preun ceph-immutable-object-cache@.service ceph-immutable-object-cache.target
-%endif
 
 %postun immutable-object-cache
 %systemd_postun ceph-immutable-object-cache@.service ceph-immutable-object-cache.target
@@ -2571,9 +2442,7 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset ceph-radosgw@.service ceph-radosgw.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_post ceph-radosgw@.service ceph-radosgw.target
-%endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start ceph-radosgw.target >/dev/null 2>&1 || :
 fi
@@ -2582,9 +2451,7 @@ fi
 %if 0%{?suse_version}
 %service_del_preun ceph-radosgw@.service ceph-radosgw.target
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_preun ceph-radosgw@.service ceph-radosgw.target
-%endif
 
 %postun radosgw
 %systemd_postun ceph-radosgw@.service ceph-radosgw.target
@@ -2614,9 +2481,7 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset ceph-osd@.service ceph-osd.target >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_post ceph-osd@.service ceph-osd.target
-%endif
 if [ $1 -eq 1 ] ; then
 /usr/bin/systemctl start ceph-osd.target >/dev/null 2>&1 || :
 fi
@@ -2626,9 +2491,7 @@ fi
 %if 0%{?suse_version}
 %service_del_preun ceph-osd@.service ceph-osd.target
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_preun ceph-osd@.service ceph-osd.target
-%endif
 
 %postun osd
 %systemd_postun ceph-osd@.service ceph-volume@.service ceph-osd.target
@@ -2689,17 +2552,13 @@ if [ $1 -eq 1 ] ; then
   /usr/bin/systemctl preset ceph-volume@.service >/dev/null 2>&1 || :
 fi
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_post ceph-volume@.service
-%endif
 
 %preun volume
 %if 0%{?suse_version}
 %service_del_preun ceph-volume@.service
 %endif
-%if 0%{?fedora} || 0%{?rhel} || 0%{?oreon}
 %systemd_preun ceph-volume@.service
-%endif
 
 %postun volume
 %systemd_postun ceph-volume@.service
