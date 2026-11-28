@@ -16,10 +16,6 @@
 
 %{?_with_asan:%global _with_asan --enable-asan}
 
-%if ( 0%{?rhel} && 0%{?rhel} < 7 )
-%global _with_asan %{nil}
-%endif
-
 %{?_with_cmocka:%global _with_cmocka --enable-cmocka}
 
 %{?_with_debug:%global _with_debug --enable-debug}
@@ -38,10 +34,6 @@
 
 %{?_without_libtirpc:%global _without_libtirpc --without-libtirpc}
 
-%if ( 0%{?rhel} && 0%{?rhel} < 8 )
-%global _without_libtirpc --without-libtirpc
-%endif
-
 %{?_without_tcmalloc:%global _without_tcmalloc --without-tcmalloc}
 
 %ifnarch x86_64
@@ -52,31 +44,13 @@
 
 %{?_without_server:%global _without_server --without-server}
 
-%if ( 0%{?rhel} && 0%{?rhel} < 7 )
-%global _without_server --without-server
-%endif
-
 %{?_without_syslog:%global _without_syslog --disable-syslog}
-
-%if ( ( 0%{?fedora} ) || ( 0%{?rhel} && 0%{?rhel} < 7 ) )
-%global _without_syslog --disable-syslog
-%endif
 
 %{?_with_tsan:%global _with_tsan --enable-tsan}
 
-%if ( 0%{?rhel} && 0%{?rhel} < 7 )
-%global _with_tsan %{nil}
-%endif
-
 %{?_with_valgrind:%global _with_valgrind --enable-valgrind}
 
-%if ( 0%{?rhel} && 0%{?rhel} >= 8 )
-%global selinuxbooleans rsync_full_access=1 rsync_client=1
-%endif
-
-%if ( 0%{?fedora} || ( 0%{?rhel} && 0%{?rhel} > 6 ) || 0%{?oreon} )
 %global _with_firewalld --enable-firewalld
-%endif
 
 %if ( 0%{?_tmpfilesdir:1} )
 %global _with_tmpfilesdir --with-tmpfilesdir=%{_tmpfilesdir}
@@ -91,20 +65,13 @@
 %global _without_ocf --without-ocf
 %endif
 
-%if ( 0%{?fedora} ) || ( 0%{?rhel} && 0%{?rhel} > 7 )
-%global _usepython3 1
-%global _pythonver 3
-%else
 %global _usepython3 0
 %global _pythonver 2
-%endif
 
-%if 0%{?oreon}
 %global _usepython3 1
 %global _pythonver 3
 %global _with_firewalld --enable-firewalld
 %global _without_syslog --disable-syslog
-%endif
 
 %global service_start()   /bin/systemctl --quiet start %1.service || : \
 %{nil}
@@ -120,13 +87,7 @@
 
 %{!?_pkgdocdir: %global _pkgdocdir %{_docdir}/%{name}-%{version}}
 
-%if ( 0%{?rhel} == 6 )
-%filter_provides_in %{_libdir}/glusterfs/%{version}/
-%global __filter_from_req %{?__filter_from_req} | grep -v -P '^(?!lib).*\.so.*$'
-%filter_setup
-%else
 %global __provides_exclude_from ^%{_libdir}/glusterfs/%{version}/.*$
-%endif
 
 Summary:          Distributed File System
 %if ( 0%{_for_fedora_koji_builds} )
@@ -160,10 +121,10 @@ Requires:         libglusterfs0%{?_isa} = %{version}-%{release}
 Requires:         libgfrpc0%{?_isa} = %{version}-%{release}
 Requires:         libgfxdr0%{?_isa} = %{version}-%{release}
 %{?systemd_requires}
-%if 0%{?_with_asan:1} && !( 0%{?rhel} && 0%{?rhel} < 7 )
+%if 0%{?_with_asan:1}
 BuildRequires:    libasan
 %endif
-%if 0%{?_with_tsan:1} && !( 0%{?rhel} && 0%{?rhel} < 7 )
+%if 0%{?_with_tsan:1}
 BuildRequires:    libtsan
 %endif
 BuildRequires:    bison
@@ -184,19 +145,11 @@ BuildRequires:    python%{_pythonver}-devel
 %if 0%{!?_without_tcmalloc:1}
 BuildRequires:    gperftools-devel
 %endif
-%if ( 0%{?rhel} && 0%{?rhel} < 8 )
-BuildRequires:    python-ctypes
-%endif
 %if ( ( 0%{?_with_ipv6default:1} ) || ( 0%{!?_without_libtirpc:1} ) )
 BuildRequires:    libtirpc-devel
 %endif
-%if ( 0%{?fedora} && 0%{?fedora} > 27 ) || ( 0%{?rhel} && 0%{?rhel} > 7 ) || 0%{?oreon}
 BuildRequires:    rpcgen
-%endif
 BuildRequires:    userspace-rcu-devel >= 0.7
-%if ( 0%{?rhel} && 0%{?rhel} < 7 )
-BuildRequires:    automake
-%endif
 BuildRequires:    libuuid-devel
 %if ( 0%{?_with_cmocka:1} )
 BuildRequires:    libcmocka-devel >= 1.0.1
@@ -242,9 +195,7 @@ and client framework.
 
 %package cli
 Summary:          GlusterFS CLI
-%if ( ! (0%{?rhel} && 0%{?rhel} < 7) )
 BuildRequires:    pkgconfig(bash-completion)
-%endif
 Requires:         libglusterfs0%{?_isa} = %{version}-%{release}
 
 %if "%{_sbindir}" == "%{_bindir}"
@@ -296,14 +247,7 @@ Requires:         %{name}-server%{?_isa} = %{version}-%{release}
 Requires:         python%{_pythonver}
 Requires:         python%{_pythonver}-prettytable
 Requires:         python%{_pythonver}-gluster = %{version}-%{release}
-%if ( 0%{?rhel} && 0%{?rhel} < 8 )
-Requires:         python-requests
-%else
 Requires:         python%{_pythonver}-requests
-%endif
-%if ( 0%{?rhel} && 0%{?rhel} < 7 )
-Requires:         python-argparse
-%endif
 %{?systemd_requires}
 
 %description events
@@ -368,24 +312,7 @@ Requires:         pcs >= 0.10.0
 Requires:         resource-agents >= 4.2.0
 Requires:         dbus
 
-%if ( 0%{?rhel} && 0%{?rhel} == 6 )
-Requires:         cman, pacemaker, corosync
-%endif
-
-%if ( 0%{?fedora} ) || ( 0%{?rhel} && 0%{?rhel} > 5 ) || 0%{?oreon}
 Requires:         net-tools
-%endif
-
-%if ( 0%{?fedora} && 0%{?fedora} > 25  || ( 0%{?rhel} && 0%{?rhel} > 6 ) )
-%if ( 0%{?rhel} && 0%{?rhel} < 8 )
-Requires: selinux-policy >= 3.13.1-160
-Requires(post):   policycoreutils-python
-Requires(postun): policycoreutils-python
-%else
-Requires(post):   policycoreutils-python-utils
-Requires(postun): policycoreutils-python-utils
-%endif
-%endif
 
 %description ganesha
 GlusterFS is a distributed file-system capable of scaling to several
@@ -411,13 +338,6 @@ Requires:         python%{_pythonver}-gluster = %{version}-%{release}
 Requires:         rsync
 Requires:         util-linux
 Requires:         tar
-%if ( 0%{?rhel} && 0%{?rhel} >= 8 )
-Requires(post):      policycoreutils-python-utils
-Requires(postun):    policycoreutils-python-utils
-Requires:            selinux-policy-targeted
-Requires(post):      selinux-policy-targeted
-BuildRequires:       selinux-policy-devel
-%endif
 
 %description geo-replication
 GlusterFS is a distributed file-system capable of scaling to several
@@ -673,8 +593,6 @@ Requires:         %{name} = %{version}-%{release}
 Requires:         libglusterfs0%{?_isa} = %{version}-%{release}
 Requires:         libgfchangelog0%{?_isa} = %{version}-%{release}
 Requires:         %{name}-cli = %{version}-%{release}
-%if ( 0%{?fedora} && 0%{?fedora} >= 30  || ( 0%{?rhel} && 0%{?rhel} >= 8 ) )
-%endif
 Requires:         %{name}-fuse = %{version}-%{release}
 Requires:         libgfapi0%{?_isa} = %{version}-%{release}
 Requires:         %{name}-client-xlators = %{version}-%{release}
@@ -682,23 +600,10 @@ Requires:         psmisc
 Requires:         lvm2
 %{?systemd_requires}
 %if (0%{?_with_firewalld:1})
-%if ( 0%{!?rhel} )
 Requires:         firewalld-filesystem
 %endif
-%endif
-%if ( 0%{?fedora} ) || ( 0%{?rhel} ) || 0%{?oreon}
 Requires:         rpcbind
-%else
-Requires:         portmap
-%endif
-%if ( 0%{?rhel} && 0%{?rhel} < 7 )
-Requires:         python-argparse
-%endif
-%if ( 0%{?fedora} && 0%{?fedora} > 27 ) || ( 0%{?rhel} && 0%{?rhel} > 7 ) || 0%{?oreon}
 Requires:         python%{_pythonver}-pyxattr
-%else
-Requires:         pyxattr
-%endif
 %if (0%{?_with_valgrind:1})
 Requires:         valgrind
 %endif
@@ -782,9 +687,7 @@ for file in $(find . -type f -name Makefile -print); do
 sed -i -e 's/-Wl,-dT.*$//' $file
 done
 
-%if ( 0%{?fedora} ) || ( 0%{?rhel} && 0%{?rhel} > 6 ) || 0%{?oreon}
 sed -i 's| \\\$compiler_flags |&\\\$LDFLAGS |' libtool
-%endif
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|' libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|' libtool
 
@@ -818,12 +721,7 @@ mkdir -p %{buildroot}%{_rundir}/gluster/
 find %{buildroot}%{_libdir} -name '*.a' -delete
 find %{buildroot}%{_libdir} -name '*.la' -delete
 
-%if ( 0%{?fedora} ) || ( 0%{?rhel} && 0%{?rhel} > 6 ) || 0%{?oreon}
 rm -rf %{buildroot}%{_pkgdocdir}/*
-%else
-rm -rf %{buildroot}%{_defaultdocdir}/%{name}
-mkdir -p %{buildroot}%{_pkgdocdir}
-%endif
 head -50 ChangeLog > ChangeLog.head && mv ChangeLog.head ChangeLog
 cat << EOM >> ChangeLog
 
@@ -901,9 +799,7 @@ install -m0644 -D glusterfs.sysusers.conf %{buildroot}%{_sysusersdir}/glusterfs.
 %post
 %{?ldconfig}
 %if ( 0%{!?_without_syslog:1} )
-%if ( 0%{?fedora} ) || ( 0%{?rhel} ) || 0%{?oreon}
 %systemd_postun_with_restart rsyslog
-%endif
 %endif
 exit 0
 
@@ -926,22 +822,10 @@ exit 0
 %endif
 
 %if ( 0%{!?_without_server:1} )
-%if ( 0%{?fedora} && 0%{?fedora} > 25 || ( 0%{?rhel} && 0%{?rhel} > 6 ) )
-%post ganesha
-if [ $1 -eq 1 ]; then
-  %selinux_set_booleans ganesha_use_fusefs=1
-fi
-exit 0
-%endif
 %endif
 
 %if ( 0%{!?_without_georeplication:1} )
 %post geo-replication
-%if ( 0%{?rhel} && 0%{?rhel} >= 8 )
-if [ $1 -eq 1 ]; then
-  %selinux_set_booleans %{selinuxbooleans}
-fi
-%endif
 if [ $1 -ge 1 ]; then
     %systemd_postun_with_restart glusterd
 fi
@@ -1047,9 +931,7 @@ fi
 %postun
 %{?ldconfig}
 %if ( 0%{!?_without_syslog:1} )
-%if ( 0%{?fedora} ) || ( 0%{?rhel} ) || 0%{?oreon}
 %systemd_postun_with_restart rsyslog
-%endif
 %endif
 exit 0
 
@@ -1063,31 +945,13 @@ exit 0
 %endif
 
 %if ( 0%{!?_without_server:1} )
-%if ( 0%{?fedora} && 0%{?fedora} > 25  || ( 0%{?rhel} && 0%{?rhel} > 6 ) )
-%postun ganesha
-if [ $1 -eq 0 ]; then
-  %selinux_unset_booleans ganesha_use_fusefs=1
-fi
-exit 0
-%endif
 %endif
 
 %if ( 0%{!?_without_georeplication:1} )
 %postun geo-replication
-%if ( 0%{?rhel} && 0%{?rhel} >= 8 )
-if [ $1 -eq 0 ]; then
-  %selinux_unset_booleans %{selinuxbooleans}
-fi
-exit 0
-%endif
 %endif
 
 %if ( 0%{!?_without_server:1} )
-%if ( 0%{?fedora} && 0%{?fedora} > 25  || ( 0%{?rhel} && 0%{?rhel} > 6 ) )
-%triggerun ganesha -- selinux-policy-targeted
-semanage boolean -m ganesha_use_fusefs --on -S targeted
-exit 0
-%endif
 %endif
 
 %files
