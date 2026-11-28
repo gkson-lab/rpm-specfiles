@@ -14,7 +14,7 @@
 %{!?with_rdma: %global with_rdma 1}
 %endif
 %ifarch %{ix86}
-%{!?with_pcp: %global with_pcp (0%{?fedora} < 40 && 0%{?rhel} < 10)}
+%{!?with_pcp: %global with_pcp (0 < 40 && 0 < 10)}
 %else
 %{!?with_pcp: %global with_pcp 1}
 %endif
