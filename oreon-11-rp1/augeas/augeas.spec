@@ -37,9 +37,6 @@ BuildRequires:  readline-devel
 BuildRequires:  libselinux-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  bash-completion
-%if 0%{?fedora} > 40 || 0%{?rhel} > 10
-BuildRequires:  bash-completion-devel
-%endif
 
 Requires:       %{name}-libs = %{version}-%{release}
 
@@ -167,17 +164,10 @@ rm -f $RPM_BUILD_ROOT/usr/bin/dump
 %{_libdir}/libfa.a
 
 %files bash-completion
-%if 0%{?fedora} > 40 || 0%{?rhel} > 10
-%dir %{bash_completions_dir}
-%{bash_completions_dir}/augmatch
-%{bash_completions_dir}/augprint
-%{bash_completions_dir}/augtool
-%else
 %dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/augmatch
 %{_datadir}/bash-completion/completions/augprint
 %{_datadir}/bash-completion/completions/augtool
-%endif
 
 %changelog
 %autochangelog
