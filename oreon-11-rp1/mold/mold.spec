@@ -56,9 +56,6 @@ BuildRequires:  binutils-devel
 BuildRequires:  gdb
 BuildRequires:  glibc-static
 %ifarch x86_64
-%if 0%{?fedora}
-BuildRequires: (glibc32 or glibc-devel(%__isa_name-32))
-%endif
 %endif
 BuildRequires:  libdwarf-tools
 BuildRequires:  libstdc++-static
