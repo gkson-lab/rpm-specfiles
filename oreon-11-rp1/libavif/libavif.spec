@@ -20,11 +20,7 @@
 %bcond svt 1
 %endif
 
-%if (0%{?rhel} && 0%{?rhel} < 9) || 0%{?rhel} >= 10
-%bcond rav1e 0
-%else
 %bcond rav1e 1
-%endif
 %bcond gtest 1
 %bcond check 1
 
