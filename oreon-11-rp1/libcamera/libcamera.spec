@@ -10,10 +10,7 @@
 %oreon_bootstrap
 
 %ifarch %{arm64}
-%bcond pisp %{undefined rhel}
-%if %{with bootstrap}
 %bcond pisp 0
-%endif
 %endif
 
 Name:    libcamera
