@@ -20,81 +20,25 @@
 %bcond_without  extras_tests
 %endif
 %bcond_with     linters
-%if 0%{?oreon}
 %bcond_without  ffmpeg
-%else
-%bcond_without  ffmpeg
-%endif
 %bcond_without  gstreamer
-%if 0%{?oreon}
 %bcond_with     eigen3
-%else
-%bcond_without  eigen3
-%endif
 %bcond_without  opencl
-%if 0%{?oreon}
 %bcond_with     openni
-%else
-%ifarch x86_64 %{arm}
-%bcond_without  openni
-%else
-%bcond_with     openni
-%endif
-%endif
 %bcond_without  tbb
 %bcond_with     cuda
-%if 0%{?oreon}
 %bcond_with     xine
-%else
-%bcond_without  xine
-%endif
 %bcond_with     atlas
 %bcond_with     openblas
-%if 0%{?oreon}
 %bcond_with     flexiblas
-%else
-%bcond_without  flexiblas
-%endif
-%if 0%{?oreon}
 %bcond_with     gdcm
-%else
-%bcond_without  gdcm
-%endif
-%if 0%{?rhel} >= 8 || 0%{?oreon}
 %bcond_with     vtk
-%else
-%bcond_without  vtk
-%endif
 
-%if 0%{?oreon}
 %bcond_with     libmfx
-%else
-%ifarch x86_64
-%bcond_without  libmfx
-%else
-%bcond_with     libmfx
-%endif
-%endif
-%if 0%{?rhel} >= 8 || 0%{?oreon}
 %bcond_with  clp
-%else
-%bcond_without  clp
-%endif
-%if 0%{?oreon}
 %bcond_with  java
-%else
-%ifarch %{java_arches}
-%bcond_without  java
-%else
-%bcond_with  java
-%endif
-%endif
 
-%if 0%{?fedora} || 0%{?oreon}
 %bcond_without openexr
-%else
-%bcond_with openexr
-%endif
 
 %bcond_without  libva
 %bcond_without  vulkan
@@ -151,12 +95,6 @@ BuildRequires:  pkgconfig(nppc-%{?_cuda_version})
 %{?with_eigen3:BuildRequires:  eigen3-devel}
 BuildRequires:  libtheora-devel
 BuildRequires:  libvorbis-devel
-%if 0%{?fedora}
-%ifnarch s390 s390x
-BuildRequires:  libraw1394-devel
-BuildRequires:  libdc1394-devel
-%endif
-%endif
 BuildRequires:  jasper-devel
 BuildRequires:  pkgconfig(libavif)
 BuildRequires:  libjpeg-devel
@@ -169,9 +107,6 @@ BuildRequires:  OpenEXR-devel
 }
 %{?with_openni:
 BuildRequires:  openni-devel
-%if 0%{?fedora} && 0%{?fedora} < 44
-BuildRequires:  openni-primesense
-%endif
 }
 %{?with_tbb:
 BuildRequires:  tbb-devel
@@ -442,9 +377,6 @@ cd modules/python/package
 %build
 
 %cmake \
-%if 0%{?fedora} > 38 || 0%{?rhel} > 10
- -DCMAKE_CXX_STANDARD=17 \
-%endif
  -DCV_TRACE=OFF \
  -DWITH_IPP=OFF \
  -DWITH_ITT=OFF \
