@@ -56,15 +56,6 @@ BuildRequires: systemd
 %ifnarch armv7hl
 BuildRequires: libibverbs-devel
 %endif
-%if ! 0%{?oreon}
-BuildRequires: ghostscript-tools-dvipdf
-BuildRequires: latex2html
-BuildRequires: texlive
-BuildRequires: texlive-dvips
-BuildRequires: texlive-charter
-BuildRequires: texlive-courier
-BuildRequires: texlive-times
-%endif
 %description
 OrangeFS (formerly PVFS2) is a high-performance parallel
 network file system designed for use on high performance computing
@@ -96,14 +87,6 @@ Requires:      %{name}%{?_isa} = %{version}-%{release}
 This package contains the headers and libraries necessary for client
 development of the Parallel network file system
 
-%if ! 0%{?oreon}
-%package       docs
-Summary:       Documentation for the  Parallel network file system
-Requires:      %{name}%{?_isa} = %{version}-%{release}
-%description   docs
-This package contains documentation of the Parallel network file system
-%endif
-
 %prep
 %oreon_sha256
 echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
@@ -133,23 +116,11 @@ export LDFLAGS="%{optflags} -Wl,--as-needed"
            --with-ib=no           \
            --with-experimental-ib=no
 %make_build V=1
-%if ! 0%{?oreon}
-make docs V=1
-%endif
 
 %install
 %make_install
 
 mkdir -p %{buildroot}%{_docdir}/orangefs
-%if ! 0%{?oreon}
-install -p -m 644 doc/*.pdf %{buildroot}%{_docdir}/orangefs
-mkdir -p %{buildroot}%{_docdir}/orangefs/coding
-install -p -m 644 doc/coding/*.pdf %{buildroot}%{_docdir}/orangefs/coding
-mkdir -p %{buildroot}%{_docdir}/orangefs/design
-install -p -m 644 doc/design/*.pdf %{buildroot}%{_docdir}/orangefs/design
-mkdir -p %{buildroot}%{_docdir}/orangefs/random
-install -p -m 644 doc/random/*.pdf %{buildroot}%{_docdir}/orangefs/random
-%endif
 install -p -m 644 COPYING %{buildroot}%{_docdir}/orangefs
 
 mkdir -p %{buildroot}%{_unitdir}
@@ -281,35 +252,6 @@ install -p -m 644 %{SOURCE4} %{buildroot}%{_sysconfdir}
 %{_includedir}/pvfs2-util.h
 %{_includedir}/pvfs2.h
 %{_libdir}/libpvfs2.so
-
-%if ! 0%{?oreon}
-%files docs
-%dir %{_docdir}/orangefs
-%license %{_docdir}/orangefs/COPYING
-%{_docdir}/orangefs/pvfs2-guide.pdf
-%dir %{_docdir}/orangefs/coding
-%{_docdir}/orangefs/coding/developer-guidelines.pdf
-%dir %{_docdir}/orangefs/design
-%{_docdir}/orangefs/design/bmi-design.pdf
-%{_docdir}/orangefs/design/concepts.pdf
-%{_docdir}/orangefs/design/distributions.pdf
-%{_docdir}/orangefs/design/flow-design.pdf
-%{_docdir}/orangefs/design/fs-semantics.pdf
-%{_docdir}/orangefs/design/handle-allocator.pdf
-%{_docdir}/orangefs/design/pvfs2-client.pdf
-%{_docdir}/orangefs/design/pvfs2-trove-usage.pdf
-%{_docdir}/orangefs/design/trove-dbpf.pdf
-%{_docdir}/orangefs/design/request-design.pdf
-%{_docdir}/orangefs/design/storage-interface.pdf
-%{_docdir}/orangefs/pvfs2-ha.pdf
-%{_docdir}/orangefs/pvfs2-ha-heartbeat-v2.pdf
-%{_docdir}/orangefs/pvfs2-faq.pdf
-%{_docdir}/orangefs/pvfs2-quickstart.pdf
-%{_docdir}/orangefs/pvfs2-status.pdf
-%{_docdir}/orangefs/pvfs2-tuning.pdf
-%dir %{_docdir}/orangefs/random
-%{_docdir}/orangefs/random/SystemInterfaceTesting.pdf
-%endif
 
 %changelog
 %autochangelog
