@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond tests 0
-%else
-%bcond tests 1
-%endif
 
 Name:           python-soupsieve
 Version:        2.8.3
