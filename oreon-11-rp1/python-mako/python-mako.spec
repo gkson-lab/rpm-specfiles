@@ -19,11 +19,7 @@ produce one of the most straightforward and flexible models available, while
 also maintaining close ties to Python calling and scoping semantics.}
 
 %bcond bootstrap 0
-%if 0%{?oreon}
 %bcond tests 0
-%else
-%bcond tests %{without bootstrap}
-%endif
 
 Name:		python-%{src_name}
 Version:	1.4.1
@@ -44,9 +40,7 @@ BuildRequires:	python3-pytest
 
 %package -n python3-%{src_name}
 Summary:	%{summary}
-%if %{undefined rhel}
 Recommends:	python3-beaker
-%endif
 Obsoletes:	python2-mako < 1.1.0-3
 Obsoletes:	python-mako-doc < 1.1.4-6
 
@@ -56,11 +50,9 @@ Obsoletes:	python-mako-doc < 1.1.4-6
 %oreon_sha256
 %autosetup -p1 -n %{src_name}-rel_1_4_1
 %pyproject_patch_dependency lingua:ignore
-%if 0%{?rhel} || 0%{?oreon}
 %pyproject_patch_dependency beaker:ignore
 %pyproject_patch_dependency dogpile.cache:ignore
 %pyproject_patch_dependency junitparser:ignore
-%endif
 
 %generate_buildrequires
 %pyproject_buildrequires %{?with_tests:-g tests}
