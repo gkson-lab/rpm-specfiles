@@ -678,11 +678,6 @@ flaky_network
 channel_init
 %endif
 
-%if 0%{?fedora} <= 42
-examine_stack
-stack_tracer
-%endif
-
 filter_test
 
 grpc_tool
