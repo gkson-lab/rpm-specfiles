@@ -8,10 +8,7 @@
 
 %bcond tests 1
 
-%if 0%{?oreon}
 %bcond_with bootstrap
-%else
-%endif
 
 Name:           python-googleapis-common-protos
 Version:        1.75.5
