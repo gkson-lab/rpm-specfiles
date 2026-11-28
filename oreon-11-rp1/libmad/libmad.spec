@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond mingw 0
-%else
-%bcond mingw %{undefined rhel}
-%endif
 
 Name:          libmad
 Version:       0.16.5
