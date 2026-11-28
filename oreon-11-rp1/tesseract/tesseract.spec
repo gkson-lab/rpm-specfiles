@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?rhel} || 0%{?oreon}
 %bcond_with mingw
-%else
-%bcond_without mingw
-%endif
 
 Name:          tesseract
 Version:       5.5.4
