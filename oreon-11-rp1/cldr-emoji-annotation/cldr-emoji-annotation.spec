@@ -12,9 +12,7 @@
 Name:       cldr-emoji-annotation
 Version:    49
 Release:        %{autorelease}
-%if 0%{?fedora:1}%{?rhel:0}%{?oreon:1}
 Epoch:      1
-%endif
 Summary:    Emoji annotation files in CLDR
 License:    Unicode-DFS-2016
 URL:        https://unicode.org/cldr
