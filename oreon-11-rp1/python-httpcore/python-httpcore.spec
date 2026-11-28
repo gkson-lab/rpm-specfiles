@@ -8,11 +8,7 @@
 
 %global pypi_name httpcore
 
-%if 0%{?oreon}
 %bcond_with tests
-%else
-%bcond_without tests
-%endif
 
 Name:           python-%{pypi_name}
 Version:        1.0.9
