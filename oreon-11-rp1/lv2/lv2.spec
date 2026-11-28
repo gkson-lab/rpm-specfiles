@@ -23,11 +23,17 @@ BuildRequires:  asciidoc
 Buildrequires:  cairo-devel >= 1.8.10
 BuildRequires:  doxygen
 BuildRequires:  graphviz
+%if !%{with bootstrap}
 BuildRequires:  libsndfile-devel
+%endif
 BuildRequires:  meson
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(samplerate)
+%endif
 BuildRequires:  python3-pygments
+%if !%{with bootstrap}
 Buildrequires:  python3-rdflib
+%endif
 Buildrequires:  python3-markdown
 Buildrequires:  python3-lxml
 
@@ -60,6 +66,7 @@ Definitive technical documentation on LV2 plug-ins for both the host
 and plug-in is contained within copious comments within the lv2.h
 header file.
 
+%if !%{with bootstrap}
 %package        doc
 Summary:        Documentation for the LV2 Audio Plugin Standard
 BuildArch:      noarch
@@ -74,6 +81,8 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 %description    example-plugins
 Example plugins for the LV2 Audio Plugin Standard.
 
+%endif
+
 %prep
 %oreon_sha256
 %autosetup -p1
@@ -81,7 +90,11 @@ sed -i '1s|^#!.*|#!%{__python3}|' lv2specgen/lv2specgen.py
 
 %build
 %meson \
+%if !%{with bootstrap}
   -D docs=enabled \
+%else
+  -D docs=disabled \
+%endif
   -D old_headers=true \
   -D tests=disabled
 
@@ -130,6 +143,7 @@ rm -fr %{buildroot}%{_docdir}/%{name}
 %{_libdir}/pkgconfig/%{name}.pc
 %{_includedir}/lv2.h
 
+%if !%{with bootstrap}
 %files example-plugins
 %{_libdir}/%{name}/eg-amp.lv2
 %{_libdir}/%{name}/eg-fifths.lv2
@@ -139,6 +153,8 @@ rm -fr %{buildroot}%{_docdir}/%{name}
 
 %files doc
 %doc %{_vpath_builddir}/doc/*
+
+%endif
 
 %changelog
 %autochangelog
