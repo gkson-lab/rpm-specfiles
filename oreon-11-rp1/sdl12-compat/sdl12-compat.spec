@@ -7,11 +7,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?rhel}
-%bcond_with static
-%else
 %bcond_without static
-%endif
 
 Name:           sdl12-compat
 Version:        1.2.76
