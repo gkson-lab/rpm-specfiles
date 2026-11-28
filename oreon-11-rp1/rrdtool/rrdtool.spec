@@ -12,11 +12,7 @@
 %global with_tcl %{?_without_tcl: 0} %{?!_without_tcl: 1}
 %global with_ruby %{?_without_ruby: 0} %{?!_without_ruby: 1}
 %global with_lua %{?_without_lua: 0} %{?!_without_lua: 1}
-%if 0%{?rhel} || 0%{?oreon}
 %global with_dbi 0
-%else
-%global with_dbi 1
-%endif
 %global php_extdir %(php-config --extension-dir 2>/dev/null || echo %{_libdir}/php4)
 %global svnrev r1190
 
@@ -185,9 +181,7 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %patch -P1 -p1 -b .php54
 %patch -P2 -p1 -b .php55
 %endif
-%if %{?rhel} %{?!rhel:7} > 6
 %patch -P3 -p1 -b .ruby-2-fix
-%endif
 %patch -P4 -p1 -b .php-ppc-fix
 
 perl -pi.orig -e 's|/lib\b|/%{_lib}|g' \
