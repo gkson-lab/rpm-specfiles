@@ -6,23 +6,15 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if %{defined rhel}
-%bcond_with mpich
-%else
 %ifarch s390 s390x
 %bcond_with mpich
 %else
 %bcond_without mpich
 %endif
-%endif
 %ifarch s390 s390x %{ix86}
 %bcond_with openmpi
 %else
-%if 0%{?oreon}
 %bcond_without openmpi
-%else
-%bcond_without openmpi
-%endif
 %endif
 %if %{with mpich}
 %global mpi_list %{?mpi_list} mpich
