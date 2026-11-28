@@ -6,13 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?rhel} >= 9 || 0%{?oreon}
 %bcond_with perl_IO_Socket_SSL_test_unused_idn
 %bcond_with perl_IO_Socket_SSL_test_IO_Socket_INET6
-%else
-%bcond_without perl_IO_Socket_SSL_test_unused_idn
-%bcond_without perl_IO_Socket_SSL_test_IO_Socket_INET6
-%endif
 
 Name:		perl-IO-Socket-SSL
 Version:	2.099
