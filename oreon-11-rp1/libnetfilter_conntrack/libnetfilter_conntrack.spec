@@ -69,7 +69,7 @@ find $RPM_BUILD_ROOT -type f -name "*.la" -delete
 
 %files devel
 %{_libdir}/*.so
-%{_libdir}/pkgconfig/*.pc
+%{_libdir}/pkgconfig/libnetfilter_conntrack.pc
 %dir %{_includedir}/libnetfilter_conntrack
 %{_includedir}/libnetfilter_conntrack/*.h
 
