@@ -7,11 +7,7 @@
 %oreon_bootstrap
 
 %bcond tests 1
-%if 0%{?oreon}
 %bcond docs 0
-%else
-%bcond docs %{undefined rhel}
-%endif
 
 Name:           python-service-identity
 Version:        24.2.0
