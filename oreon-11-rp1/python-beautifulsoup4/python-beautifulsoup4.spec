@@ -6,13 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?rhel} > 11
-%bcond soupsieve 0
-%bcond tests 0
-%else
 %bcond soupsieve 1
 %bcond tests 1
-%endif
 
 Name:           python-beautifulsoup4
 Version:        4.15.0
