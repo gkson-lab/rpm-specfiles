@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond java 0
-%else
-%bcond java %{undefined rhel}
-%endif
 
 %bcond_with check
 
