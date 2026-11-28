@@ -6,7 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond qt %[%{undefined rhel} || 0%{?rhel} < 10 || 0%{?oreon}]
+%bcond qt 1
 
 %define with_dvb 1
 
@@ -31,12 +31,8 @@ BuildRequires:  meson >= 0.56
 BuildRequires:  perl-interpreter
 %if %{with qt}
 BuildRequires:  desktop-file-utils
-%if (0%{?fedora} < 41 || 0%{?rhel}) && !0%{?oreon}
-BuildRequires:  qt5-qtbase-devel
-%else
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qt5compat-devel
-%endif
 %endif
 BuildRequires:  systemd-devel
 BuildRequires:  systemd
