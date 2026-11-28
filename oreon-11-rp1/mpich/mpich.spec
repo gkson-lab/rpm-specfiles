@@ -32,10 +32,8 @@ BuildRequires: gcc-c++
 BuildRequires:  make
 BuildRequires:  gcc-gfortran
 BuildRequires:  hwloc-devel >= 2.0
-%if ! (0%{?rhel} >= 10)
 %ifarch x86_64
 BuildRequires:  libpsm2-devel
-%endif
 %endif
 BuildRequires:  libfabric-devel
 BuildRequires:  libnl3-devel
@@ -44,11 +42,7 @@ BuildRequires:  numactl-devel
 %ifarch aarch64 ppc64le x86_64 riscv64
 BuildRequires:  ucx-devel
 %endif
-%if ! 0%{?rhel}
 BuildRequires:  yaksa-devel
-%else
-Provides:       bundled(yaksa) = 0.2
-%endif
 BuildRequires:  perl(lib)
 %ifarch %{valgrind_arches}
 BuildRequires:  valgrind-devel
@@ -145,9 +139,7 @@ CONFIGURE_OPTS=(
 %ifarch aarch64 ppc64le x86_64 riscv64
         --with-ucx
 %endif
-%if ! 0%{?rhel}
         --with-yaksa
-%endif
 )
 
 %configure "${CONFIGURE_OPTS[@]}"               \
