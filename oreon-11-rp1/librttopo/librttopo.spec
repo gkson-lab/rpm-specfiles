@@ -6,7 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond mingw    %{defined fedora}
+%bcond mingw    0
 
 Name:           librttopo
 Version:        1.1.0
