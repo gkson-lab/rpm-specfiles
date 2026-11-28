@@ -28,11 +28,7 @@ BuildRequires: cmake
 %endif
 BuildRequires: dbus-devel
 BuildRequires: g++
-%if 0%{?fedora} || 0%{?rhel} >= 9
-BuildRequires:  pipewire-jack-audio-connection-kit-devel
-%else
 BuildRequires:  jack-audio-connection-kit-devel
-%endif
 BuildRequires: ladspa-devel
 BuildRequires: libsndfile-devel
 BuildRequires: ncurses-devel
