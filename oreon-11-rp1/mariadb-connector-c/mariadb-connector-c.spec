@@ -55,7 +55,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 Recommends:     %{name}-doc = %{version}-%{release}
 Requires:       openssl-devel
 Requires:       zlib-devel
-%{!?rhel:BuildRequires:  multilib-rpm-config}
+BuildRequires:  multilib-rpm-config
 Conflicts:      mysql-devel-any
 
 %description devel
@@ -138,9 +138,7 @@ sed -e 's|@SYSCONFDIR@|%{_sysconfdir}|' %{SOURCE2} > my.cnf
 %install
 %cmake_install
 
-%if %{undefined rhel}
 %multilib_fix_c_header --file %{_includedir}/mysql/mariadb_version.h
-%endif
 
 rm %{buildroot}%{_libdir}/lib*.a
 
