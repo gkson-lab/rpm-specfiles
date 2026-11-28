@@ -12,22 +12,18 @@
 
 %global with_webrtc 1
 
-%if 0%{?fedora} || 0%{?oreon}
 %global enable_daemon 1
 %global enable_jack 1
-%endif
-%if 0%{?fedora}
-%global enable_lirc 1
-%endif
 %global enable_gstreamer 1
+%if %{with bootstrap}
+%global enable_jack 0
+%global enable_lirc 0
+%global enable_gstreamer 0
+%endif
 
 %global _hardened_build 1
 
 %global systemd 1
-
-%if 0%{?fedora} < 28 && 0%{?rhel} < 8
-%global gdm_hooks 1
-%endif
 
 %global tests 1
 
@@ -79,7 +75,9 @@ BuildRequires:  pkgconfig(libsystemd)
 BuildRequires:  pkgconfig(x11-xcb)
 BuildRequires:  pkgconfig(fftw3f)
 BuildRequires:  pkgconfig(libasyncns) >= 0.1
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(gtk+-3.0)
+%endif
 %if 0%{?tests}
 BuildRequires:  pkgconfig(check)
 %endif
@@ -89,8 +87,10 @@ BuildRequires:  pkgconfig(check)
 BuildRequires:  libtool-ltdl-devel
 BuildRequires:  alsa-lib-devel
 BuildRequires:  avahi-devel
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(bluez) >= 5.0
 BuildRequires:  sbc-devel
+%endif
 BuildRequires:  libXt-devel
 BuildRequires:  xorg-x11-proto-devel
 BuildRequires:  libXtst-devel
@@ -102,9 +102,7 @@ BuildRequires:  xcb-util-devel
 BuildRequires:  openssl-devel
 BuildRequires:  orc-devel
 BuildRequires:  libtdb-devel
-%if 0%{?fedora} || 0%{?oreon}
 BuildRequires:  pkgconfig(soxr)
-%endif
 BuildRequires:  pkgconfig(speexdsp) >= 1.2
 BuildRequires:  libasyncns-devel
 %if 0%{?systemd}
@@ -174,6 +172,7 @@ Requires:       %{name}-utils
 %description module-zeroconf
 Zeroconf publishing module for the PulseAudio sound server.
 
+%if !%{with bootstrap}
 %package module-bluetooth
 Summary:        Bluetooth support for the PulseAudio sound server
 Requires:       %{name}%{?_isa} = %{version}-%{release}
@@ -181,6 +180,7 @@ Requires:       bluez >= 5.0
 
 %description module-bluetooth
 Contains Bluetooth audio (A2DP/HSP/HFP) support for the PulseAudio sound server.
+%endif
 
 %if 0%{?enable_jack}
 %package module-jack
@@ -293,12 +293,12 @@ EOF
   -D jack=%{?enable_jack:enabled}%{!?enable_jack:disabled} \
   -D lirc=%{?enable_lirc:enabled}%{!?enable_lirc:disabled} \
   -D tcpwrap=disabled \
-  -D bluez5=enabled \
+  -D bluez5=%{?with_bootstrap:disabled}%{!?with_bootstrap:enabled} \
   -D gstreamer=%{?enable_gstreamer:enabled}%{!?enable_gstreamer:disabled} \
   -D bluez5-gstreamer=%{?enable_gstreamer:enabled}%{!?enable_gstreamer:disabled} \
   -D gsettings=enabled \
   -D elogind=disabled \
-  -D soxr=%{?fedora:enabled}%{?oreon:enabled}%{!?fedora:%{!?oreon:disabled}} \
+  -D soxr=enabled \
   -D webrtc-aec=%{?with_webrtc:enabled}%{!?with_webrtc:disabled} \
   -D consolekit=disabled \
 %else
@@ -348,9 +348,6 @@ rm -fv $RPM_BUILD_ROOT%{_bindir}/pa-info
 %ifarch %{ix86} s390x
 %global tests_nonfatal 1
 %endif
-%if 0%{?fedora} > 27
-%global tests_nonfatal 1
-%endif
 %meson_test || TESTS_ERROR=$?
 if [ "${TESTS_ERROR}" != "" ]; then
 cat src/test-suite.log
@@ -369,17 +366,11 @@ fi
 %post
 %{?ldconfig}
 %if 0%{?systemd}
-%if 0%{?fedora} < 31
-%systemd_user_post pulseaudio.service
-%endif
 %systemd_user_post pulseaudio.socket
 %endif
 
 %if 0%{?systemd}
 %preun
-%if 0%{?fedora} < 31
-%systemd_user_preun pulseaudio.service
-%endif
 %systemd_user_preun pulseaudio.socket
 %endif
 
@@ -533,12 +524,15 @@ systemctl --no-reload preset --global pulseaudio.socket >/dev/null 2>&1 || :
 %{_libdir}/pulseaudio/modules/module-jack-source.so
 %endif
 
+%if !%{with bootstrap}
 %files module-bluetooth
 %{_libdir}/pulseaudio/modules/libbluez*-util.so
 %{_libdir}/pulseaudio/modules/module-bluez*-device.so
 %{_libdir}/pulseaudio/modules/module-bluez*-discover.so
 %{_libdir}/pulseaudio/modules/module-bluetooth-discover.so
 %{_libdir}/pulseaudio/modules/module-bluetooth-policy.so
+
+%endif
 
 %files module-gsettings
 %{_libdir}/pulseaudio/modules/module-gsettings.so
