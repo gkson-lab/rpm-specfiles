@@ -6,26 +6,12 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if %{defined perl_bootstrap} || 0%{?rhel} >= 7 || 0%{?oreon}
 %bcond_with perl_DBI_enables_coro
-%else
-%bcond_without perl_DBI_enables_coro
-%endif
 
-%if 0%{?rhel} || 0%{?oreon}
 %bcond_with perl_DBI_enables_Clone
 %bcond_with perl_DBI_enables_DB_File
 %bcond_with perl_DBI_enables_MLDBM
-%else
-%bcond_without perl_DBI_enables_Clone
-%bcond_without perl_DBI_enables_DB_File
-%bcond_without perl_DBI_enables_MLDBM
-%endif
-%if %{defined perl_bootstrap} || 0%{?rhel} || 0%{?oreon}
 %bcond_with perl_DBI_enables_SQL_Statement
-%else
-%bcond_without perl_DBI_enables_SQL_Statement
-%endif
 
 Name:           perl-DBI
 Version:        1.656
