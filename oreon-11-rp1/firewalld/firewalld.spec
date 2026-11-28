@@ -95,11 +95,7 @@ Requires: firewalld-filesystem = %{version}-%{release}
 Requires: firewall-config = %{version}-%{release}
 Requires: python3-firewall = %{version}-%{release}
 Requires: hicolor-icon-theme
-%if (0%{?fedora} >= 39 || 0%{?rhel} >= 10 || 0%{?oreon})
 Requires: python3-pyqt6-base
-%else
-Requires: python3-qt5-base
-%endif
 Requires: python3-gobject
 Requires: libnotify
 Requires: NetworkManager-libnm
