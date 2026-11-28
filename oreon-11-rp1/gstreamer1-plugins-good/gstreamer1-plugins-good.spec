@@ -9,31 +9,14 @@
 
 %global         majorminor      1.0
 
-%if 0%{?fedora} || 0%{?oreon}
 %bcond_without extras
 %bcond_without nasm
-%else
-%bcond_with extras
-%bcond_with nasm
-%endif
 
-%if 0%{?fedora} || 0%{?oreon}
 %bcond_without amr
-%else
-%bcond_with amr
-%endif
 
-%if 0%{?rhel} >= 10 || 0%{?oreon}
 %bcond_with qt5
-%else
-%bcond_without qt5
-%endif
 
-%if 0%{?rhel} && 0%{?rhel} < 10
-%bcond_with qt6
-%else
 %bcond_without qt6
-%endif
 
 Name:           gstreamer1-plugins-good
 Version:        1.28.9
