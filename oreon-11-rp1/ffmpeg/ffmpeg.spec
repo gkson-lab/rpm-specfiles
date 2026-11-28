@@ -13,14 +13,14 @@
 %bcond all_codecs 0
 
 
-%global pkg_suffix -free
-
 %bcond freeworld_lavc 0
 
 %if %{with freeworld_lavc}
 %global with_all_codecs 1
 %global pkg_suffix %{nil}
 %global basepkg_suffix -free
+%else
+%global pkg_suffix -free
 %endif
 
 %ifarch %{ix86} %{arm}
