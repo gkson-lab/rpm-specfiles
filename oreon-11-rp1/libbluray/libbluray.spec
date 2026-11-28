@@ -6,15 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %global build_bdj 0
-%else
-%ifarch %{java_arches}
-%global build_bdj 1
-%else
-%global build_bdj 0
-%endif
-%endif
 
 Name:           libbluray
 Version:        1.4.0
