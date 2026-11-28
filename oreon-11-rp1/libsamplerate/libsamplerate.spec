@@ -18,7 +18,9 @@ BuildRequires: clang
 BuildRequires: gcc
 BuildRequires:	alsa-lib-devel
 BuildRequires:	fftw-devel >= 0.15.0
+%if !%{with bootstrap}
 BuildRequires:	libsndfile-devel >= 1.0.6
+%endif
 BuildRequires:	pkgconfig
 BuildRequires:	make
 
