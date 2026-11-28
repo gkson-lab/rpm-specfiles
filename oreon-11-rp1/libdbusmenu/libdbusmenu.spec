@@ -10,11 +10,7 @@
 
 %global with_tests 0
 
-%if 0%{?rhel} > 9
-%bcond_with    gtk2
-%else
 %bcond_without gtk2
-%endif
 
 Name:       libdbusmenu
 Version:    %{ubuntu_release}.0
