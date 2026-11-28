@@ -61,9 +61,6 @@ Requires:       python3-devel
 %oreon_sha256
 %setup -n %{srcname}-%{version}
 %patch -P0 -p1
-%ifarch x86_64 && 0%{?rhel} >= 10
-%patch -P1 -p1
-%endif
 
 %build
 %cmake  -DCMAKE_INSTALL_PREFIX=%{_prefix} \
