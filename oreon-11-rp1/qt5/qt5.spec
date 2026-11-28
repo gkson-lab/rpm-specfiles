@@ -8,10 +8,6 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?fedora} < 32
-%global metapackage 1
-%endif
-
 Name: qt5
 Version: 5.15.18
 Release: 1%{?dist}
@@ -84,12 +80,6 @@ Requires: qt5-qtxmlpatterns-devel
 %package rpm-macros
 Summary: RPM macros for building Qt5 and KDE Frameworks 5 packages
 Conflicts: qt5-qtbase-devel < 5.6.0-0.23
-%if 0%{?fedora} || 0%{?rhel} >= 8
-Requires: cmake >= 3
-%endif
-%if 0%{?rhel} && 0%{?rhel} < 8
-Requires: cmake3
-%endif
 Requires: gcc-c++
 BuildArch: noarch
 %description rpm-macros
