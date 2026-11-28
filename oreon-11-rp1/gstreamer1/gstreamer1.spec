@@ -51,11 +51,7 @@ BuildRequires:  libcap-devel
 BuildRequires:  libunwind-devel
 %endif
 BuildRequires:  elfutils-devel
-%if 0%{?fedora} >= 41 || 0%{?rhel} >= 11 || 0%{?oreon}
 BuildRequires:  bash-completion-devel
-%else
-BuildRequires: bash-completion
-%endif
 BuildRequires:  rustc
 
 %description
