@@ -9,6 +9,12 @@
 %global with_broadway 1
 %global with_cloudproviders 1
 %global with_tracker3 1
+%global with_colord 1
+%if %{with bootstrap}
+%global with_tracker3 0
+%global with_colord 0
+%global with_cloudproviders 0
+%endif
 
 %global glib2_version 2.57.2
 %global pango_version 1.41.0
@@ -46,7 +52,9 @@ BuildRequires: pkgconfig(cairo-gobject) >= %{cairo_version}
 %if 0%{?with_cloudproviders}
 BuildRequires: pkgconfig(cloudproviders)
 %endif
+%if 0%{?with_colord}
 BuildRequires: pkgconfig(colord)
+%endif
 BuildRequires: pkgconfig(egl)
 BuildRequires: pkgconfig(epoxy)
 BuildRequires: pkgconfig(gdk-pixbuf-2.0) >= %{gdk_pixbuf_version}
@@ -89,7 +97,9 @@ Requires: libwayland-client%{?_isa} >= %{wayland_version}
 Requires: libwayland-cursor%{?_isa} >= %{wayland_version}
 Requires: libXrandr%{?_isa} >= %{xrandr_version}
 Requires: pango%{?_isa} >= %{pango_version}
+%if 0%{?with_colord}
 Requires: colord-libs%{?_isa}
+%endif
 Requires: at-spi2-atk%{?_isa}
 %if %{with_cloudproviders}
 Requires: libcloudproviders%{?_isa}
@@ -172,7 +182,7 @@ export CFLAGS='-fno-strict-aliasing %optflags'
         -Dbroadway_backend=true \
 %endif
         -Dbuiltin_immodules=wayland,waylandgtk \
-        -Dcolord=yes \
+        -Dcolord=%{?with_colord:yes}%{!?with_colord:no} \
 %if 0%{?with_cloudproviders}
         -Dcloudproviders=true \
 %else
