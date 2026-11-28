@@ -17,13 +17,8 @@
 
 %global libdecor_majver 0
 
-%if 0%{?rhel}
-%bcond_with static
-%bcond_with xscrnsaver
-%else
 %bcond_without static
 %bcond_without xscrnsaver
-%endif
 
 Name:           SDL3
 Version:        3.4.20
@@ -67,14 +62,19 @@ BuildRequires:  libXfixes-devel
 BuildRequires:  systemd-devel
 BuildRequires:  perl-interpreter
 BuildRequires:  pkgconfig(libusb-1.0)
+%if !%{with bootstrap}
 BuildRequires:  pkgconfig(libpulse-simple)
-BuildRequires:  pkgconfig(jack)
-BuildRequires:  pkgconfig(libpipewire-0.3)
-BuildRequires:  pipewire-jack-audio-connection-kit-devel
-BuildRequires:  pkgconfig(dbus-1)
-%if !0%{?oreon}
-BuildRequires:  pkgconfig(ibus-1.0)
 %endif
+%if !%{with bootstrap}
+BuildRequires:  pkgconfig(jack)
+%endif
+%if !%{with bootstrap}
+BuildRequires:  pkgconfig(libpipewire-0.3)
+%endif
+%if !%{with bootstrap}
+BuildRequires:  pipewire-jack-audio-connection-kit-devel
+%endif
+BuildRequires:  pkgconfig(dbus-1)
 BuildRequires:  pkgconfig(libdecor-%{libdecor_majver})
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-egl)
@@ -143,9 +143,7 @@ export LDFLAGS="%{shrink:%{build_ldflags}}"
 
 %cmake \
     -DSDL_INSTALL_DOCS=ON \
-%if 0%{?oreon}
     -DSDL_IBUS=OFF \
-%endif
     -DSDL_DEPS_SHARED=ON \
     -DSDL_SSE3=OFF \
     -DSDL_RPATH=OFF \
@@ -153,6 +151,11 @@ export LDFLAGS="%{shrink:%{build_ldflags}}"
     %{?with_static:-DSDL_STATIC=ON} \
     %{?with_static:-DCMAKE_POSITION_INDEPENDENT_CODE=ON} \
     %{!?with_xscrnsaver:-DSDL_X11_XSCRNSAVER=OFF} \
+%if %{with bootstrap}
+    -DSDL_PULSEAUDIO=OFF \
+    -DSDL_JACK=OFF \
+    -DSDL_PIPEWIRE=OFF \
+%endif
 %ifarch ppc64le
     -DSDL_ALTIVEC=OFF \
 %endif
