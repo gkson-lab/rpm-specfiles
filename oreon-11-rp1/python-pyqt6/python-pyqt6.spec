@@ -7,10 +7,6 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?fedora} || 0%{?rhel} > 6
-%global python3_dbus_dir %(%{__python3} -c "import dbus.mainloop; print(dbus.mainloop.__path__[0])" 2>/dev/null || echo "%{python3_sitearch}/dbus/mainloop")
-%endif
-
 Summary: PyQt6 is Python bindings for Qt6
 Name:    python-pyqt6
 Version: 6.11.0
@@ -42,12 +38,6 @@ BuildRequires: cmake(Qt6Multimedia)
 BuildRequires: cmake(Qt6Nfc)
 BuildRequires: cmake(Qt6Network)
 BuildRequires: cmake(Qt6OpenGL)
-%if 0%{?fedora} || 0%{?epel}
-%ifarch %{qt6_qtwebengine_arches}
-BuildRequires: cmake(Qt6Pdf)
-BuildRequires: cmake(Qt6PdfWidgets)
-%endif
-%endif
 BuildRequires: cmake(Qt6Positioning)
 BuildRequires: cmake(Qt6Quick)
 BuildRequires: cmake(Qt6QuickWidgets)
@@ -179,12 +169,6 @@ sed -i \
 %{python3_sitearch}/PyQt6/QtMultimedia.*
 %{python3_sitearch}/PyQt6/QtMultimediaWidgets.*
 %{python3_sitearch}/PyQt6/QtNfc.*
-%if 0%{?fedora} || 0%{?epel}
-%ifarch %{qt6_qtwebengine_arches}
-%{python3_sitearch}/PyQt6/QtPdf.*
-%{python3_sitearch}/PyQt6/QtPdfWidgets.*
-%endif
-%endif
 %{python3_sitearch}/PyQt6/QtPositioning.*
 %{python3_sitearch}/PyQt6/QtQml.*
 %{python3_sitearch}/PyQt6/QtQuick.*
