@@ -12,11 +12,7 @@
 
 %global tracker_obsoletes_version 3.8
 
-%if 0%{?rhel}
-%bcond libstemmer 0
-%else
 %bcond libstemmer 1
-%endif
 
 Name:           tinysparql
 Version:        3.12.0
