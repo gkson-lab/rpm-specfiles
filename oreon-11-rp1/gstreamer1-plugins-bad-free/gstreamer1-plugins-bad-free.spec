@@ -9,43 +9,27 @@
 %global         majorminor 1.0
 %global         _gobject_introspection  1.31.1
 
-%bcond aom %[ %{defined fedora} || 0%{?oreon} ]
-%if 0%{?oreon}
+%bcond aom 1
 %bcond extras 0
-%else
-%bcond extras %{defined fedora}
-%endif
 %global         majorminor 1.0
 %global         _gobject_introspection  1.31.1
 
-%bcond aom %[ %{defined fedora} || 0%{?oreon} ]
-%if 0%{?oreon}
+%bcond aom 1
 %bcond extras 0
-%else
-%bcond extras %{defined fedora}
-%endif
-%bcond opencv %[ %{defined fedora} || 0%{?oreon} ]
-%bcond openh264 %[ %{defined fedora} || 0%{?oreon} ]
-%bcond svtav1 %[ %{defined fedora} || 0%{?oreon} ]
-%bcond webrtc %[ %{defined fedora} || 0%{?rhel} >= 10 || 0%{?oreon} ]
-%bcond webrtc1 %[ %{with webrtc} && ! (0%{?fedora} >= 44 || 0%{?rhel} >= 11 || 0%{?oreon}) ]
+%bcond opencv 1
+%bcond openh264 1
+%bcond svtav1 1
+%bcond webrtc 1
+%bcond webrtc1 0
 %ifnarch s390x
-%bcond dc1394 %[ %{defined fedora} || 0%{?oreon} ]
-%bcond ldac %[ %{defined fedora} || 0%{?oreon} ]
+%bcond dc1394 1
+%bcond ldac 1
 %endif
 %ifnarch %{ix86} riscv64 s390x
-%if 0%{?oreon}
 %bcond onnx 0
-%else
-%bcond onnx %{defined fedora}
-%endif
 %endif
 %ifarch x86_64
-%if 0%{?oreon}
 %bcond vpl 0
-%else
-%bcond vpl %{defined fedora}
-%endif
 %endif
 
 Name:           gstreamer1-plugins-bad-free
