@@ -10,23 +10,11 @@
 %global commit 2213b76712c8e08d885482d117f904d570c990aa
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 
-%if 0%{?rhel} && 0%{?rhel} > 9
-%bcond libdv 0
-%else
 %bcond libdv 1
-%endif
 
-%if 0%{?fedora} >= 45 || 0%{?rhel} > 9 || 0%{?oreon}
 %bcond schroedinger 0
-%else
-%bcond schroedinger 1
-%endif
 
-%if 0%{?fedora} >= 45 || 0%{?rhel} >= 11
-%bcond gtk2 0
-%else
 %bcond gtk2 1
-%endif
 
 Summary:    Library for reading and writing Quicktime files
 Name:       libquicktime
