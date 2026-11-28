@@ -38,9 +38,6 @@ BuildRequires:	ruby(release)
 BuildRequires:	ruby(rubygems)
 BuildRequires:	rubygem(minitest)
 BuildRequires:	rubygem(minitest-mock)
-%if ! 0%{?rhel} && ! 0%{?oreon}
-BuildRequires:	rubygem(rubyzip)
-%endif
 BuildRequires:	rubygems-devel
 Obsoletes:		ruby-%{gem_name} <= 1.5.2-2
 BuildRequires:	glibc-all-langpacks
