@@ -14,41 +14,26 @@ License: GPL-2.0-or-later AND LGPL-2.1-or-later AND CC-BY-3.0
 URL:     https://pcp.io
 
 Source0: https://github.com/performancecopilot/pcp/releases/pcp-%{version}.tar.gz
-%if 0%{?fedora} >= 40 || 0%{?rhel} >= 10 || 0%{?oreon}
 ExcludeArch: %{ix86}
-%endif
 
 Patch1: pcp-libbpf.patch
 Patch2: pcp-bpftool.patch
 
 %undefine _package_note_flags
 
-%if 0%{?rhel} >= 8 || 0%{?fedora} >= 17 || 0%{?oreon}
 %global _hostname_executable /usr/bin/hostname
 %global _ps_executable /usr/bin/ps
-%else
-%global _hostname_executable /bin/hostname
-%global _ps_executable /bin/ps
-%endif
 
 %global disable_perl 0
 
-%if 0%{?fedora} || 0%{?rhel} > 5
-%global disable_selinux 0
-%else
 %global disable_selinux 1
-%endif
 
 %global disable_snmp 0
 
 %ifarch s390 s390x armv7hl
 %global disable_perfevent 1
 %else
-%if 0%{?fedora} >= 20 || 0%{?rhel} > 6
-%global disable_perfevent 0
-%else
 %global disable_perfevent 1
-%endif
 %endif
 
 %ifarch x86_64 aarch64
@@ -57,52 +42,17 @@ Patch2: pcp-bpftool.patch
 %global disable_resctrl 1
 %endif
 
-%if 0%{?fedora} >= 29 || 0%{?rhel} > 7
-%global disable_statsd 0
-%else
 %global disable_statsd 1
-%endif
 
-%if 0%{?rhel} >= 10
-%global disable_gfs2 1
-%else
 %global disable_gfs2 0
-%endif
 
-%if 0%{?rhel} == 0 || 0%{?rhel} > 7
 %global disable_python3 0
-%if 0%{?fedora} >= 22 || 0%{?rhel} > 7
-%global default_python 3
-%endif
-%else
-%global disable_python3 1
-%endif
 
-%if 0%{?fedora} >= 24 || 0%{?rhel} > 7 || 0%{?oreon}
 %global perl_interpreter perl-interpreter
-%else
-%global perl_interpreter perl
-%endif
 
-%if 0%{?fedora} >= 37 || 0%{?rhel} > 8
-%ifarch x86_64 %{power64} aarch64 s390x riscv64
-%global disable_bpf 0
-%else
 %global disable_bpf 1
-%endif
-%else
-%global disable_bpf 1
-%endif
 
-%if 0%{?fedora} >= 30 || 0%{?rhel} > 7
-%ifarch x86_64 %{power64} aarch64 s390x riscv64
-%global disable_bpftrace 0
-%else
 %global disable_bpftrace 1
-%endif
-%else
-%global disable_bpftrace 1
-%endif
 
 %if !%{disable_python3}
 %global disable_mongodb 0
@@ -121,67 +71,28 @@ Patch2: pcp-bpftool.patch
 %endif
 
 %ifarch %{ix86}
-%if 0%{?rhel} >= 9
-%global disable_mysql 1
-%else
 %global disable_mysql 0
-%endif
 %else
 %global disable_mysql 0
 %endif
 
-%if 0%{?rhel} == 0
 %global disable_nutcracker 0
-%else
-%global disable_nutcracker 1
-%endif
 
-%if 0%{?rhel} == 0 || 0%{?rhel} > 5
 %global disable_qt 0
-%if 0%{?fedora} != 0 || 0%{?rhel} > 9
-%global default_qt 6
-%endif
-%else
-%global disable_qt 1
-%endif
 
-%if 0%{?fedora} >= 19 || 0%{?rhel} >= 7
-%global disable_systemd 0
-%else
 %global disable_systemd 1
-%endif
 
-%if 0%{?fedora} >= 28 || 0%{?rhel} > 7
-%global disable_libuv 0
-%else
 %global disable_libuv 1
-%endif
 
 %global disable_openssl 0
 
-%if 0%{?rhel} == 0 || 0%{?rhel} > 5
 %global disable_noarch 0
-%else
-%global disable_noarch 1
-%endif
 
-%if 0%{?fedora} >= 40
-%global disable_arrow 0
-%else
 %global disable_arrow 1
-%endif
 
-%if 0%{?fedora} >= 24
-%global disable_xlsx 0
-%else
 %global disable_xlsx 1
-%endif
 
-%if 0%{?fedora} >= 40 || 0%{?rhel} >= 9
-%global disable_amdgpu 0
-%else
 %global disable_amdgpu 1
-%endif
 
 Conflicts: librapi < 0.16
 
@@ -208,16 +119,11 @@ Provides: pcp-webapi = %{version}-%{release}
 Obsoletes: pcp-manager-debuginfo < 5.2.0
 Obsoletes: pcp-manager < 5.2.0
 
-%if 0%{?fedora} < 27 && 0%{?rhel} <= 7 && "%{_vendor}" == "redhat"
-Obsoletes: pcp-gui-debuginfo < 4.1.1
-%endif
-
 Obsoletes: pcp-compat < 4.2.0
 Obsoletes: pcp-monitor < 4.2.0
 Obsoletes: pcp-collector < 4.2.0
 Obsoletes: pcp-pmda-nvidia < 3.10.5
 
-%if 0%{?oreon}
 %global default_qt 6
 %global disable_qt 0
 %global disable_systemd 0
@@ -229,7 +135,6 @@ Obsoletes: pcp-pmda-nvidia < 3.10.5
 %global disable_nutcracker 1
 %global disable_gfs2 1
 %global disable_snmp 1
-%endif
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -250,9 +155,7 @@ BuildRequires: ncurses-devel
 BuildRequires: readline-devel
 BuildRequires: cyrus-sasl-devel
 %if !%{disable_statsd}
-%if 0%{?rhel} == 0
 BuildRequires: ragel
-%endif
 BuildRequires: chan-devel
 BuildRequires: HdrHistogram_c-devel
 %endif
@@ -265,9 +168,7 @@ BuildRequires: libuv-devel >= 1.0
 %if !%{disable_openssl}
 BuildRequires: openssl-devel >= 1.1.1
 %endif
-%if 0%{?rhel} == 0 || 0%{?rhel} > 7
 BuildRequires: perl-generators
-%endif
 BuildRequires: perl-devel
 BuildRequires: perl(strict)
 BuildRequires: perl(ExtUtils::MakeMaker)
@@ -293,21 +194,14 @@ BuildRequires: qt5-qtsvg-devel
 %endif
 %endif
 
-%if 0%{?rhel} > 0 && 0%{?rhel} < 8
-%else
 BuildRequires: sqlite-devel >= 3.9.0
-%endif
 
 Requires: bash xz zstd gawk sed grep coreutils diffutils findutils
 Requires: which %{_hostname_executable} %{_ps_executable}
 Requires: pcp-libs = %{version}-%{release}
 
 %if !%{disable_selinux}
-%if 0%{?fedora} >= 35 || 0%{?rhel} >= 8
-Requires: (pcp-selinux = %{version}-%{release} if selinux-policy-targeted)
-%else
 Requires: pcp-selinux = %{version}-%{release}
-%endif
 %endif
 
 %global _confdir        %{_sysconfdir}/pcp
@@ -322,17 +216,8 @@ Requires: pcp-selinux = %{version}-%{release}
 %global _with_multilib --enable-multilib=true
 %global _with_nondebug --with-non-debug=yes
 
-%if 0%{?fedora} >= 20 || 0%{?rhel} >= 8
-%global _with_doc --with-docdir=%{_docdir}/%{name}
-%endif
-
-%if 0%{?fedora} >= 29 || 0%{?rhel} >= 8
-%global _with_dstat --with-dstat-symlink=yes
-%global disable_dstat 0
-%else
 %global _with_dstat --with-dstat-symlink=no
 %global disable_dstat 1
-%endif
 
 %if !%{disable_systemd}
 %global _initddir %{_libexecdir}/pcp/lib
@@ -344,16 +229,10 @@ Requires: pcp-selinux = %{version}-%{release}
 %ifarch s390 s390x armv7hl
 %global disable_infiniband 1
 %else
-%if 0%{?rhel} != 0 && 0%{?rhel} < 6
-%global disable_infiniband 1
-%else
 %global disable_infiniband 0
 %endif
-%endif
 
-%if 0%{?oreon}
 %global disable_infiniband 1
-%endif
 %if !%{disable_infiniband}
 %global _with_ib --with-infiniband=yes
 %endif
@@ -466,11 +345,7 @@ Summary: Performance Co-Pilot run-time libraries
 URL: https://pcp.io
 Requires: pcp-conf = %{version}-%{release}
 %if !%{disable_selinux}
-%if 0%{?fedora} >= 35 || 0%{?rhel} >= 8
-Requires: (pcp-selinux-import = %{version}-%{release} if selinux-policy-targeted)
-%else
 Requires: pcp-selinux-import = %{version}-%{release}
-%endif
 %endif
 
 Conflicts: postgresql-pgpool-II
@@ -954,9 +829,6 @@ Summary: Performance Co-Pilot (PCP) metrics for 389 Directory Servers
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: perl-PCP-PMDA = %{version}-%{release}
-%if 0%{?rhel} <= 7
-Requires: perl-LDAP
-%endif
 
 %description pmda-ds389
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
@@ -1142,14 +1014,6 @@ URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: perl-PCP-PMDA = %{version}-%{release}
 Requires: perl-Time-HiRes
-%if 0%{?fedora} > 16 || 0%{?rhel} > 5
-Requires: postfix-perl-scripts
-BuildRequires: postfix-perl-scripts
-%endif
-%if 0%{?rhel} <= 5
-Requires: postfix
-BuildRequires: postfix
-%endif
 %if "%{_vendor}" == "suse"
 Requires: postfix-doc
 BuildRequires: postfix-doc
@@ -1199,9 +1063,7 @@ Summary: Performance Co-Pilot (PCP) metrics for Simple Network Management Protoc
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: perl-PCP-PMDA = %{version}-%{release}
-%if 0%{?rhel} == 0 || 0%{?rhel} < 6
 Requires: perl(Net::SNMP)
-%endif
 
 %description pmda-snmp
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
@@ -1265,9 +1127,6 @@ Summary: Performance Co-Pilot (PCP) metrics for SAP HANA databases
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: python3-pcp
-%if 0%{?rhel} > 8 || 0%{?fedora} > 0
-Requires: python3-packaging
-%endif
 %description pmda-hdb
 This package provides a PMDA to export metric values about a SAP HANA
 database (https://www.sap.com/products/data-cloud/hana.html).
@@ -1487,10 +1346,8 @@ Summary: Performance Co-Pilot (PCP) metrics for MongoDB
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: python3-pcp
-%if 0%{?rhel} == 0
 Requires: python3-pymongo
 BuildRequires: python3-pymongo
-%endif
 %description pmda-mongodb
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from MongoDB.
@@ -1514,10 +1371,8 @@ Summary: Performance Co-Pilot (PCP) metrics for Microsoft SQL Server
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
 Requires: python3-pcp
-%if 0%{?rhel} == 0 || 0%{?rhel} >= 9
 Requires: python3-pyodbc
 BuildRequires: python3-pyodbc
-%endif
 %description pmda-mssql
 This package contains the PCP Performance Metrics Domain Agent (PMDA) for
 collecting metrics from Microsoft SQL Server.
@@ -1761,9 +1616,7 @@ License: GPL-2.0-or-later
 Summary: Performance Co-Pilot (PCP) System and Monitoring Tools
 URL: https://pcp.io
 Requires: pcp = %{version}-%{release} pcp-libs = %{version}-%{release}
-%if 0%{?rhel} == 0 || 0%{?rhel} > 7
 Recommends: pcp-atop = %{version}-%{release}
-%endif
 Requires: pcp-htop = %{version}-%{release}
 Obsoletes: pcp-system-tools-debuginfo < %{version}-%{release}
 %if !%{disable_python3}
@@ -1857,11 +1710,7 @@ Summary: Selinux policy package
 URL: https://pcp.io
 BuildRequires: selinux-policy-devel
 BuildRequires: selinux-policy-targeted
-%if 0%{?rhel} == 5
-BuildRequires: setools
-%else
 BuildRequires: setools-console
-%endif
 Requires: policycoreutils selinux-policy-targeted
 
 %description selinux
@@ -2320,15 +2169,9 @@ done
 %if !%{disable_selinux}
 %selinux_relabel_pre -s targeted
 %endif
-%if 0%{?fedora} >= 42 || 0%{?rhel} >= 11
-%elif 0%{?fedora} >= 32 || 0%{?rhel} >= 9
-echo u pcpqa - \"PCP Quality Assurance\" %{_testsdir} /bin/bash | \
-  systemd-sysusers --replace=/usr/lib/sysusers.d/pcp-testsuite.conf -
-%else
 getent group pcpqa >/dev/null || groupadd -r pcpqa
 getent passwd pcpqa >/dev/null || \
   useradd -c "PCP Quality Assurance" -g pcpqa -d %{_testsdir} -M -r -s /bin/bash pcpqa 2>/dev/null
-%endif
 test -d %{_testsdir} || mkdir -p -m 755 %{_testsdir}
 chown -R pcpqa:pcpqa %{_testsdir} 2>/dev/null
 exit 0
@@ -2350,17 +2193,6 @@ for PMDA in $needinstall ; do
         %{install_file "$PCP_PMDAS_DIR/$PMDA" .NeedInstall}
     fi
 done
-%if 0%{?rhel}
-%if !%{disable_systemd}
-    systemctl restart pcp-reboot-init pmcd pmlogger >/dev/null 2>&1
-    systemctl enable pcp-reboot-init pmcd pmlogger >/dev/null 2>&1
-%else
-    /sbin/chkconfig --add pmcd >/dev/null 2>&1
-    /sbin/chkconfig --add pmlogger >/dev/null 2>&1
-    /sbin/service pmcd condrestart
-    /sbin/service pmlogger condrestart
-%endif
-%endif
 exit 0
 
 %if !%{disable_selinux}
@@ -2372,15 +2204,9 @@ fi
 %endif
 
 %pre
-%if 0%{?fedora} >= 42 || 0%{?rhel} >= 11
-%elif 0%{?fedora} >= 32 || 0%{?rhel} >= 9
-echo u pcp - \"Performance Co-Pilot\" %{_localstatedir}/lib/pcp | \
-  systemd-sysusers --replace=/usr/lib/sysusers.d/pcp.conf -
-%else
 getent group pcp >/dev/null || groupadd -r pcp
 getent passwd pcp >/dev/null || \
   useradd -c "Performance Co-Pilot" -g pcp -d %{_localstatedir}/lib/pcp -M -r -s /sbin/nologin pcp
-%endif
 exit 0
 
 %if !%{disable_systemd}
@@ -2682,11 +2508,6 @@ for PMDA in $needinstall ; do
         %{install_file "$PCP_PMDAS_DIR/$PMDA" .NeedInstall}
     fi
 done
-%if 0%{?fedora} > 40 || 0%{?rhel} > 9
-    for s in pmcd pmlogger pmie; do
-        systemctl --quiet is-enabled $s && systemctl --quiet restart $s || true
-    done
-%else
 %if !%{disable_systemd}
     systemctl restart pmcd pmlogger pmie >/dev/null 2>&1
     systemctl enable pmcd pmlogger pmie >/dev/null 2>&1
@@ -2697,7 +2518,6 @@ done
     /sbin/service pmcd condrestart
     /sbin/service pmlogger condrestart
     /sbin/service pmie condrestart
-%endif
 %endif
 
 %post
@@ -2731,12 +2551,8 @@ PCP_LOG_DIR=%{_logsdir}
 %endif
 %{rebuild_pmns "$PCP_PMNS_DIR" .NeedRebuild}
 
-%if 0%{?fedora} >= 26 || 0%{?rhel} > 7
-%ldconfig_scriptlets libs
-%else
 %post libs -p /sbin/ldconfig
 %postun libs -p /sbin/ldconfig
-%endif
 
 %if !%{disable_selinux}
 %pre selinux
