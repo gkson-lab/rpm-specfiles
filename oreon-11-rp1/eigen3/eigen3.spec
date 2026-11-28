@@ -9,21 +9,16 @@
 
 %global debug_package %{nil}
 
-%if (0%{?fedora} >= 33 || 0%{?rhel} >= 9) && !0%{?oreon}
-%global blaslib flexiblas
-%global cmake_blas_flags -DBLA_VENDOR=FlexiBLAS
-%else
 %global blaslib openblas
 %global blasvar o
 %global cmake_blas_flags -DBLAS_LIBRARIES=%{_libdir}/lib%{blaslib}%{blasvar}.so
-%endif
 
-%bcond mingw %{undefined rhel} && %{undefined oreon}
-%bcond sparsehash %{undefined rhel} && %{undefined oreon}
-%bcond suitesparse %{undefined rhel} && %{undefined oreon}
-%bcond SuperLU %{undefined rhel} && %{undefined oreon}
-%bcond scotch %{undefined rhel} && %{undefined oreon}
-%bcond metis %{undefined rhel} && %{undefined oreon}
+%bcond mingw 0
+%bcond sparsehash 0
+%bcond suitesparse 0
+%bcond SuperLU 0
+%bcond scotch 0
+%bcond metis 0
 
 Name:           eigen3
 Version:        5.0.1
