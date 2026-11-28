@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond mingw 0
-%else
-%bcond mingw %{undefined rhel}
-%endif
 %bcond tests 1
 %bcond doc 0
 
@@ -40,11 +36,7 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: cmake
 BuildRequires: pkgconfig
-%if %{defined fedora}
-BuildRequires: utf8cpp-static
-%else
 Provides:      bundled(utf8cpp) = 4.0.9
-%endif
 BuildRequires: zlib-devel
 %if %{with tests}
 BuildRequires: cppunit-devel
@@ -139,9 +131,7 @@ This is the MinGW version, built for the win64 target.
 %install
 %cmake_install
 
-%if %{undefined fedora}
 find %{buildroot}%{_includedir}/utf8cpp %{buildroot}%{_datadir}/utf8cpp -delete
-%endif
 
 %if %{with doc}
 rm -fr %{apidocdir} ; mkdir %{apidocdir}
