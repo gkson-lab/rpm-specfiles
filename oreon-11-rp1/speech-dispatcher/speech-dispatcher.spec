@@ -7,11 +7,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?rhel} > 9
-%global festival_backend 0
-%else
 %global festival_backend 1
-%endif
 
 Name:          speech-dispatcher
 Version:       0.12.1
@@ -33,9 +29,7 @@ BuildRequires: alsa-lib-devel
 BuildRequires: desktop-file-utils
 BuildRequires: dotconf-devel
 BuildRequires: espeak-ng-devel
-%if 0%{?fedora} || 0%{?rhel} < 10 || 0%{?oreon}
 BuildRequires: flite-devel >= 2.0
-%endif
 Buildrequires: glib2-devel
 BuildRequires: help2man
 Buildrequires: intltool
@@ -126,16 +120,6 @@ Requires:       festival-freebsoft-utils
 This package contains the festival output module for Speech Dispatcher.
 %endif
 
-%if 0%{?fedora} || 0%{?rhel} < 10
-%package flite
-Summary:        Speech Dispatcher flite module
-Requires:       %{name}%{_isa} = %{version}-%{release}
-Requires:       flite%{?_isa} >= 2.0
-
-%description flite
-This package contains the flite output module for Speech Dispatcher.
-%endif
-
 %package -n python3-speechd
 Summary:        Python 3 Client API for speech-dispatcher
 License:        GPL-2.0-or-later
@@ -154,9 +138,6 @@ tar xf %{SOURCE1}
 %configure --disable-static \
 	--with-alsa --with-pulse --with-libao \
 	--with-espeak-ng \
-%if 0%{?fedora} || 0%{?rhel} < 10
-	--with-flite \
-%endif
 	--without-oss --without-nas --without-espeak \
 	--with-kali=no --with-baratinoo=no --with-ibmtts=no --with-voxin=no \
 	--sysconfdir=%{_sysconfdir} --with-default-audio-method=pulse \
@@ -265,12 +246,6 @@ rm %{buildroot}%{_libdir}/speech-dispatcher-modules/sd_festival
 %files festival
 %config(noreplace) %{_sysconfdir}/speech-dispatcher/modules/festival.conf
 %{_libdir}/speech-dispatcher-modules/sd_festival
-%endif
-
-%if 0%{?fedora} || 0%{?rhel} < 10
-%files flite
-%config(noreplace) %{_sysconfdir}/speech-dispatcher/modules/flite.conf
-%{_libdir}/speech-dispatcher-modules/sd_flite
 %endif
 
 %files -n python3-speechd
