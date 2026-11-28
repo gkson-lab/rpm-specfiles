@@ -6,7 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond perl_Clone_enables_optional_test %[%{undefined rhel} && %{undefined oreon} && %{undefined perl_bootstrap}]
+%bcond perl_Clone_enables_optional_test 0
 
 Name:           perl-Clone
 Version:        0.51
