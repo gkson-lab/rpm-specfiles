@@ -44,16 +44,14 @@ BuildRequires:  kernel-headers
 BuildRequires:  man2html-core
 BuildRequires:  libftdi-devel
 BuildRequires:  libtool
-%if (0%{?fedora} && 0%{?fedora} < 37) || (0%{?rhel} && 0%{?rhel} < 10)
-BuildRequires:  libusb-devel
-%else
 BuildRequires:  libusb-compat-0.1-devel
-%endif
 BuildRequires:  libusb1-devel
 
 BuildRequires:  libxslt
 BuildRequires:  libXt-devel
+%if !%{with bootstrap}
 BuildRequires:  portaudio-devel
+%endif
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  python%{python3_pkgversion}-PyYAML
 BuildRequires:  python%{python3_pkgversion}-setuptools
@@ -102,7 +100,9 @@ Provides:       lirc = %{version}-%{release}
 Requires:       lirc-core%{?_isa} = %{version}-%{release}
 Requires:       lirc-config = %{version}-%{release}
 Requires:       lirc-tools-gui%{?_isa} = %{version}-%{release}
+%if !%{with bootstrap}
 Requires:       lirc-drv-portaudio%{?_isa} = %{version}-%{release}
+%endif
 Requires:       lirc-drv-ftdi%{?_isa} = %{version}-%{release}
 
 %description    compat
@@ -182,6 +182,7 @@ the package lirc for more.
 This package contains some seldom used X11-based tools for debugging
 lirc configurations.
 
+%if !%{with bootstrap}
 %package        drv-portaudio
 Summary:        Portaudio LIRC User-Space Driver
 Requires:       lirc-core%{?_isa} = %{version}-%{release}
@@ -193,6 +194,7 @@ the package lirc for more.
 
 This package contains a lirc user space driver which supports
 an IR receiver in microphone input using the portaudio library.
+%endif
 
 %package        drv-ftdi
 Summary:        Ftdi LIRC User-Space Driver
@@ -286,9 +288,12 @@ systemd-tmpfiles --create %{_tmpfilesdir}/lirc.conf
 
 %files compat
 
+%if !%{with bootstrap}
 %files drv-portaudio
 %{_libdir}/lirc/plugins/audio.so
 %{_datadir}/lirc/configs/audio.conf
+
+%endif
 
 %files drv-ftdi
 %{_libdir}/lirc/plugins/ftdi.so
