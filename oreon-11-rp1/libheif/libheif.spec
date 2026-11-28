@@ -7,23 +7,11 @@
 %oreon_bootstrap
 
 %global somajor 1
-%if 0%{?oreon}
 %bcond bootstrap 0
-%else
-%bcond bootstrap 0
-%endif
 
-%if 0%{?rhel} && 0%{?rhel} <= 9
-%bcond av1 0
-%else
 %bcond av1 1
-%endif
 
-%if 0%{?rhel} && 0%{?rhel} <= 10
-%bcond pixbuf_loader 1
-%else
 %bcond pixbuf_loader 0
-%endif
 
 Name:           libheif
 Version:        1.23.7
