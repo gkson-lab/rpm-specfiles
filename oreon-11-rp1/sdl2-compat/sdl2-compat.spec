@@ -10,11 +10,7 @@
 
 %global sdl3_minver 3.4.0
 
-%if 0%{?rhel}
-%bcond_with static
-%else
 %bcond_without static
-%endif
 
 Name:           sdl2-compat
 Version:        2.32.74
