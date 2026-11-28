@@ -34,9 +34,6 @@ BuildRequires: zlib-devel
 BuildRequires: bzip2-devel
 BuildRequires: libzstd-devel
 BuildRequires: xz-devel
-%if ! (0%{?fedora} >= 41 || 0%{?rhel} >= 10 || 0%{?oreon})
-BuildRequires: openssl-devel-engine
-%endif
 
 %description
 Minizip-ng zlib-ng contribution that includes:
