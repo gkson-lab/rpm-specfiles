@@ -8,11 +8,7 @@
 
 %define         _hardened_build 1
 
-%if 0%{?el10} || 0%{?oreon}
 %bcond_with inkscape
-%else
-%bcond_without inkscape
-%endif
 
 Summary: DjVu viewers, encoders, and utilities
 Name: djvulibre
