@@ -6,8 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond gbench %[ !0%{?rhel} ]
-%bcond gtest %[ !0%{?rhel} ]
+%bcond gbench 1
+%bcond gtest 1
 
 Name:           snappy
 Version:        1.2.2
