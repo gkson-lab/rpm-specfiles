@@ -33,7 +33,7 @@ BuildRequires:  meson >= 0.48.0
 BuildRequires:  libatomic
 BuildRequires:  gstreamer1-devel >= %{version}
 BuildRequires:  gobject-introspection-devel >= 1.31.1
-BuildRequires:  iso-codes-devel
+BuildRequires:  iso-codes
 
 BuildRequires:  alsa-lib-devel
 %if %{with cdparanoia}
