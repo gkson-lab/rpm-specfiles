@@ -67,7 +67,7 @@ Support for MPIs linked with PSM versions < 2
 %{make_build} WERROR=
 
 %install
-%make_install DISTRO=%{?rhel:rhel}%{!?rhel:fedora}
+%make_install DISTRO=fedora
 rm -f %{buildroot}%{_libdir}/*.a
 
 %ldconfig_scriptlets
@@ -76,9 +76,6 @@ rm -f %{buildroot}%{_libdir}/*.a
 %license COPYING
 %{_libdir}/libpsm2.so.2.*
 %{_libdir}/libpsm2.so.2
-%if 0%{?rhel} >= 8
-%{_udevrulesdir}/40-psm.rules
-%endif
 
 %files devel
 %{_libdir}/libpsm2.so
@@ -91,12 +88,7 @@ rm -f %{buildroot}%{_libdir}/*.a
 %{_libdir}/psm2-compat
 %{_udevrulesdir}/40-psm-compat.rules
 %{_prefix}/lib/libpsm2
-%if 0%{?fedora} || 0%{?oreon}
 %{_prefix}/lib/modprobe.d/libpsm2-compat.conf
-%endif
-%if 0%{?rhel} >= 8
-%{_sysconfdir}/modprobe.d/libpsm2-compat.conf
-%endif
 
 %changelog
 %autochangelog
