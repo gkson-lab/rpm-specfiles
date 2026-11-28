@@ -9,15 +9,8 @@
 %global qt_module qtmultimedia
 
 %global gst 0.10
-%if 0%{?fedora} || 0%{?rhel} > 7
-%global gst 1.0
-%endif
 
-%if 0%{?rhel} && ! 0%{?epel}
-%bcond_with ffmpeg
-%else
 %bcond_without ffmpeg
-%endif
 
 %if 0%{?unstable}
 %global prerelease rc
@@ -49,9 +42,6 @@ BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires: cmake
-%if 0%{?rhel} && 0%{?rhel} < 10
-BuildRequires: gcc-toolset-13
-%endif
 BuildRequires: ninja-build
 BuildRequires: qt6-rpm-macros
 BuildRequires: qt6-qtbase-devel >= %{version}
@@ -118,9 +108,6 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 %autosetup -n %{qt_module}-everywhere-src-%{qt_version}%{?unstable:-%{prerelease}} -p1
 
 %build
-%if 0%{?rhel} && 0%{?rhel} < 10
-. /opt/rh/gcc-toolset-13/enable
-%endif
 %cmake_qt6 \
   -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
   -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
