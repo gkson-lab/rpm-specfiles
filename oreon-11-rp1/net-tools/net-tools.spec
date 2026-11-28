@@ -17,13 +17,8 @@
 
 %global checkout 20160912git
 
-%if !0%{?fedora} || 0%{?fedora} >= 44
 %bcond remove_german_man8 1
 %bcond remove_french_man8 1
-%else
-%bcond remove_german_man8 0
-%bcond remove_french_man8 0
-%endif
 
 Summary: Basic networking tools
 Name: net-tools
