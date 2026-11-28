@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond_with ecore
-%else
-%bcond_without ecore
-%endif
 
 Name:          dbus-c++
 Version:       0.9.0
