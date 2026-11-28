@@ -8,11 +8,7 @@
 
 %bcond_with bootstrap
 
-%if 0%{?rhel} && 0%{?rhel} < 9
-%bcond_with ffmpeg
-%else
 %bcond ffmpeg %{?_with_bootstrap:0}%{!?_with_bootstrap:1}
-%endif
 %global sover 1
 
 Name:           chromaprint
