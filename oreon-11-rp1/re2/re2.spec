@@ -7,11 +7,7 @@
 %oreon_bootstrap
 
 %bcond ctest 1
-%if 0%{?oreon}
 %bcond python 0
-%else
-%bcond python %[ 0%{?__isa_bits} != 32 ]
-%endif
 
 Name:           re2
 %global tag 2025-11-05
