@@ -6,11 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?fedora} || 0%{?rhel} <= 8
-%bcond_without deprecated
-%else
 %bcond_with deprecated
-%endif
 
 Name:    bluez
 Version: 5.88
