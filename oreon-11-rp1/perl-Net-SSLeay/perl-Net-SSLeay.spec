@@ -6,15 +6,9 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if ! (0%{?rhel} || 0%{?oreon})
-%{bcond_without perl_Net_SSLeay_enables_optional_test}
-%else
 %{bcond_with perl_Net_SSLeay_enables_optional_test}
-%endif
 
-%if 0%{?fedora} > 40 || 0%{?rhel} > 9 || 0%{?oreon}
 %global _preprocessor_defines %{?_preprocessor_defines} -DOPENSSL_NO_ENGINE
-%endif
 
 Name:		perl-Net-SSLeay
 Version:	1.96
