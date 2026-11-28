@@ -27,9 +27,7 @@ BuildRequires:  automake
 BuildRequires:  doxygen
 BuildRequires:  libtool
 BuildRequires:  make
-%if 0%{?fedora} || 0%{?rhel} >= 9
-BuildRequires:  pipewire-jack-audio-connection-kit-devel
-%else
+%if !%{with bootstrap}
 BuildRequires:  jack-audio-connection-kit-devel
 %endif
 
@@ -59,7 +57,10 @@ autoreconf -fiv
 autoreconf -fiv
 
 %build
-%configure --disable-static --enable-cxx
+%configure --disable-static --enable-cxx \
+%if %{with bootstrap}
+    --without-jack \
+%endif
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' bindings/cpp/libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' bindings/cpp/libtool
 make
