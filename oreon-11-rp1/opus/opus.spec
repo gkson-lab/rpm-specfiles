@@ -8,13 +8,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?fedora}
-%bcond_without mingw
-
-%bcond_with tests
-%else
 %bcond_with mingw
-%endif
 
 Name:     opus
 Version:  1.6
