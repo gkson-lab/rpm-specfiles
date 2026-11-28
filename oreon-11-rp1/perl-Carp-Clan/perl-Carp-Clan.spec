@@ -6,9 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %global perl_bootstrap 1
-%endif
 Name:           perl-Carp-Clan
 Version:        6.08
 Release:        1%{?dist}
