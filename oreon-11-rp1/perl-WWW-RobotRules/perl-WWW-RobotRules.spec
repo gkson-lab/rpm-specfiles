@@ -6,7 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond perl_WWW_RobotRules_enables_DB_File %{undefined rhel}
+%bcond perl_WWW_RobotRules_enables_DB_File 1
 
 Name:           perl-WWW-RobotRules
 Version:        6.03
