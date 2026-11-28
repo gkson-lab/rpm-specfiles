@@ -6,12 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?oreon}
 %bcond bootstrap 1
-%else
-%bcond bootstrap 0
-%endif
-%bcond devel_docs %[%{without bootstrap} && %{undefined rhel}]
+%bcond devel_docs %[%{without bootstrap} && 1]
 
 Name:           libtheora
 Epoch:          1
@@ -91,7 +87,6 @@ sed -i 's/CFLAGS="$CFLAGS $cflags_save"/CFLAGS="$cflags_save"/g' configure
 sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
 sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
 %{make_build}
-
 
 %install
 %{make_install}
