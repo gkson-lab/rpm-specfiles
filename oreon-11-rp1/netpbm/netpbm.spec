@@ -53,11 +53,7 @@ BuildRequires:   perl(English)
 BuildRequires:   perl(Fcntl)
 BuildRequires:   perl(File::Basename)
 BuildRequires:   perl(strict)
-%if (0%{?fedora} && 0%{?fedora} < 28) || (0%{?rhel} && 0%{?rhel} <= 7)
-BuildRequires:   ghostscript-core
-%else
 BuildRequires:   ghostscript
-%endif
 
 %description
 The netpbm package contains a library of functions which support
