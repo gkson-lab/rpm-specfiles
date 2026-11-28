@@ -16,9 +16,7 @@
 %global sover 0.11
 
 %bcond_with gimp_plugin
-%if 0%{?fedora} || 0%{?oreon}
 %bcond_without tcmalloc
-%endif
 
 %global common_description %{expand:
 This package contains a reference implementation of JPEG XL (encoder and
