@@ -9,16 +9,10 @@
 %global sover           3
 %global aom_version     v3.15.3
 
-%if 0%{?fedora} || 0%{?rhel} >= 9 || 0%{?oreon}
 %ifarch x86_64
 %bcond_without vmaf
 %endif
-%if 0%{?fedora} > 40 || 0%{?rhel} > 9
-%bcond_with jpegxl
-%else
 %bcond_without jpegxl
-%endif
-%endif
 
 Name:       aom
 Version:    3.15.3
