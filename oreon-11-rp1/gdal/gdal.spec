@@ -24,9 +24,7 @@
   %global cpuarch 64
 %endif
 
-%if 0%{?oreon}
 %bcond bootstrap 0
-%endif
 
 %if 0%{?bootstrap}
 %global with_mysql 0
@@ -44,19 +42,9 @@
 %global spatialite "--with-spatialite"
 %endif
 
-%if 0%{?fedora}
-%bcond_without mingw
-%bcond_without python3
-%ifarch %{java_arches}
-%bcond_without java
-%else
-%bcond_with java
-%endif
-%else
 %bcond_with mingw
 %bcond_with python3
 %bcond_with java
-%endif
 
 Name:          gdal
 Version:       3.13.3
@@ -101,60 +89,14 @@ BuildRequires: unzip
 BuildRequires: xz-devel
 BuildRequires: zlib-devel
 
-%if 0%{?fedora}
-BuildRequires: armadillo-devel
-BuildRequires: blosc-devel
-BuildRequires: cfitsio-devel
-BuildRequires: CharLS-devel
-BuildRequires: freexl-devel
-BuildRequires: giflib-devel
-BuildRequires: gtest-devel
-BuildRequires: hdf-devel
-BuildRequires: hdf5-devel
-%ifnarch %{ix86} %{arm}
-BuildRequires: libarrow-devel
-BuildRequires: libarrow-dataset-devel
-%endif
-BuildRequires: libdap-devel
-BuildRequires: libdeflate-devel
-BuildRequires: libgeotiff-devel
-BuildRequires: libgta-devel
-BuildRequires: libjpeg-devel
-BuildRequires: libkml-devel
-BuildRequires: liblerc-devel
-%if %{with_spatialite}
-BuildRequires: libspatialite-devel
-%endif
-BuildRequires: libwebp-devel
-BuildRequires: libzstd-devel
-%if 0%{?with_mysql}
-%endif
-BuildRequires: muParser-devel
-BuildRequires: netcdf-devel
-BuildRequires: openexr-devel
-%if 0%{?fedora} >= 41 && 0%{?fedora} < 45
-BuildRequires: openssl-devel-engine
-%endif
-%ifnarch %{ix86} %{arm}
-BuildRequires: parquet-libs-devel
-%endif
-%if 0%{?with_poppler}
-BuildRequires: poppler-devel
-%endif
-BuildRequires: qhull-devel
-BuildRequires: xerces-c-devel
-%else
 BuildRequires: libjpeg-turbo-devel
 BuildRequires: openssl-devel
-%endif
 
-%if 0%{?oreon}
 %if %{with_spatialite}
 BuildRequires: libspatialite-devel
 %endif
 %if 0%{?with_poppler}
 BuildRequires: poppler-devel
-%endif
 %endif
 
 %if %{with python3}
@@ -249,9 +191,6 @@ BuildRequires: mingw64-python3-setuptools
 %endif
 %endif
 
-%if 0%{?fedora}
-Requires:      gpsbabel
-%endif
 Requires:      %{name}-libs%{?_isa} = %{version}-%{release}
 
 %description
@@ -404,12 +343,10 @@ cp -a %{SOURCE4} .
   -DGDAL_JAVA_INSTALL_DIR=%{_jnidir}/%{name} \
   -DGDAL_JAVA_JNI_INSTALL_DIR=%{_jnidir}/%{name} \
 %endif
-%if ! 0%{?fedora}
   -DGDAL_BUILD_OPTIONAL_DRIVERS=OFF \
   -DOGR_BUILD_OPTIONAL_DRIVERS=OFF \
   -DBUILD_PYTHON_BINDINGS=OFF \
   -DBUILD_TESTING=OFF
-%endif
 %cmake_build
 
 %if %{with mingw}
@@ -488,10 +425,6 @@ done
 %{_bindir}/ogrlineref
 %{_bindir}/ogrtindex
 %{_bindir}/sozip
-%if 0%{?fedora}
-%{_bindir}/8211*
-%{_bindir}/s57dump
-%endif
 %{_datadir}/bash-completion/completions/gdal
 %{_datadir}/bash-completion/completions/gdal_contour
 %{_datadir}/bash-completion/completions/gdal_create
