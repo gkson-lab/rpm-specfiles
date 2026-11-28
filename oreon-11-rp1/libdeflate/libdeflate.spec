@@ -7,7 +7,7 @@
 %oreon_bootstrap
 
 %bcond mingw 0
-%bcond mingw_utils %[ 0%{?fedora} < 45 && 0%{?rhel} < 11 ]
+%bcond mingw_utils 0
 
 Name:          libdeflate
 Version:       1.26
