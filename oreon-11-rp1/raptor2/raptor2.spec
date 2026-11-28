@@ -30,9 +30,7 @@ BuildRequires: curl-devel
 BuildRequires: gtk-doc
 BuildRequires: libicu-devel
 BuildRequires: pkgconfig(libxslt)
-%if ! 0%{?rhel}
 BuildRequires: yajl-devel
-%endif
 
 Conflicts: raptor < 1.4.21-10
 
@@ -57,11 +55,7 @@ sed -i -e 's|"/lib /usr/lib|"/%{_lib} %{_libdir}|' configure
 
 %build
 
-%if 0%{?rhel}
-%define distrooptions --with-yajl=no
-%else
 %define distrooptions --with-yajl=yes
-%endif
 
 %configure \
   --disable-static \
