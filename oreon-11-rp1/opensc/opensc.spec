@@ -31,18 +31,12 @@ BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  libtool
 BuildRequires:  clang
-%if 0%{?fedora} > 40 || 0%{?rhel} > 10
-BuildRequires:  bash-completion-devel
-%else
 BuildRequires:  bash-completion
-%endif
 BuildRequires:  zlib-devel
 BuildRequires:  libcmocka-devel
 BuildRequires:  vim-common
-%if ! 0%{?rhel}
 BuildRequires:  softhsm
 BuildRequires:  openpace-devel
-%endif
 BuildRequires:  openssl
 Requires:       %{name}-libs = %{version}-%{release}
 Requires:       pcsc-lite
@@ -129,11 +123,6 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/libopensc.so
 rm -f $RPM_BUILD_ROOT%{_libdir}/pkgconfig/*.pc
 rm -f $RPM_BUILD_ROOT%{_libdir}/libsmm-local.so
 
-%if 0%{?rhel}
-rm -rf %{buildroot}%{_bindir}/npa-tool
-rm -rf %{buildroot}%{_mandir}/man1/npa-tool.1*
-%endif
-
 rm -rf %{buildroot}%{_bindir}/pkcs11-register
 rm -rf %{buildroot}%{_mandir}/man1/pkcs11-register.1*
 
@@ -151,9 +140,7 @@ rm %{buildroot}%{_mandir}/man1/opensc-notify.1*
 %{_bindir}/iasecc-tool
 %{_bindir}/gids-tool
 %{_bindir}/netkey-tool
-%if ! 0%{?rhel}
 %{_bindir}/npa-tool
-%endif
 %{_bindir}/openpgp-tool
 %{_bindir}/opensc-explorer
 %{_bindir}/opensc-tool
@@ -177,9 +164,7 @@ rm %{buildroot}%{_mandir}/man1/opensc-notify.1*
 %{_mandir}/man1/goid-tool.1*
 %{_mandir}/man1/iasecc-tool.1*
 %{_mandir}/man1/netkey-tool.1*
-%if ! 0%{?rhel}
 %{_mandir}/man1/npa-tool.1*
-%endif
 %{_mandir}/man1/openpgp-tool.1*
 %{_mandir}/man1/opensc-explorer.*
 %{_mandir}/man1/opensc-tool.1*
@@ -217,10 +202,8 @@ rm %{buildroot}%{_mandir}/man1/opensc-notify.1*
 %{_libdir}/pkcs11/onepin-opensc-pkcs11.so
 %{_libdir}/pkcs11/pkcs11-spy.so
 
-%if ! 0%{?rhel}
 %config(noreplace) %{_sysconfdir}/eac/cvc/DESCHSMCVCA00001
 %config(noreplace) %{_sysconfdir}/eac/cvc/DESRCACC100001
-%endif
 
 %changelog
 %autochangelog
