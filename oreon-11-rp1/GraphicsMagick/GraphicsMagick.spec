@@ -17,9 +17,7 @@
 %global perl 1
 %endif
 
-%if 0%{?rhel} > 7 || 0%{?oreon}
 %global urw_font_bundle 1
-%endif
 
 %global multilib_archs x86_64 %{ix86} ppc64 ppc64le ppc s390x s390 sparc64 sparcv9
 
