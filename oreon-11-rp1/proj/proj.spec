@@ -7,11 +7,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?fedora}
-%bcond_without mingw
-%else
 %bcond_with mingw
-%endif
 
 %global data_version 1.25
 Name:           proj
@@ -29,10 +25,6 @@ BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  cmake
 BuildRequires:  curl-devel
-%if 0%{?fedora}
-BuildRequires:  gmock-devel
-BuildRequires:  gtest-devel >= 1.8.0
-%endif
 BuildRequires:  make
 BuildRequires:  libtiff-devel
 BuildRequires:  sqlite-devel
@@ -51,10 +43,6 @@ BuildRequires: mingw64-libtiff
 BuildRequires: mingw64-sqlite
 %endif
 
-%if 0%{?fedora}
-Obsoletes:      proj-datumgrid < 1.8-6.3.2.6
-%endif
-
 Requires:       proj-data = %{version}-%{release}
 
 %description
@@ -65,9 +53,6 @@ projection functions.
 %package devel
 Summary:        Development files for PROJ
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-%if 0%{?fedora}
-Obsoletes:      %{name}-static < 7.2.0
-%endif
 
 %description devel
 This package contains libproj and the appropriate header files and man pages.
@@ -78,83 +63,6 @@ BuildArch:      noarch
 
 %description data
 Proj arch independent data files.
-
-%if 0%{?fedora}
-%package data-europe
-Summary:        Compat package for old proj-datumgrid-europe
-BuildArch:      noarch
-Obsoletes:      proj-datumgrid-europe < 1.6-3
-Provides:       deprecated()
-Requires:       proj-data-at
-Requires:       proj-data-be
-Requires:       proj-data-ch
-Requires:       proj-data-cz
-Requires:       proj-data-de
-Requires:       proj-data-dk
-Requires:       proj-data-es
-Requires:       proj-data-eur
-Requires:       proj-data-fi
-Requires:       proj-data-fo
-Requires:       proj-data-fr
-Requires:       proj-data-hu
-Requires:       proj-data-is
-Requires:       proj-data-nl
-Requires:       proj-data-pl
-Requires:       proj-data-pt
-Requires:       proj-data-se
-Requires:       proj-data-si
-Requires:       proj-data-sk
-Requires:       proj-data-uk
-
-%description data-europe
-Compat package for old proj-datumgrid-europe.
-Please do not depend on this package, it will get removed!
-
-%files data-europe
-
-%package data-north-america
-Summary:        Compat package for old proj-datumgrid-north-america
-BuildArch:      noarch
-Obsoletes:      proj-datumgrid-north-america < 1.4-3
-Provides:       deprecated()
-Requires:       proj-data-ca
-Requires:       proj-data-us
-
-%description data-north-america
-Compat package for old proj-datumgrid-north-america.
-Please do not depend on this package, it will get removed!
-
-%files data-north-america
-
-%package data-oceania
-Summary:        Compat package for old proj-datumgrid-oceania
-BuildArch:      noarch
-Obsoletes:      proj-datumgrid-oceania < 1.2-3
-Provides:       deprecated()
-Requires:       proj-data-au
-Requires:       proj-data-nc
-Requires:       proj-data-nz
-
-%description data-oceania
-Compat package for old proj-datumgrid-oceania.
-Please do not depend on this package, it will get removed!
-
-%files data-oceania
-
-%package data-world
-Summary:        Compat package for old proj-datumgrid-world
-BuildArch:      noarch
-Obsoletes:      proj-datumgrid-world < 1.0-5
-Provides:       deprecated()
-Requires:       proj-data-br
-Requires:       proj-data-jp
-
-%description data-world
-Compat package for old proj-datumgrid-world.
-Please do not depend on this package, it will get removed!
-
-%files data-world
-%endif
 
 %define data_subpkg(c:n:e:s:) \
 %define countrycode %{-c:%{-c*}}%{!-c:%{error:Country code not defined}} \
@@ -240,11 +148,7 @@ echo '%{source1_hash}  %{SOURCE1}' | sha256sum -c -
 %autosetup -p1
 
 %build
-%if 0%{?fedora}
-%cmake -DUSE_EXTERNAL_GTEST=ON
-%else
 %cmake -DBUILD_TESTING=OFF
-%endif
 %cmake_build
 
 %if %{with mingw}
@@ -270,11 +174,6 @@ rm -rf %{buildroot}%{mingw32_datadir}/bash-completion
 rm -rf %{buildroot}%{mingw64_datadir}/bash-completion
 
 %mingw_debug_install_post
-%endif
-
-%if 0%{?fedora}
-%check
-%ctest -E nkg
 %endif
 
 %files
