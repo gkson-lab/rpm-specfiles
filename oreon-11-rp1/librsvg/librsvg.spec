@@ -33,6 +33,10 @@ BuildRequires: vala
 BuildRequires: pkgconfig(cairo) >= 1.18.0
 BuildRequires: pkgconfig(cairo-gobject) >= 1.18.0
 BuildRequires: pkgconfig(cairo-png) >= 1.18.0
+BuildRequires: pkgconfig(cairo-pdf) >= 1.18.0
+BuildRequires: pkgconfig(cairo-ps) >= 1.18.0
+BuildRequires: pkgconfig(cairo-svg) >= 1.18.0
+BuildRequires: pkgconfig(dav1d) >= 1.3.0
 BuildRequires: pkgconfig(freetype2)
 BuildRequires: pkgconfig(gdk-pixbuf-2.0) >= 2.20
 BuildRequires: pkgconfig(gio-2.0) >= 2.50.0
