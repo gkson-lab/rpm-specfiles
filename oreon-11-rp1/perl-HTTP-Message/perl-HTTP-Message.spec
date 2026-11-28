@@ -6,7 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%bcond perl_HTTP_Message_enables_IO_Compress_Brotli %{undefined rhel}
+%bcond perl_HTTP_Message_enables_IO_Compress_Brotli 1
 
 Name:           perl-HTTP-Message
 Version:        7.04
