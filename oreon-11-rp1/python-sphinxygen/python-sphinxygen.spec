@@ -20,12 +20,6 @@ Patch:          0001-Fix-tests-with-doxygen-1.14.patch
 BuildRequires: oreon-rpm-macros
 BuildRequires:  sed
 BuildRequires:  python3-devel
-%if 0%{?fedora}
-BuildRequires:  doxygen
-BuildRequires:  python3dist(html5lib)
-BuildRequires:  python3dist(pytest)
-BuildRequires:  python3dist(sphinx)
-%endif
 
 BuildArch: noarch
 
@@ -60,11 +54,7 @@ mkdir -p %{buildroot}%{_mandir}/man1
 install -Dpm 0644 doc/sphinxygen.1 -t %{buildroot}%{_mandir}/man1/
 
 %check
-%if 0%{?fedora}
-%pytest test
-%else
 %pyproject_check_import
-%endif
 
 %files -n python3-sphinxygen -f %{pyproject_files}
 %doc README.md NEWS
