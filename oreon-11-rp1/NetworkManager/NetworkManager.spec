@@ -43,11 +43,7 @@ Release: 1%{?dist}
 %bcond_without adsl
 %bcond_without bluetooth
 %bcond_without wwan
-%if 0%{?rhel} >= 10
-%bcond_with team
-%else
 %bcond_without team
-%endif
 %bcond_without wifi
 %bcond_without ovs
 %bcond_without ppp
@@ -65,11 +61,7 @@ Release: 1%{?dist}
 %bcond_with    test
 %endif
 %if "%{?bcond_default_lto}" == ""
-%if 0%{?fedora} || 0%{?rhel} >= 9 || 0%{?oreon}
 %bcond_without lto
-%else
-%bcond_with    lto
-%endif
 %else
 %if %{bcond_default_lto}
 %bcond_without lto
@@ -78,16 +70,8 @@ Release: 1%{?dist}
 %endif
 %endif
 %bcond_with    sanitizer
-%if 0%{?oreon} || 0%{?fedora}
 %bcond_without connectivity_oreon
-%else
-%bcond_with connectivity_oreon
-%endif
-%if 0%{?rhel}
-%bcond_with iwd
-%else
 %bcond_without iwd
-%endif
 %bcond_without polkit_noauth_group
 %ifarch %{ix86}
 %bcond_with clat
@@ -104,46 +88,18 @@ Release: 1%{?dist}
 %global with_modem_manager_1 0
 %endif
 
-%if 0%{?fedora} || 0%{?rhel} >= 9 || 0%{?oreon}
 %global dns_rc_manager_default auto
-%else
-%global dns_rc_manager_default symlink
-%endif
 
-%if 0%{?fedora} >= 33 || 0%{?rhel} >= 9 || 0%{?oreon}
 %bcond_with default_ifcfg_rh
-%else
-%bcond_without default_ifcfg_rh
-%endif
 
-%if 0%{?rhel} >= 10 || 0%{?fedora} >= 41 || 0%{?oreon} >= 11
 %bcond_with ifcfg_rh
 %bcond_with split_ifcfg_rh
-%elif 0%{?fedora} >= 36
-%bcond_without ifcfg_rh
-%bcond_without split_ifcfg_rh
-%else
-%bcond_without ifcfg_rh
-%bcond_with split_ifcfg_rh
-%endif
 
-%if (0%{?fedora} >= 36 && 0%{?fedora} < 39) || 0%{?rhel} == 9
-%bcond_without ifcfg_warning
-%else
 %bcond_with ifcfg_warning
-%endif
 
-%if %{with ifcfg_rh} && 0%{?fedora} >= 39
-%bcond_without ifcfg_migrate
-%else
 %bcond_with ifcfg_migrate
-%endif
 
-%if 0%{?fedora}
 %global ebpf_enabled "no"
-%else
-%global ebpf_enabled "no"
-%endif
 
 %define _lto_cflags %{nil}
 
@@ -173,35 +129,12 @@ Requires: libbpf
 
 Recommends: iputils
 
-%if 0%{?rhel} == 8
-Requires: libndp >= 1.7-4
-%endif
-
 Obsoletes: NetworkManager < %{obsoletes_device_plugins}
 Obsoletes: NetworkManager < %{obsoletes_ppp_plugin}
 Obsoletes: NetworkManager-wimax < 1:1.2
-%if 0%{?rhel} == 8
-Suggests: NetworkManager-initscripts-updown
-%endif
 Obsoletes: NetworkManager < %{obsoletes_initscripts_updown}
 %if %{with split_ifcfg_rh}
 Obsoletes: NetworkManager < %{obsoletes_ifcfg_rh}
-%endif
-
-%if 0%{?rhel} >= 10
-%if 0%{without team}
-Obsoletes: NetworkManager-team < 1:1.47.5-3
-%endif
-Obsoletes: NetworkManager-initscripts-ifcfg-rh < 1:1.47.5-3
-Obsoletes: NetworkManager-dispatcher-routing-rules < 1:1.47.5-3
-%endif
-
-%if 0%{?fedora} >= 41
-%if %{without ifcfg_rh}
-Obsoletes: NetworkManager-initscripts-ifcfg-rh < 1:1.49-3.1
-Obsoletes: NetworkManager-dispatcher-routing-rules < 1:1.49.3-1
-Obsoletes: NetworkManager-initscripts-updown < 1:1.49.3-1
-%endif
 %endif
 
 Conflicts: NetworkManager-vpnc < 1:0.7.0.99-1
@@ -209,13 +142,6 @@ Conflicts: NetworkManager-openvpn < 1:0.7.0.99-1
 Conflicts: NetworkManager-pptp < 1:0.7.0.99-1
 Conflicts: NetworkManager-openconnect < 0:0.7.0.99-1
 Conflicts: kde-plasma-networkmanagement < 1:0.9-0.49.20110527git.nm09
-%if 0%{?rhel} >= 10
-%if 0%{without team}
-Conflicts: NetworkManager-team <= 1:1.47.5-3
-%endif
-Conflicts: NetworkManager-initscripts-ifcfg-rh <= 1:1.47.5-3
-Conflicts: NetworkManager-dispatcher-routing-rules <= 1:1.47.5-3
-%endif
 
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
@@ -245,9 +171,7 @@ BuildRequires: bluez-libs-devel
 %endif
 BuildRequires: systemd >= 200-3
 BuildRequires: systemd-devel
-%if 0%{?fedora} || 0%{?oreon}
 BuildRequires: libpsl-devel >= 0.1
-%endif
 BuildRequires: libcurl-devel
 BuildRequires: libndp-devel >= 1.0
 %if 0%{?with_modem_manager_1}
@@ -334,11 +258,7 @@ Summary: Wifi plugin for NetworkManager
 Group: System Environment/Base
 Requires: %{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
-%if 0%{?fedora} >= 29 || 0%{?rhel} >= 9
-Requires: wireless-regdb
-%else
 Requires: crda
-%endif
 
 %if %{with iwd}
 Requires: (wpa_supplicant >= %{wpa_supplicant_version} or iwd)
@@ -371,9 +291,7 @@ devices.
 Summary: Open vSwitch device plugin for NetworkManager
 Group: System Environment/Base
 Requires: %{name}%{?_isa} = %{epoch}:%{version}-%{release}
-%if 0%{?rhel} == 0
 Requires: openvswitch
-%endif
 
 %description ovs
 This package contains NetworkManager support for Open vSwitch bridges.
@@ -603,11 +521,7 @@ Preferably use nmcli instead.
 	-Dpolkit_noauth_group=wheel \
 %endif
 	-Dconcheck=true \
-%if 0%{?fedora} || 0%{?oreon}
 	-Dlibpsl=true \
-%else
-	-Dlibpsl=false \
-%endif
 	-Dsession_tracking=systemd \
 	-Dsuspend_resume=systemd \
 	-Dsystemdsystemunitdir=%{_unitdir} \
@@ -656,12 +570,8 @@ mkdir -p %{buildroot}%{_sysctldir}
 cp %{SOURCE7} %{buildroot}%{_sysctldir}
 %endif
 
-%if 0%{?fedora} >= 40 || 0%{?oreon}
 cp %{SOURCE6} %{buildroot}%{nmlibdir}/conf.d/
-%endif
-%if 0%{?fedora} >= 45 || 0%{?oreon}
 cp %{SOURCE10} %{buildroot}%{nmlibdir}/conf.d/
-%endif
 
 %if %{with ifcfg_warning}
 cp %{SOURCE8} %{buildroot}%{_sysconfdir}/sysconfig/network-scripts
@@ -785,12 +695,8 @@ fi
 %dir %{_sysconfdir}/%{name}/dnsmasq-shared.d
 %dir %{_sysconfdir}/%{name}/system-connections
 %config(noreplace) %{_sysconfdir}/%{name}/NetworkManager.conf
-%if 0%{?fedora} >= 40 || 0%{?oreon}
 %{nmlibdir}/conf.d/22-wifi-mac-addr.conf
-%endif
-%if 0%{?fedora} >= 45 || 0%{?oreon}
 %{nmlibdir}/conf.d/24-clat-auto.conf
-%endif
 %ghost %{_sysconfdir}/%{name}/VPN
 %{_bindir}/nm-online
 %{_libexecdir}/nm-dhcp-helper
