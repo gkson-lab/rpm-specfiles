@@ -18,11 +18,9 @@ License:   GPL-2.0-or-later AND LGPL-2.1-or-later
 URL:       https://www.freedesktop.org/software/colord/
 Source0:        https://www.freedesktop.org/software/colord/releases/%{name}-%{version}.tar.xz
 
-%if !0%{?rhel}
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires:  pkgconfig(bash-completion)
-%endif
 BuildRequires: color-filesystem
 BuildRequires: docbook5-style-xsl
 BuildRequires: gettext
@@ -117,13 +115,7 @@ ulimit -Sv 2000000
 %if 0%{?enable_sane}
     -Dsane=true \
 %endif
-%if 0%{?rhel}
-    -Dbash_completion=false \
-    -Dargyllcms_sensor=false \
-%endif
-%if !0%{?rhel}
     -Dlibcolordcompat=true \
-%endif
     -Ddaemon_user=colord
 
 %meson_build
@@ -162,9 +154,7 @@ touch $RPM_BUILD_ROOT%{_localstatedir}/lib/colord/storage.db
 %{_datadir}/metainfo/org.freedesktop.colord.metainfo.xml
 %{_mandir}/man1/*.1*
 %{_datadir}/colord
-%if !0%{?rhel}
 %{_datadir}/bash-completion/completions/colormgr
-%endif
 /usr/lib/udev/rules.d/*.rules
 /usr/lib/tmpfiles.d/colord.conf
 %{_libdir}/colord-sensors
@@ -198,9 +188,7 @@ touch $RPM_BUILD_ROOT%{_localstatedir}/lib/colord/storage.db
 %{_libdir}/libcolord.so.2*
 %{_libdir}/libcolordprivate.so.2*
 %{_libdir}/libcolorhug.so.2*
-%if !0%{?rhel}
 %{_libdir}/libcolordcompat.so
-%endif
 
 %{_libdir}/girepository-1.0/*.typelib
 
@@ -228,7 +216,7 @@ touch $RPM_BUILD_ROOT%{_localstatedir}/lib/colord/storage.db
 %{_libdir}/libcolord.so
 %{_libdir}/libcolordprivate.so
 %{_libdir}/libcolorhug.so
-%{_libdir}/pkgconfig/*.pc
+%{_libdir}/pkgconfig/colord.pc
 %{_datadir}/gir-1.0/*.gir
 %{_datadir}/vala/vapi/colord.vapi
 %{_datadir}/vala/vapi/colord.deps
