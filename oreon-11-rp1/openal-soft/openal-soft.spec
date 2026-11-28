@@ -32,18 +32,9 @@ BuildRequires:  pkgconfig(libavcodec)
 BuildRequires:  pkgconfig(libpulse)
 BuildRequires:  pkgconfig(sdl2)
 BuildRequires:  pkgconfig(sndfile)
-%if 0%{?fedora}
-%endif
-%if 0%{?fedora} || 0%{?oreon}
 BuildRequires:  pkgconfig(libmysofa)
 BuildRequires:  pkgconfig(portaudio-2.0)
-%endif
-%if 0%{?fedora} || 0%{?rhel} >= 9 || 0%{?oreon}
 BuildRequires:  pkgconfig(libpipewire-0.3)
-%endif
-%if 0%{?fedora} || 0%{?rhel} <= 9
-BuildRequires:  pkgconfig(Qt5Widgets)
-%endif
 
 %description
 OpenAL Soft is an LGPL-licensed, cross-platform, software implementation of the 
@@ -69,16 +60,6 @@ Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 
 %description	examples
 Sample applications for OpenAl Soft.
-
-%if 0%{?fedora} || 0%{?rhel} <= 9
-%package        qt
-Summary:        Qt frontend for configuring OpenAL Soft
-Requires:       %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
-
-%description    qt
-The %{name}-qt package contains alsoft-config, a Qt-based tool
-for configuring OpenAL features.
-%endif
 
 %prep
 %oreon_sha256
@@ -116,9 +97,6 @@ sed -i 's/#allow-moves = false/allow-moves = true/' \
 %{_libdir}/libopenal.so.1*
 
 %files devel
-%if 0%{?fedora}
-%{_bindir}/makemhr
-%endif
 %{_includedir}/AL
 %{_libdir}/cmake/OpenAL
 %{_libdir}/libopenal.so
@@ -136,11 +114,6 @@ sed -i 's/#allow-moves = false/allow-moves = true/' \
 %{_bindir}/alreverb
 %{_bindir}/alstream
 %{_bindir}/altonegen
-
-%if 0%{?fedora} || 0%{?rhel} <= 9
-%files qt
-%{_bindir}/alsoft-config
-%endif
 
 %changelog
 %autochangelog
