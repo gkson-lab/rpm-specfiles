@@ -24,11 +24,7 @@ Source3:        libbsd-cdefs.h
 BuildRequires: oreon-rpm-macros
 BuildRequires: clang
 BuildRequires: gcc
-%if 0%{?fedora} || 0%{?rhel} >= 9 || 0%{?oreon}
 BuildRequires:  openpgpverify
-%else
-BuildRequires:  gnupg2
-%endif
 BuildRequires:  libmd-devel
 BuildRequires:  make
 
