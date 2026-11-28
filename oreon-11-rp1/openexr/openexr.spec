@@ -30,11 +30,7 @@ BuildRequires:  boost-devel
 BuildRequires:  imath-devel
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  zlib-devel
-%if 0%{?fedora} || 0%{?oreon}
 BuildRequires:  libdeflate-devel
-%else
-Provides:       bundled(libdeflate) = 1.25
-%endif
 
 Obsoletes:      OpenEXR < 2.5.3
 Provides:       OpenEXR = %{version}-%{release}
