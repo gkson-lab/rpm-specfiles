@@ -6,13 +6,8 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
-%if 0%{?rhel} || 0%{?oreon}
 %bcond_with perl_URI_enables_Business_ISBN
 %bcond_with perl_URI_enables_Regexp_IPv6
-%else
-%bcond_without perl_URI_enables_Business_ISBN
-%bcond_without perl_URI_enables_Regexp_IPv6
-%endif
 
 Name:           perl-URI
 Version:        5.40
