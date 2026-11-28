@@ -7,11 +7,7 @@
 %oreon_bootstrap
 
 %global srcname pyudev
-%if 0%{?rhel} > 9 || 0%{?oreon}
 %bcond_with qt
-%else
-%bcond_without qt
-%endif
 
 Name:             python-%{srcname}
 Version:          0.24.5
