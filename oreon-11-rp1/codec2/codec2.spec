@@ -29,9 +29,7 @@ BuildRequires:  libsamplerate-devel
 BuildRequires:  lpcnetfreedv-devel
 %endif
 BuildRequires:  speex-devel
-%if ! 0%{?rhel} < 8
 BuildRequires:  speexdsp-devel
-%endif
 
 %description
 Codec 2 is an open source (LGPL licensed) speech codec for 2400 bit/s
