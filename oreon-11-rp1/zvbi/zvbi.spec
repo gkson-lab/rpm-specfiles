@@ -138,9 +138,7 @@ make check
 %license COPYING.md
 %doc AUTHORS BUGS ChangeLog NEWS README.md TODO
 %{_bindir}/%{name}*
-%if ! (0%{?fedora} >= 42)
 %{_sbindir}/zvbid
-%endif
 %{_unitdir}/zvbid.service
 %{_libdir}/libzvbi.so.0*
 %{_libdir}/libzvbi-chains.so.0*
