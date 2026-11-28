@@ -38,12 +38,13 @@ BuildRequires: libdb-devel < 6.0.20
 BuildRequires: doxygen
 BuildRequires: expat-devel
 %ifnarch s390 s390x
-%if !0%{?bootstrap} && !0%{?flatpak} && 0%{?rhel} < 9
-BuildRequires: libffado-devel
 %endif
-%endif
+%if !%{with bootstrap}
 BuildRequires: libsamplerate-devel
+%endif
+%if !%{with bootstrap}
 BuildRequires: libsndfile-devel
+%endif
 BuildRequires: ncurses-devel
 BuildRequires: opus-devel
 BuildRequires: pkgconfig
@@ -107,9 +108,6 @@ python3 ./waf configure \
    --db \
    --classic \
 %ifnarch s390 s390x
-%if !0%{?bootstrap} && !0%{?flatpak} && 0%{?rhel} < 9
-   --firewire \
-%endif
 %endif
    --alsa \
    --clients 256 \
