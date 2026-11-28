@@ -16,9 +16,9 @@
 %bcond perl             1
 %bcond selinux          1
 
-%bcond default_editor   %{undefined rhel}
-%bcond gpm              %{undefined rhel}
-%bcond libsodium_crypt  %{undefined rhel}
+%bcond default_editor   1
+%bcond gpm              1
+%bcond libsodium_crypt  1
 
 %bcond ruby             %{undefined flatpak}
 
@@ -682,7 +682,6 @@ touch %{buildroot}/%{_datadir}/%{name}/vimfiles/doc/tags
 
 rm %{buildroot}%{_datadir}/%{name}/%{vimdir}/LICENSE
 rm %{buildroot}%{_datadir}/%{name}/%{vimdir}/README.txt
-
 
 mkdir -p %{buildroot}/%{_sysconfdir}/profile.d
 install -p -m644 %{SOURCE13} %{buildroot}/%{_sysconfdir}/profile.d/vim.sh
