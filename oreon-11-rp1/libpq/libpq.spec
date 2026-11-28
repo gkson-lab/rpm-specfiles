@@ -37,7 +37,7 @@ BuildRequires: openssl-devel
 BuildRequires: krb5-devel
 BuildRequires: openldap-devel
 BuildRequires: gettext
-%{!?rhel:BuildRequires: multilib-rpm-config}
+BuildRequires: multilib-rpm-config
 BuildRequires: make
 BuildRequires: libicu-devel
 BuildRequires: perl
@@ -109,9 +109,7 @@ mv $RPM_BUILD_ROOT%{_includedir}/pgsql/errcodes.h \
 rm $RPM_BUILD_ROOT%_datadir/pgsql/postgres.bki
 rm $RPM_BUILD_ROOT%_datadir/pgsql/system_constraints.sql
 
-%if %{undefined rhel}
 %multilib_fix_c_header --file "%_includedir/pg_config.h"
-%endif
 
 find_lang_bins ()
 {
