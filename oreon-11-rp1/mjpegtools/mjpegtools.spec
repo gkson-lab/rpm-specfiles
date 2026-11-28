@@ -107,9 +107,6 @@ done
 %install
 %make_install
 rm -f %{buildroot}%{_infodir}/dir
-%if 0%{?rhel} && 0%{?rhel} < 10
-rm -f %{buildroot}%{_libdir}/*.la
-%endif
 rm -f %{buildroot}%{_bindir}/mpegtranscode
 rm -f %{buildroot}%{_bindir}/lav2avi.sh
 
