@@ -10,7 +10,7 @@
 
 Name: gdk-pixbuf2
 Version: 2.44.8
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Image loading and scaling library
 License: LGPL-2.1-or-later
 URL: https://gitlab.gnome.org/GNOME/gdk-pixbuf
@@ -80,15 +80,13 @@ Installed tests for checking GdkPixbuf on a running system.
 %install
 %meson_install
 %find_lang gdk-pixbuf
-mv %{buildroot}%{_bindir}/gdk-pixbuf-query-loaders \
-  %{buildroot}%{_bindir}/gdk-pixbuf-query-loaders-%{__isa_bits}
 touch %{buildroot}%{_libdir}/gdk-pixbuf-2.0/%{gdk_pixbuf_binary_version}/loaders.cache
 
 %check
 %meson_test
 
 %posttrans
-%{_bindir}/gdk-pixbuf-query-loaders-%{__isa_bits} \
+%{_bindir}/gdk-pixbuf-query-loaders \
   > %{_libdir}/gdk-pixbuf-2.0/%{gdk_pixbuf_binary_version}/loaders.cache || :
 
 %ldconfig_post
@@ -99,7 +97,7 @@ touch %{buildroot}%{_libdir}/gdk-pixbuf-2.0/%{gdk_pixbuf_binary_version}/loaders
 %doc NEWS README.md
 %{_bindir}/gdk-pixbuf-csource
 %{_bindir}/gdk-pixbuf-pixdata
-%{_bindir}/gdk-pixbuf-query-loaders-%{__isa_bits}
+%{_bindir}/gdk-pixbuf-query-loaders
 %{_bindir}/gdk-pixbuf-thumbnailer
 %{_libdir}/libgdk_pixbuf-2.0.so.0*
 %dir %{_libdir}/gdk-pixbuf-2.0/
