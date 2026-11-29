@@ -12,7 +12,7 @@
 # NOTE: To avoid NVR clashes of nspr* packages:
 # - reset %%{nspr_release} to 1, when updating %%{nspr_version}
 # - increment %%{nspr_version}, when updating the NSS part only
-%global baserelease 2
+%global baserelease 3
 %global nss_release %baserelease
 # use "%%global nspr_release %%[%%baserelease+n]" to handle offsets when
 # release number between nss and nspr are different.
@@ -93,6 +93,9 @@ BuildRequires:    pkgconfig
 BuildRequires:    gawk
 BuildRequires:    psmisc
 BuildRequires:    perl-interpreter
+BuildRequires:    perl-FileHandle
+BuildRequires:    perl-PathTools
+BuildRequires:    perl-POSIX
 BuildRequires:    gcc-c++
 BuildRequires:    xmlto
 BuildRequires:    docbook-dtds >= 1.0-6
@@ -566,10 +569,13 @@ done
 
 %check
 %if %{with tests}
-pushd nspr_build
-# Run test suite.
-perl ../nspr/pr/tests/runtests.pl 2>&1 | tee output.log
+pushd nspr_build/pr/tests
+%{make_build}
+perl ../../../nspr/pr/tests/runtests.pl 2>&1 | tee ../../output.log
+test "${PIPESTATUS[*]}" = "0 0"
+popd
 
+pushd nspr_build
 TEST_FAILURES=`grep -c FAILED ./output.log` || :
 if [ $TEST_FAILURES -ne 0 ]; then
   echo "error: test suite returned failure(s)"
