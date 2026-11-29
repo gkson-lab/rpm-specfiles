@@ -31,6 +31,7 @@ BuildRequires:  gcc-c++ >= 5.4.0
 BuildRequires:  help2man
 BuildRequires:  nasm >= 2.14
 BuildRequires:  ninja-build
+BuildRequires:  /usr/bin/llvm-profdata
 
 Requires:       %{name}-libs%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
 
