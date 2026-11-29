@@ -7,7 +7,6 @@
 %oreon_bootstrap
 
 %global somajor 1
-%bcond bootstrap 0
 
 %bcond av1 1
 
@@ -31,14 +30,19 @@ BuildRequires:  ninja-build
 BuildRequires:  pkgconfig(aom)
 BuildRequires:  pkgconfig(dav1d)
 BuildRequires:  pkgconfig(libbrotlidec)
+BuildRequires:  pkgconfig(libde265)
 BuildRequires:  pkgconfig(libjpeg)
 BuildRequires:  pkgconfig(libopenjp2)
 BuildRequires:  pkgconfig(libpng)
 BuildRequires:  pkgconfig(libtiff-4)
+BuildRequires:  pkgconfig(libwebp)
+BuildRequires:  pkgconfig(libwebpmux)
 BuildRequires:  pkgconfig(openjph) >= 0.18.0
 %if !%{with bootstrap}
 BuildRequires:  pkgconfig(sdl2)
 %endif
+BuildRequires:  pkgconfig(x264)
+BuildRequires:  pkgconfig(x265)
 BuildRequires:  pkgconfig(zlib)
 %ifnarch %{ix86}
 BuildRequires:  pkgconfig(openh264)
@@ -73,9 +77,12 @@ file format decoder and encoder.
 %{_libdir}/%{name}/%{name}-jpegdec.so
 %{_libdir}/%{name}/%{name}-jpegenc.so
 %{_libdir}/%{name}/%{name}-jphenc.so
+%{_libdir}/%{name}/%{name}-libde265.so
 %ifnarch %{ix86}
 %{_libdir}/%{name}/%{name}-openh264dec.so
 %endif
+%{_libdir}/%{name}/%{name}-x264.so
+%{_libdir}/%{name}/%{name}-x265.so
 %if %{with av1}
 %{_libdir}/%{name}/%{name}-rav1e.so
 %{_libdir}/%{name}/%{name}-svtenc.so
@@ -170,6 +177,8 @@ rm -rf third-party/
  -DWITH_JPEG_DECODER_PLUGIN=ON \
  -DWITH_JPEG_ENCODER=ON \
  -DWITH_JPEG_ENCODER_PLUGIN=ON \
+ -DWITH_LIBDE265=ON \
+ -DWITH_LIBDE265_PLUGIN=ON \
  -DWITH_LIBSHARPYUV=ON \
  -DWITH_OpenJPEG_DECODER=ON \
  -DWITH_OpenJPEG_DECODER_PLUGIN=ON \
@@ -191,6 +200,10 @@ rm -rf third-party/
  -DWITH_EXAMPLE_HEIF_VIEW=OFF \
 %endif
  -DWITH_UNCOMPRESSED_CODEC=ON \
+ -DWITH_X264=ON \
+ -DWITH_X264_PLUGIN=ON \
+ -DWITH_X265=ON \
+ -DWITH_X265_PLUGIN=ON \
 %if %{without pixbuf_loader}
  -DWITH_GDK_PIXBUF=OFF \
 %endif
