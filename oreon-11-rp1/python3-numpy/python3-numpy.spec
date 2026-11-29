@@ -27,7 +27,7 @@ BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig
 BuildRequires:  gcc-c++
-BuildRequires:  gcc-gfortran
+BuildRequires:  flang
 BuildRequires:  openblas-devel
 BuildRequires:  python3-pytest
 BuildRequires:  python3-hypothesis
@@ -84,7 +84,7 @@ export CFLAGS="$CFLAGS -fno-strict-aliasing"
 export CXXFLAGS="$CXXFLAGS -fno-strict-aliasing"
 export FFLAGS="$FFLAGS -fno-strict-aliasing"
 export FCFLAGS="$FCFLAGS -fno-strict-aliasing"
-export LDFLAGS FC=gfortran F77=gfortran
+export LDFLAGS FC=flang F77=flang
 python3 -m build --wheel --no-isolation \
   -Csetup-args=-Dblas=openblas \
   -Csetup-args=-Dlapack=openblas \
@@ -136,7 +136,7 @@ export CFLAGS="$CFLAGS -fno-strict-aliasing"
 export CXXFLAGS="$CXXFLAGS -fno-strict-aliasing"
 export FFLAGS="$FFLAGS -fno-strict-aliasing"
 export FCFLAGS="$FCFLAGS -fno-strict-aliasing"
-export LDFLAGS FC=gfortran F77=gfortran
+export LDFLAGS FC=flang F77=flang
 export PATH="%{buildroot}%{_bindir}:$PATH"
 cd %{_builddir}
 PYTHONPATH=%{buildroot}%{python3_sitearch} python3 -c 'import numpy as np; a = np.eye(4); assert np.allclose(np.linalg.inv(a), a)'
