@@ -6,6 +6,7 @@
 %bcond bootstrap 0
 %oreon_bootstrap
 
+%global _lto_cflags %{nil}
 %global commit 0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
 %global snapdate 20250831
