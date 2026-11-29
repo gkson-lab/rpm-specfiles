@@ -12,7 +12,6 @@
 %ifarch x86_64
 %bcond_without vmaf
 %endif
-%bcond_without jpegxl
 
 Name:       aom
 Version:    3.15.3
@@ -35,10 +34,6 @@ BuildRequires:  perl-interpreter
 BuildRequires:  perl(Getopt::Long)
 BuildRequires:  python3-devel
 BuildRequires:  nasm
-%if %{with jpegxl}
-BuildRequires:  pkgconfig(libjxl)
-BuildRequires:  pkgconfig(libhwy)
-%endif
 %if %{with vmaf}
 BuildRequires:  pkgconfig(libvmaf)
 %endif
@@ -99,9 +94,7 @@ sed -i "s@GENERATE_LATEX         = YES@GENERATE_LATEX         = NO@" libs.doxy_t
         -DENABLE_TESTS=0 \
         -DCONFIG_ANALYZER=0 \
         -DBUILD_SHARED_LIBS=1 \
-%if %{with jpegxl}
-        -DCONFIG_TUNE_BUTTERAUGLI=1 \
-%endif
+        -DCONFIG_TUNE_BUTTERAUGLI=0 \
 %if %{with vmaf}
         -DCONFIG_TUNE_VMAF=1 \
 %endif
