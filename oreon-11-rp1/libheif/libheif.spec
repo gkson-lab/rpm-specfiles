@@ -27,6 +27,7 @@ BuildRequires: clang
 BuildRequires: gcc-c++
 BuildRequires:  cmake
 BuildRequires:  ninja-build
+BuildRequires:  openjpeg-tools
 BuildRequires:  pkgconfig(aom)
 BuildRequires:  pkgconfig(dav1d)
 BuildRequires:  pkgconfig(libbrotlidec)
