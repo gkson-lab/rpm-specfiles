@@ -14,6 +14,9 @@ Source0:        https://github.com/hpjansson/chafa/releases/download/%{version}/
 BuildRequires:  oreon-rpm-macros
 BuildRequires:  clang
 BuildRequires:  make
+BuildRequires:  libxslt
+BuildRequires:  docbook-dtds
+BuildRequires:  docbook-style-xsl
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(freetype2)
 BuildRequires:  pkgconfig(libpng)
@@ -52,7 +55,7 @@ Headers and pkg-config files for applications that use libchafa.
 %autosetup
 
 %build
-%configure --disable-rpath --disable-static --disable-gtk-doc
+%configure --disable-rpath --disable-static --disable-gtk-doc --enable-man
 %make_build
 
 %install
@@ -83,6 +86,10 @@ install -D -m 644 tools/completions/fish-completion.fish \
 
 %files devel
 %{_includedir}/chafa/
+%{_datadir}/gtk-doc/html/chafa/
 %{_libdir}/libchafa.so
 %{_libdir}/pkgconfig/chafa.pc
 %{_libdir}/chafa/include/chafaconfig.h
+
+%changelog
+%autochangelog
