@@ -94,6 +94,7 @@ ln -s ../build-10/libx265.a build/libx265_main10.a
 
 %global _vpath_builddir build
 %cmake "${common_args[@]}" \
+ -DENABLE_SHARED=ON \
  -DEXTRA_LIB="libx265_main10.a;libx265_main12.a" \
  -DEXTRA_LINK_FLAGS="-L${PWD}/build" \
  -DLINKED_10BIT=TRUE \
