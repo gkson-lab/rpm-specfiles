@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 95841282a49bbad508c51e8c8af17d909cb0671486d600785256fe5b5a45336d
+%global source0_hash 1e2033770db85325b18bd588d0de216edd1060a6685ea5badc2d4e4d387f5641
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -16,7 +16,7 @@ Release:        %{autorelease}
 License:	BSD-3-Clause
 Url:		https://chromium.googlesource.com/libyuv/libyuv
 VCS:		git:%{url}
-Source0:	%{url}/+archive/%{git_commit}.tar.gz
+Source0:	libyuv-%{git_commit}.tar.gz
 Patch:		libyuv-0001-Use-a-proper-so-version.patch
 Patch:		libyuv-0002-Link-against-shared-library.patch
 Patch:		libyuv-0003-Use-GNUInstallDirs-during-installation.patch
