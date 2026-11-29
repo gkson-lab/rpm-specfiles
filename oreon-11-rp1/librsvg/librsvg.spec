@@ -38,6 +38,7 @@ BuildRequires: pkgconfig(cairo-ps) >= 1.18.0
 BuildRequires: pkgconfig(cairo-svg) >= 1.18.0
 BuildRequires: pkgconfig(dav1d) >= 1.3.0
 BuildRequires: pkgconfig(freetype2)
+BuildRequires: gdk-pixbuf2 >= 2.44.8-2
 BuildRequires: pkgconfig(gdk-pixbuf-2.0) >= 2.20
 BuildRequires: pkgconfig(gio-2.0) >= 2.50.0
 BuildRequires: pkgconfig(glib-2.0) >= 2.50.0
