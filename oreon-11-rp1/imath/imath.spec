@@ -30,6 +30,7 @@ BuildRequires:  cmake
 BuildRequires:  make
 BuildRequires:  boost-devel
 BuildRequires:  python3-devel
+BuildRequires:  python3-numpy
 BuildRequires:  doxygen
 BuildRequires:  python3-sphinx
 BuildRequires:  python3-breathe
@@ -42,6 +43,7 @@ the “half” 16-bit floating-point type.
 
 %package -n python3-%{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       python3-numpy
 Summary:        Python module for Imath
 
 %description -n python3-%{name}
