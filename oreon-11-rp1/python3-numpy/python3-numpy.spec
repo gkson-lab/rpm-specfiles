@@ -137,10 +137,12 @@ export CXXFLAGS="$CXXFLAGS -fno-strict-aliasing"
 export FFLAGS="$FFLAGS -fno-strict-aliasing"
 export FCFLAGS="$FCFLAGS -fno-strict-aliasing"
 export LDFLAGS FC=flang F77=flang
-export PATH="%{buildroot}%{_bindir}:$PATH"
+rm -rf %{_builddir}/numpy-check
+python3 -m installer --destdir %{_builddir}/numpy-check dist/*.whl
+export PATH="%{_builddir}/numpy-check%{_bindir}:$PATH"
 cd %{_builddir}
-PYTHONPATH=%{buildroot}%{python3_sitearch} python3 -c 'import numpy as np; a = np.eye(4); assert np.allclose(np.linalg.inv(a), a)'
-PYTHONPATH=%{buildroot}%{python3_sitearch} python3 -m pytest -q --pyargs numpy -m 'not slow' -p no:cacheprovider
+PYTHONPATH=%{_builddir}/numpy-check%{python3_sitearch} python3 -c 'import numpy as np; a = np.eye(4); assert np.allclose(np.linalg.inv(a), a)'
+PYTHONPATH=%{_builddir}/numpy-check%{python3_sitearch} python3 -m pytest -q --pyargs numpy -m 'not slow' -p no:cacheprovider
 
 %files -f %{_builddir}/%{name}.files
 
