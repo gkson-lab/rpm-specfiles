@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Oreon HQ
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-%global source0_hash 98771b055ae66111d7e6854bb5091abde97d9d4161a0a2defa21cf0c61981653
+%global source0_hash 12c01dc731ed7b5a999e28120b45bf58a002ba3435a4ba2cfbc1e084a27c9c04
 %{!?oreon_bootstrap:%global oreon_bootstrap %{nil}}
 %bcond bootstrap 0
 %oreon_bootstrap
@@ -21,7 +21,7 @@ Summary:    Royalty-free next-generation video format
 
 License:    BSD-3-Clause
 URL:        http://aomedia.org/
-Source0:        https://aomedia.googlesource.com/%{name}/+archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+Source0:        https://storage.googleapis.com/aom-releases/libaom-%{version}.tar.gz
 Patch:      aom-nostatic.patch
 
 BuildRequires: oreon-rpm-macros
@@ -86,7 +86,7 @@ video format.
 
 %prep
 %oreon_sha256
-%autosetup -p1 -c %{name}-%{version}
+%autosetup -p1 -n libaom-%{version}
 sed -i 's@set(aom_version "")@set(aom_version "%{aom_version}")@' cmake/version.cmake
 sed -i "s@GENERATE_LATEX         = YES@GENERATE_LATEX         = NO@" libs.doxy_template
 
