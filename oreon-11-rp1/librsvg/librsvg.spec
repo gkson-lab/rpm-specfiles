@@ -96,7 +96,7 @@ tar -xf %{SOURCE1}
 %meson_test
 
 %posttrans
-%{_bindir}/gdk-pixbuf-query-loaders-%{__isa_bits} \
+%{_bindir}/gdk-pixbuf-query-loaders \
   > %{_libdir}/gdk-pixbuf-2.0/%{gdk_pixbuf_binary_version}/loaders.cache || :
 
 %ldconfig_post
