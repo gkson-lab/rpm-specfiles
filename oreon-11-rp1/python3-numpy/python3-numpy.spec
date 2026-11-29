@@ -21,12 +21,13 @@ BuildRequires:  python3-devel
 BuildRequires:  python3-build
 BuildRequires:  python3-installer
 BuildRequires:  python3-meson-python
+BuildRequires:  python3-pyproject-metadata
 BuildRequires:  python3-cython
 BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  pkgconfig
 BuildRequires:  gcc-c++
-BuildRequires:  flang
+BuildRequires:  gcc-gfortran
 BuildRequires:  openblas-devel
 BuildRequires:  python3-pytest
 BuildRequires:  python3-hypothesis
@@ -42,6 +43,14 @@ NumPy is the array library for Python. This build links OpenBLAS.
 %autosetup -n numpy-%{version}
 
 %build
+CFLAGS=$(printf '%s\n' "$CFLAGS" | sed \
+  -e 's/-flto=[^ ]*//g' \
+  -e 's/-ffat-lto-objects//g' \
+  -e 's/-flto//g')
+CXXFLAGS=$(printf '%s\n' "$CXXFLAGS" | sed \
+  -e 's/-flto=[^ ]*//g' \
+  -e 's/-ffat-lto-objects//g' \
+  -e 's/-flto//g')
 FFLAGS=$(printf '%s\n' "$FFLAGS" | sed \
   -e 's/-fplugin=[^ ]*//g' \
   -e 's/-grecord-gcc-switches//g' \
@@ -60,11 +69,22 @@ FFLAGS=$(printf '%s\n' "$FFLAGS" | sed \
   -e 's/-mfpmath=[^ ]*//g' \
   -e 's/-mstackrealign//g' \
   -e 's/-msse2//g' \
-  -e 's/-I[^ ]*gfortran\/modules//g')
+  -e 's/-I[^ ]*gfortran\/modules//g' \
+  -e 's/-flto=[^ ]*//g' \
+  -e 's/-ffat-lto-objects//g' \
+  -e 's/-flto//g' \
+  -e 's/--config=[^ ]*oreon-hardened-clang.cfg//g')
 FCFLAGS="$FFLAGS"
 LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
-  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g')
-export FFLAGS FCFLAGS LDFLAGS FC=flang F77=flang
+  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g' \
+  -e 's/-flto=[^ ]*//g' \
+  -e 's/-ffat-lto-objects//g' \
+  -e 's/-flto//g')
+export CFLAGS="$CFLAGS -fno-strict-aliasing"
+export CXXFLAGS="$CXXFLAGS -fno-strict-aliasing"
+export FFLAGS="$FFLAGS -fno-strict-aliasing"
+export FCFLAGS="$FCFLAGS -fno-strict-aliasing"
+export LDFLAGS FC=gfortran F77=gfortran
 python3 -m build --wheel --no-isolation \
   -Csetup-args=-Dblas=openblas \
   -Csetup-args=-Dlapack=openblas \
@@ -75,6 +95,14 @@ python3 -m installer --destdir %{buildroot} dist/*.whl
 %oreon_filelist
 
 %check
+CFLAGS=$(printf '%s\n' "$CFLAGS" | sed \
+  -e 's/-flto=[^ ]*//g' \
+  -e 's/-ffat-lto-objects//g' \
+  -e 's/-flto//g')
+CXXFLAGS=$(printf '%s\n' "$CXXFLAGS" | sed \
+  -e 's/-flto=[^ ]*//g' \
+  -e 's/-ffat-lto-objects//g' \
+  -e 's/-flto//g')
 FFLAGS=$(printf '%s\n' "$FFLAGS" | sed \
   -e 's/-fplugin=[^ ]*//g' \
   -e 's/-grecord-gcc-switches//g' \
@@ -93,11 +121,22 @@ FFLAGS=$(printf '%s\n' "$FFLAGS" | sed \
   -e 's/-mfpmath=[^ ]*//g' \
   -e 's/-mstackrealign//g' \
   -e 's/-msse2//g' \
-  -e 's/-I[^ ]*gfortran\/modules//g')
+  -e 's/-I[^ ]*gfortran\/modules//g' \
+  -e 's/-flto=[^ ]*//g' \
+  -e 's/-ffat-lto-objects//g' \
+  -e 's/-flto//g' \
+  -e 's/--config=[^ ]*oreon-hardened-clang.cfg//g')
 FCFLAGS="$FFLAGS"
 LDFLAGS=$(printf '%s\n' "$LDFLAGS" | sed \
-  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g')
-export FFLAGS FCFLAGS LDFLAGS FC=flang F77=flang
+  -e 's/--config=[^ ]*oreon-hardened-clang-ld.cfg//g' \
+  -e 's/-flto=[^ ]*//g' \
+  -e 's/-ffat-lto-objects//g' \
+  -e 's/-flto//g')
+export CFLAGS="$CFLAGS -fno-strict-aliasing"
+export CXXFLAGS="$CXXFLAGS -fno-strict-aliasing"
+export FFLAGS="$FFLAGS -fno-strict-aliasing"
+export FCFLAGS="$FCFLAGS -fno-strict-aliasing"
+export LDFLAGS FC=gfortran F77=gfortran
 export PATH="%{buildroot}%{_bindir}:$PATH"
 cd %{_builddir}
 PYTHONPATH=%{buildroot}%{python3_sitearch} python3 -c 'import numpy as np; a = np.eye(4); assert np.allclose(np.linalg.inv(a), a)'
