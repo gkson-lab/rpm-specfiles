@@ -51,6 +51,7 @@ BuildRequires:  zlib-devel
 %if %{with execstack}
 BuildRequires:  execstack
 %endif
+BuildRequires:  binutils
 BuildRequires:  oreon-rpm-macros
 
 %description
@@ -106,7 +107,13 @@ install -D -m644 programs/%{name}.1 %{buildroot}%{_mandir}/man1/p%{name}.1
 %endif
 
 %check
+%if %{with execstack}
 execstack %{_vpath_builddir}/lib/libzstd.so.1
+%else
+# execstack is not packaged here; check with readelf that libzstd does not
+# ask for an executable stack
+readelf -lW %{_vpath_builddir}/lib/libzstd.so.1 | grep -E '^ *GNU_STACK' | grep -qv 'RWE'
+%endif
 
 %global _vpath_builddir build/static
 %ctest --verbose
